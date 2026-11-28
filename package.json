@@ -9,5 +9,5 @@
   "license": "MIT",
   "type": "module",
   "engines": { "node": ">=22" },
-  "scripts": { "test": "node --test" }
+  "scripts": { "test": "node --test", "build": "node scripts/build.mjs" }
 }
