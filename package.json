@@ -13,6 +13,11 @@
     "test": "node --test",
     "build": "node scripts/build.mjs",
     "validate": "node scripts/validate.mjs",
-    "gen:manifests": "node scripts/gen-manifests.mjs"
+    "gen:manifests": "node scripts/gen-manifests.mjs",
+    "version:packages": "changeset version && node scripts/gen-manifests.mjs && npm install --package-lock-only --ignore-scripts --no-audit --no-fund",
+    "check:dist": "node scripts/check-dist.mjs"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.31.1"
   }
 }

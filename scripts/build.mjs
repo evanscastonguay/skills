@@ -3,9 +3,9 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { loadCollection } from "./lib/skills.mjs";
+import { sha256File } from "./lib/files.mjs";
 import { writeZip } from "./lib/zip.mjs";
 import { isExternalOrAnchor, isJunk, isJunkPath, markdownLinks, proseOnly, rewriteLinks } from "./lib/markdown.mjs";
 import { collectionIdentity, readPackage } from "./lib/manifests.mjs";
@@ -205,7 +205,7 @@ export function build({ root, outDir, sourceCommit }) {
   emit(`${id}-${version}-plugin.zip`, (p) => writeZip(p, pluginEntries));
 
   const sums = artifacts.sort().map((rel) =>
-    `${createHash("sha256").update(readFileSync(join(outDir, rel))).digest("hex")}  ${rel}\n`).join("");
+    `${sha256File(join(outDir, rel))}  ${rel}\n`).join("");
   writeFileSync(join(outDir, "SHA256SUMS"), sums);
   return { id, version, sourceCommit, artifacts };
 }

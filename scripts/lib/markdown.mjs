@@ -1,7 +1,7 @@
 // Shared file and Markdown rules for validate and build, so both agree on what ships and
 // which links count.
 
-const JUNK_NAMES = new Set(["Thumbs.db", "desktop.ini", "__pycache__", "node_modules"]);
+const JUNK_NAMES = new Set(["Thumbs.db", "desktop.ini", "__pycache__", "node_modules", "__MACOSX"]);
 
 /** True for one path segment (file or directory name) that is VCS/OS/editor/build junk and never ships. */
 export const isJunk = (entry) => entry.startsWith(".") || entry.endsWith("~") || /\.(tmp|pyc)$/.test(entry) || JUNK_NAMES.has(entry);

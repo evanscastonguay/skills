@@ -26,6 +26,8 @@ Pick one route per agent. Each is an alternative way to get the same eleven skil
 - **Codex plugin** (CLI and desktop app): `codex plugin marketplace add evanscastonguay/skills`, then `codex plugin add evanscastonguay-skills@evanscastonguay`.
 - **Editable skills** (Cursor, Codex, Claude Code and other agents): `npx skills@latest add evanscastonguay/skills -s '*' -a <agent>` (for example `-a cursor`) copies the skill folders into your project, where you can edit them. Cursor and the Codex IDE extension are documented targets but have not been tested with this collection.
 
+Updating and removing, per route: [docs/lifecycle.md](docs/lifecycle.md). If you used the old `release.sh` of agentic-problem-solving, follow [docs/migration.md](docs/migration.md) first so you do not end up with two copies. Release downloads (upload bundles, chat editions, plugin ZIP) are on the [releases page](https://github.com/evanscastonguay/skills/releases) and described in [docs/editions.md](docs/editions.md); the changes in each version are in [CHANGELOG.md](CHANGELOG.md).
+
 [docs/optional-global-rules.md](docs/optional-global-rules.md) has a short always-on rule set you can copy into your own instructions by hand, if you want it.
 
 ## License

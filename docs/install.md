@@ -10,11 +10,13 @@ The three routes below install the same eleven skills from the same `skills/` fo
 | [Codex plugin](#codex-plugin) | Codex CLI, Codex desktop app | user | Codex (plugin cache) |
 | [Editable skills](#editable-skills-skills-cli) | Cursor (documented, not tested), Codex CLI, Codex IDE extension (documented, not tested), Claude Code, others | project (default) or user (`-g`) | You (plain copies you can edit) |
 
+Updating and removing are summarised per route in [lifecycle.md](lifecycle.md). Coming from the old `release.sh` install? Start with [migration.md](migration.md).
+
 ## Duplicates and name clashes
 
 - Installing through two routes for the same agent loads each skill twice. In Claude Code, for example, the plugin's `/evanscastonguay-skills:tdd` and a project copy `/tdd` would both appear. Remove one route before you switch to the other.
 - Plugin skills are namespaced (`evanscastonguay-skills:<name>`), so they can sit next to a personal skill that has the same name. Editable copies are not namespaced: a project copy of `tdd` and a user-level `tdd` are two different skills with the same name. Rename or remove one of them.
-- No route deletes older or private skills, such as an earlier copy of `s1-explore` in `~/.cursor/skills`. Remove those yourself if you no longer want them.
+- No route deletes older or private skills, such as an earlier copy of `s1-explore` in `~/.cursor/skills`. Remove those yourself if you no longer want them. `node scripts/legacy-inventory.mjs` lists the copies the old `release.sh` left behind, read-only ([migration.md](migration.md)).
 
 ## Claude Code plugin
 

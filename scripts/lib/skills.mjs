@@ -1,7 +1,8 @@
 // The skill collection as data: the expected inventory, a strict parser for the
 // single-line frontmatter these skills use, and a loader that reads skills/<name>/.
 import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join, relative } from "node:path";
+import { join } from "node:path";
+import { listFiles } from "./files.mjs";
 
 export const EXPECTED_SKILLS = Object.freeze([
   "s1-explore", "s2-clarify", "s2-grill-me", "s3-define", "s4-solutions", "s5-plan",
@@ -40,13 +41,6 @@ function unquote(raw, key) {
   return raw;
 }
 
-function listFiles(dir) {
-  return readdirSync(dir).flatMap((entry) => {
-    const path = join(dir, entry);
-    return statSync(path).isDirectory() ? listFiles(path) : [path];
-  });
-}
-
 /** Load every skills/<dir>/SKILL.md under `root`, sorted by name, with package-relative file lists. */
 export function loadCollection(root) {
   const skillsDir = join(root, "skills");
@@ -61,7 +55,7 @@ export function loadCollection(root) {
       let parsed;
       try { parsed = parseFrontmatter(text); } catch (e) { throw new Error(`${where}: ${e.message}`); }
       if (parsed.data.name !== dir) throw new Error(`${where}: name "${parsed.data.name}" does not match directory "${dir}"`);
-      const files = listFiles(join(skillsDir, dir)).map((f) => relative(join(skillsDir, dir), f)).sort();
+      const files = listFiles(join(skillsDir, dir));
       return { name: dir, dir: join(skillsDir, dir), frontmatter: parsed.data, body: parsed.body, files };
     });
 }
