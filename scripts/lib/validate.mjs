@@ -2,17 +2,17 @@
 // human-readable problems (empty = valid) instead of stopping at the first one.
 import { existsSync, lstatSync, readdirSync, readFileSync } from "node:fs";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
-import { EXPECTED_SKILLS, parseFrontmatter } from "./skills.mjs";
+import { EXPECTED_SKILLS, loadCollection, parseFrontmatter } from "./skills.mjs";
 import { manifestDrift } from "./manifests.mjs";
+import { isJunk, markdownLinks } from "./markdown.mjs";
 
 const SKILL_NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const MAX_NAME = 64;
 const MAX_DESCRIPTION = 1024;
-// Editor/OS/build leftovers that must never ship inside a skill.
+// One Claude.ai page lists 200 characters for skill uploads (another lists 1,024). Reported, not enforced.
+export const SHORT_DESCRIPTION = 200;
 // Plugin components this collection deliberately does not ship (skills only).
 const FORBIDDEN_ROOT_ENTRIES = [".mcp.json", ".lsp.json", "agents", "commands", "hooks", "monitors"];
-const isStray = (entry) => entry.startsWith(".") || entry.endsWith("~") || entry.endsWith(".tmp") ||
-  ["Thumbs.db", "desktop.ini", "__pycache__", "node_modules"].includes(entry);
 
 export function validateRepo(root) {
   const errors = [];
@@ -21,9 +21,9 @@ export function validateRepo(root) {
   for (const name of [...EXPECTED_SKILLS].sort()) if (!dirs.includes(name)) errors.push(`skills/: missing skill ${name}`);
   for (const dir of dirs) if (!EXPECTED_SKILLS.includes(dir)) errors.push(`skills/: unexpected skill ${dir}`);
   for (const entry of readdirSync(skillsDir).sort()) {
-    if (!dirs.includes(entry) || isStray(entry)) errors.push(`skills/${entry}: stray file`);
+    if (!dirs.includes(entry) || isJunk(entry)) errors.push(`skills/${entry}: stray file`);
   }
-  for (const dir of dirs.filter((d) => !isStray(d))) {
+  for (const dir of dirs.filter((d) => !isJunk(d))) {
     errors.push(...checkTree(join(skillsDir, dir), `skills/${dir}`), ...checkSkill(join(skillsDir, dir), dir));
   }
   for (const path of manifestDrift(root)) errors.push(`${path}: out of date with package.json; run npm run gen:manifests`);
@@ -32,6 +32,13 @@ export function validateRepo(root) {
     if (FORBIDDEN_ROOT_ENTRIES.includes(entry)) errors.push(`${entry}: not allowed in this plugin`);
   }
   return errors;
+}
+
+/** Skills whose description exceeds SHORT_DESCRIPTION: [{ name, length }], sorted by name. Call on a valid repo. */
+export function longDescriptions(root) {
+  return loadCollection(root)
+    .map((s) => ({ name: s.name, length: s.frontmatter.description.length }))
+    .filter((d) => d.length > SHORT_DESCRIPTION);
 }
 
 function checkSkill(skillDir, dir) {
@@ -64,18 +71,12 @@ function checkTree(dir, label) {
     const where = `${label}/${entry}`;
     const stat = lstatSync(path);
     if (stat.isSymbolicLink()) return [`${where}: symlinks are not allowed`];
-    if (isStray(entry)) return [`${where}: stray file`];
+    if (isJunk(entry)) return [`${where}: stray file`];
     if (entry === "openai.yaml" && /allow_implicit_invocation\s*:\s*false/.test(readFileSync(path, "utf8"))) {
       return [`${where}: allow_implicit_invocation changes the agreed invocation policy`];
     }
     return stat.isDirectory() ? checkTree(path, where) : [];
   });
-}
-
-/** Markdown link and image targets outside fenced code blocks and inline code spans. */
-export function markdownLinks(markdown) {
-  const prose = markdown.replace(/^(```|~~~)[^\n]*\n[\s\S]*?^\1[^\n]*$/gm, "").replace(/`[^`\n]*`/g, "");
-  return [...prose.matchAll(/\]\(\s*<?([^)\s>]+)>?(?:\s+["'(][^)]*)?\)/g)].map((m) => m[1]);
 }
 
 /** Return why a link target is not a bundled resource of skillDir, or null if it is fine. */

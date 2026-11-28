@@ -20,11 +20,11 @@ Evans Castonguay's conversation skills for coding agents and chat assistants: a 
 
 ## Install
 
-Pick one route per agent. Each is an alternative way to get the same eleven skills; installing through two routes gives you duplicates. Details, scopes and removal are in [docs/install.md](docs/install.md).
+Pick one route per agent. Each is an alternative way to get the same eleven skills; installing through two routes gives you duplicates. Details, scopes and removal are in [docs/install.md](docs/install.md). The commands that install from GitHub (`evanscastonguay/skills`) are verified only after the first release; until then that verification is pending.
 
 - **Claude Code plugin**: `/plugin marketplace add evanscastonguay/skills`, then `/plugin install evanscastonguay-skills@evanscastonguay`. Skills are invoked as `/evanscastonguay-skills:s3-define` and so on.
 - **Codex plugin** (CLI and desktop app): `codex plugin marketplace add evanscastonguay/skills`, then `codex plugin add evanscastonguay-skills@evanscastonguay`.
-- **Editable skills** (Cursor, Codex, Claude Code and other agents): `npx skills add evanscastonguay/skills -a cursor` copies the skill folders into your project, where you can edit them.
+- **Editable skills** (Cursor, Codex, Claude Code and other agents): `npx skills@latest add evanscastonguay/skills -s '*' -a <agent>` (for example `-a cursor`) copies the skill folders into your project, where you can edit them. Cursor and the Codex IDE extension are documented targets but have not been tested with this collection.
 
 [docs/optional-global-rules.md](docs/optional-global-rules.md) has a short always-on rule set you can copy into your own instructions by hand, if you want it.
 

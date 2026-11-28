@@ -141,3 +141,14 @@ test("npm run validate exits 1 and lists problems for an invalid tree, 0 for a v
   assert.equal(bad.status, 1);
   assert.match(bad.stderr, /skills\/fog\/SKILL\.md: link fog\.py does not resolve inside skills\/fog\//);
 });
+
+test("npm run validate notes descriptions over 200 characters without failing", () => {
+  const script = join(repo, "scripts/validate.mjs");
+  const ok = spawnSync(process.execPath, [script], { cwd: fixture(), encoding: "utf8" });
+  assert.equal(ok.status, 0, ok.stderr);
+  const note = ok.stdout.split("\n").filter((l) => /^ {2}- /.test(l));
+  assert.match(ok.stdout, /Note: 10 descriptions are over 200 characters/);
+  assert.equal(note.length, 10);
+  assert.ok(note.some((l) => /fog \(391\)/.test(l)));
+  assert.ok(!note.some((l) => /handoff/.test(l)), "handoff (86) is under 200");
+});

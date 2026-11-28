@@ -2,7 +2,22 @@
 // Entries are sorted by name, carry a fixed DOS timestamp (1980-01-01 00:00), no extra
 // fields and a unix mode, so the same input always yields the same bytes.
 import { readFileSync, writeFileSync } from "node:fs";
-import { crc32, deflateRawSync, inflateRawSync } from "node:zlib";
+import { deflateRawSync, inflateRawSync } from "node:zlib";
+
+// CRC-32 (IEEE 802.3, reflected, polynomial 0xEDB88320). In-repo because zlib.crc32
+// needs Node >=22.2 and package.json allows any Node >=22.
+const CRC_TABLE = Array.from({ length: 256 }, (_, n) => {
+  let c = n;
+  for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+  return c >>> 0;
+});
+
+/** CRC-32 of a Buffer, as an unsigned 32-bit integer. */
+export function crc32(data) {
+  let c = 0xffffffff;
+  for (const byte of data) c = CRC_TABLE[(c ^ byte) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
 
 const DOS_TIME = 0;
 const DOS_DATE = (0 << 9) | (1 << 5) | 1; // 1980-01-01

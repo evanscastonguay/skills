@@ -32,6 +32,14 @@ export function buildManifests(pkg) {
 
 export const serialize = (manifest) => JSON.stringify(manifest, null, 2) + "\n";
 
+/** Collection identity used in every edition: { id, version, repoUrl (https, no .git), homepage }. */
+export function collectionIdentity(pkg) {
+  const raw = (typeof pkg.repository === "string" ? pkg.repository : pkg.repository?.url) ?? pkg.homepage;
+  if (!pkg.name || !pkg.version || !raw) throw new Error("package.json needs name, version and repository.url (or homepage)");
+  const repoUrl = raw.replace(/^git\+/, "").replace(/\.git$/, "").replace(/\/+$/, "");
+  return { id: pkg.name, version: pkg.version, repoUrl, homepage: pkg.homepage ?? repoUrl };
+}
+
 export const readPackage = (root) => JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 
 /** Sorted relative paths of committed manifests that differ from what package.json generates. */

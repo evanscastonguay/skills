@@ -8,6 +8,7 @@ import { execFileSync } from "node:child_process";
 import { build } from "../scripts/build.mjs";
 import { listZip, readZip } from "../scripts/lib/zip.mjs";
 import { EXPECTED_SKILLS, loadCollection } from "../scripts/lib/skills.mjs";
+import { isExternalOrAnchor, markdownLinks } from "../scripts/lib/markdown.mjs";
 
 const REPO = new URL("..", import.meta.url).pathname;
 const VERSION = JSON.parse(readFileSync(join(REPO, "package.json"), "utf8")).version;
@@ -210,4 +211,106 @@ test("without SOURCE_COMMIT the build stamps git HEAD", () => {
   delete env.SOURCE_COMMIT;
   execFileSync(process.execPath, [join(root, "scripts/build.mjs")], { cwd: root, env });
   assert.match(readFileSync(join(root, "dist/chat", `tdd-${VERSION}.md`), "utf8"), new RegExp(`Source commit: ${git("rev-parse", "HEAD")} `));
+});
+
+test("plugin id, repository URL and edition identity come from package.json", () => {
+  const root = fixtureRoot();
+  const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+  pkg.name = "acme-kit";
+  pkg.homepage = "https://example.org/acme-kit";
+  pkg.repository = { type: "git", url: "git+https://github.com/acme/kit.git" };
+  writeFileSync(join(root, "package.json"), JSON.stringify(pkg));
+  const outDir = mkdtempSync(join(tmpdir(), "build-out-"));
+  writeFileSync(join(outDir, "acme-kit-0.0.1-plugin.zip"), "old");
+  build({ root, outDir, sourceCommit: COMMIT });
+  assert.ok(!existsSync(join(outDir, "acme-kit-0.0.1-plugin.zip")), "stale plugin zip of this id removed");
+  const zip = join(outDir, `acme-kit-${VERSION}-plugin.zip`);
+  const stamp = readZip(zip).get("EDITION.txt").toString();
+  assert.match(stamp, /^acme-kit — acme-kit version /);
+  assert.match(stamp, /\(https:\/\/github\.com\/acme\/kit\)/);
+  const skillStamp = readZip(join(outDir, "skills", `tdd-${VERSION}.zip`)).get("tdd/EDITION.txt").toString();
+  assert.match(skillStamp, /acme-kit version/);
+  const md = readFileSync(join(outDir, "chat", `s3-define-${VERSION}.md`), "utf8");
+  assert.match(md, /Collection: acme-kit, version/);
+  assert.match(md, /Source commit: \S+ \(https:\/\/github\.com\/acme\/kit\)/);
+  assert.match(md, /Home: https:\/\/example\.org\/acme-kit/);
+  assert.doesNotMatch(md + stamp + skillStamp, /evanscastonguay-skills|github\.com\/evanscastonguay/);
+});
+
+test("relative links inside fenced code or inline code are left alone, not rejected", () => {
+  const root = fixtureRoot();
+  const example = "```md\nSee [notes](notes/local.md) and ![x](img.png).\n```";
+  const tilde = "~~~\n[other](../outside.md)\n~~~";
+  writeFileSync(join(root, "skills/handoff/SKILL.md"),
+    readFileSync(join(root, "skills/handoff/SKILL.md"), "utf8") + `\n${example}\n\n${tilde}\n\nInline: \`[a](b.md)\`.\n`);
+  const outDir = mkdtempSync(join(tmpdir(), "o-"));
+  build({ root, outDir, sourceCommit: COMMIT });
+  const md = readFileSync(join(outDir, "chat", `handoff-${VERSION}.md`), "utf8");
+  assert.ok(md.includes(example) && md.includes(tilde) && md.includes("`[a](b.md)`"), "code kept verbatim");
+});
+
+test("validate and build agree on junk: a stray file validate rejects is never shipped", () => {
+  const root = fixtureRoot();
+  writeFileSync(join(root, "skills/fog/cache.pyc"), "junk");
+  writeFileSync(join(root, "skills/fog/notes.md~"), "junk");
+  writeFileSync(join(root, "skills/fog/Thumbs.db"), "junk");
+  const outDir = mkdtempSync(join(tmpdir(), "o-"));
+  build({ root, outDir, sourceCommit: COMMIT });
+  const names = listZip(join(outDir, "skills", `fog-${VERSION}.zip`)).map((e) => e.name);
+  for (const junk of ["cache.pyc", "notes.md~", "Thumbs.db", ".DS_Store"]) assert.ok(!names.includes(`fog/${junk}`), junk);
+});
+
+const UPSTREAM = { // independent source: THIRD_PARTY_NOTICES.md table, read by eye
+  tdd: [["tdd/SKILL.md", "b2039ab"], ["tdd/*.md", "985d8fc"]],
+  "ubiquitous-language": [["ubiquitous-language/SKILL.md", "eebfb3c"]],
+  "s2-grill-me": [["skills/grill-me/SKILL.md", "383b6a0"]],
+  handoff: [["skills/productivity/handoff/SKILL.md", "d54c497"]],
+};
+const MIT_PERMISSION = "Permission is hereby granted, free of charge, to any person obtaining a copy";
+const MIT_WARRANTY = 'THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND';
+
+test("chat edition frame states the tools rule once", () => {
+  for (const name of EXPECTED_SKILLS) {
+    const md = chat(name);
+    const frame = md.slice(md.indexOf("## How to use this edition"), md.indexOf("## When to use"));
+    assert.equal(frame.match(/act only through tools you actually have/gi).length, 1, name);
+  }
+});
+
+test("every chat edition ends with a license footer; adapted skills carry the upstream attribution and MIT notice", () => {
+  for (const name of EXPECTED_SKILLS) {
+    const md = chat(name);
+    const footer = md.slice(md.lastIndexOf("\n## License"));
+    assert.ok(md.lastIndexOf("\n## License") > 0, `${name}: has footer`);
+    assert.match(footer, /MIT/, name);
+    assert.match(footer, /Copyright \(c\) 2026 Evans Castonguay/, name);
+    if (UPSTREAM[name]) {
+      for (const [path, rev] of UPSTREAM[name]) {
+        assert.ok(footer.includes(`\`${path}\``) && footer.includes(rev), `${name}: ${path} @ ${rev}`);
+      }
+      assert.match(footer, /Copyright \(c\) 2026 Matt Pocock/, name);
+      assert.ok(footer.includes(MIT_PERMISSION) && footer.includes(MIT_WARRANTY), `${name}: full MIT notice`);
+    } else {
+      assert.doesNotMatch(footer, /Matt Pocock|mattpocock/, `${name}: no upstream notice`);
+    }
+  }
+});
+
+test("plugin zip has no relative link that points outside the archive; repo docs become versioned GitHub URLs", () => {
+  const { outDir } = built();
+  const content = readZip(join(outDir, `evanscastonguay-skills-${VERSION}-plugin.zip`));
+  const names = [...content.keys()];
+  const resolves = (target) => names.includes(target) || names.some((n) => n.startsWith(target.endsWith("/") ? target : `${target}/`));
+  for (const [name, data] of content) {
+    if (!name.endsWith(".md")) continue;
+    const dir = name.includes("/") ? name.slice(0, name.lastIndexOf("/") + 1) : "";
+    for (const link of markdownLinks(data.toString())) {
+      if (isExternalOrAnchor(link)) continue;
+      const target = join(dir, decodeURI(link.replace(/[?#].*$/, "")));
+      assert.ok(resolves(target), `${name}: ${link}`);
+    }
+  }
+  const readme = content.get("README.md").toString();
+  assert.ok(readme.includes(`(https://github.com/evanscastonguay/skills/blob/v${VERSION}/docs/install.md)`));
+  assert.ok(readme.includes("](LICENSE)"), "links to shipped files stay relative");
 });
