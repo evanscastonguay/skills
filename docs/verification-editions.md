@@ -14,6 +14,7 @@ Date 2026-11-28. Client: Claude Code 2.1.332 (`claude -p`), model claude-sonnet-
   - two builds give identical `SHA256SUMS`, and stale artifacts are removed;
   - the CLI stamps `SOURCE_COMMIT` or git HEAD.
 - Reproducibility on the real tree: two `SOURCE_COMMIT=x npm run build` runs gave byte-identical `SHA256SUMS`. The system `unzip -t` accepts the archives.
+- Across machines, chat editions are byte-identical but ZIPs need not be. Deflate output depends on the zlib build that Node ships. The v0.1.0 ZIPs built locally (Node 24, macOS) and in CI (Node 22, Linux) had identical entries, timestamps and modes, but different compressed bytes. Treat the release `SHA256SUMS` as authoritative, and compare extracted contents when rebuilding elsewhere.
 - A dirty tree is stamped `<sha>-dirty`.
 
 ## Chat editions, no plugin, no tools
