@@ -22,13 +22,13 @@ Every release is tagged `v<version>` on GitHub, and its notes come from [CHANGEL
 ## Codex plugin
 
 - `codex plugin marketplace upgrade [name]` refreshes a marketplace that was added from Git (`owner/repo` or a Git URL). With no name it refreshes every Git marketplace. A marketplace added from a local path cannot be upgraded; Codex answers "is not configured as a Git marketplace".
-- Check the result with `codex plugin list`, which shows the installed version. If the version did not change after an upgrade, run `codex plugin add evanscastonguay-skills@evanscastonguay` again. Whether an upgrade alone moves an installed plugin to the new version has not been verified yet for this collection.
+- Check the result with `codex plugin list`, which shows the installed version. In testing (codex-cli 0.163.0, 0.1.0 → 0.1.1), `codex plugin marketplace upgrade evanscastonguay` alone moved the installed plugin to the new version and replaced its cache. If the version still has not changed, run `codex plugin add evanscastonguay-skills@evanscastonguay` again.
 - `codex plugin remove` deletes the plugin's cache. `codex plugin marketplace remove` deletes the marketplace entry from `~/.codex/config.toml`.
 
 ## Editable skills (skills CLI)
 
 - Scope follows `-g`: without it, the command acts on the current project (`.agents/skills/`, `skills-lock.json`); with it, on your user folders. Use the same scope for `update` and `remove` as you used for `add`.
-- `npx skills@latest update` re-fetches skills that were installed from GitHub and overwrites local edits, so commit or copy your edits first. Skills added from a local path are not tracked for updates.
+- `npx skills@latest update` re-fetches skills that were installed from GitHub and overwrites local edits, so commit or copy your edits first. It compares skill-file hashes, so a release that changes only docs or tooling (as v0.1.1 did) reports "All project skills are up to date". Skills added from a local path are not tracked for updates.
 - `npx skills@latest remove <name>` removes the copy, its agent links (such as `.claude/skills/<name>`) and its `skills-lock.json` entry. `-s '*'` removes all of them.
 
 ## Manual copies
@@ -40,3 +40,15 @@ If you copied `skills/<name>/` into a skills folder yourself, nothing tracks tha
 Upload bundles, Plugin ZIPs and chat editions are **Snapshot installs**. They carry their version and source commit in `EDITION.txt` or in the chat edition header. Nothing in them checks for updates. To update one, download the newer asset from the [releases page](https://github.com/evanscastonguay/skills/releases), remove the old upload (or pasted text), and upload or paste the new one. Check a download with `shasum -a 256 -c SHA256SUMS --ignore-missing` in the folder that holds the assets and the release's `SHA256SUMS`.
 
 An exception is a plugin added to a Claude.ai account from a GitHub marketplace, not as an uploaded file. That one is managed: use "Check for updates", or turn on "Sync automatically" for that marketplace ([Claude plugins overview](https://claude.com/docs/plugins/overview)).
+
+## Tested lifecycle
+
+Tested on 2026-11-28 with installs from GitHub `evanscastonguay/skills` into disposable homes and projects. Your own config files were left unchanged.
+
+| Client | Install 0.1.0 | Update to 0.1.1 | Remove |
+| --- | --- | --- | --- |
+| Claude Code 2.1.332 | `marketplace add` + `plugin install` | `marketplace update` + `plugin update`: "updated from 0.1.0 to 0.1.1" | `plugin uninstall`: removed from `plugin list`. The 0.1.0 and 0.1.1 cache folders stay until Claude Code cleans them up |
+| codex-cli 0.163.0 | `marketplace add` + `plugin add` | `marketplace upgrade` alone moved it to 0.1.1 | `plugin remove`: "not installed", cache folder deleted |
+| skills CLI 1.9.1 (project) | `add evanscastonguay/skills -s '*' -a cursor` | `update`: up to date (no skill files changed in 0.1.1) | `remove --all`: `.agents/skills` empty |
+
+Not tested: Cursor and Codex IDE loading the installed skills, Codex model turns (account usage limit), and Claude.ai or ChatGPT uploads.

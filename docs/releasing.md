@@ -52,7 +52,7 @@ So `check.yml` does not run on its own on that PR. To get checks, do one of thes
 - push a commit to the PR branch, for example `git commit --allow-empty -m "Run checks"`;
 - close and reopen the PR.
 
-A GitHub App token or a personal access token in place of `GITHUB_TOKEN` would make the checks run without approval; this repository does not use one. Confirm this behaviour on the first real Version Packages PR.
+A GitHub App token or a personal access token in place of `GITHUB_TOKEN` would make the checks run without approval; this repository does not use one. Confirmed on the first Version Packages PR ([#4](https://github.com/evanscastonguay/skills/pull/4)): its Check run was created with conclusion `action_required`. Approving it from the command line also works: `gh api -X POST repos/evanscastonguay/skills/actions/runs/<run-id>/approve`. **Wait for that check to pass before merging.** #4 was merged with a failing check, and its Release run failed. The fix in #5 re-ran Release, which then published v0.1.1.
 
 The Release workflow runs the tests, validation and manifest check again before it publishes, so an unchecked Version Packages PR cannot release a broken build.
 
