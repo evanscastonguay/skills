@@ -1,0 +1,15 @@
+{
+  "name": "evanscastonguay",
+  "owner": {
+    "name": "Evans Castonguay",
+    "url": "https://github.com/evanscastonguay"
+  },
+  "description": "Evans Castonguay's conversation skills: a six-step problem-solving method plus TDD, grilling, handoff, glossary and fog-of-war orientation.",
+  "plugins": [
+    {
+      "name": "evanscastonguay-skills",
+      "source": "./",
+      "description": "Evans Castonguay's conversation skills: a six-step problem-solving method plus TDD, grilling, handoff, glossary and fog-of-war orientation."
+    }
+  ]
+}
