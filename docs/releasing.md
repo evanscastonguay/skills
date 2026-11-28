@@ -17,7 +17,7 @@
    4. uploads every missing or different asset with `--clobber`;
    5. publishes the draft.
 
-The release assets are the 23 editions from `dist/` plus a `SHA256SUMS` that lists them by file name. GitHub stores assets flat, so the release `SHA256SUMS` lists file names without the `skills/` and `chat/` folders; check downloads with `shasum -a 256 -c SHA256SUMS`.
+The release assets are every edition in `dist/` plus a `SHA256SUMS` that lists them by file name. GitHub stores assets flat, so the release `SHA256SUMS` lists file names without the `skills/` and `chat/` folders. Check a download with `shasum -a 256 -c SHA256SUMS --ignore-missing` in the folder that holds the assets and the release's `SHA256SUMS`.
 
 `release.mjs` is idempotent:
 - On a complete release it does nothing and exits 0. That is also what happens on a push to `main` that carries no version bump. If the tag points at an earlier commit, the script checks only that the release is complete; it never replaces assets with a build of a different commit.
@@ -43,9 +43,16 @@ In Settings → Actions → General → Workflow permissions:
 
 ## Checks on the Version Packages PR
 
-The Version Packages PR is opened with `GITHUB_TOKEN`. A pull request created that way does not run `check.yml` like a normal PR. GitHub creates the run in an approval-required state, and someone with write access must click "Approve workflows to run" ([GitHub docs](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)). Other ways to get checks:
-- close and reopen the PR yourself;
-- push a commit to its branch yourself.
+The Version Packages PR is opened and updated with `GITHUB_TOKEN`. GitHub's documentation ([Triggering a workflow from a workflow](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow#triggering-a-workflow-from-a-workflow), [GITHUB_TOKEN](https://docs.github.com/en/actions/concepts/security/github_token)) says that events triggered by `GITHUB_TOKEN` create no new workflow runs, with two exceptions:
+- `workflow_dispatch` and `repository_dispatch` always create runs.
+- A `pull_request` event of type `opened`, `synchronize` or `reopened` from a PR that a workflow created or updated with `GITHUB_TOKEN` creates runs in an approval-required state. A user with write access starts them with "Approve workflows to run" in the PR's merge box.
+
+So `check.yml` does not run on its own on that PR. To get checks, do one of these yourself:
+- select "Approve workflows to run";
+- push a commit to the PR branch, for example `git commit --allow-empty -m "Run checks"`;
+- close and reopen the PR.
+
+A GitHub App token or a personal access token in place of `GITHUB_TOKEN` would make the checks run without approval; this repository does not use one. Confirm this behaviour on the first real Version Packages PR.
 
 The Release workflow runs the tests, validation and manifest check again before it publishes, so an unchecked Version Packages PR cannot release a broken build.
 

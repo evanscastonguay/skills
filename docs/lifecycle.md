@@ -1,6 +1,6 @@
 # Install, update and remove
 
-Each route below gets the same eleven skills. Use one route per agent; [install.md](install.md) has the install details and scopes, and [migration.md](migration.md) covers copies left by the old `release.sh` of agentic-problem-solving.
+Each route below gets the same skills. Use one route per agent; [install.md](install.md) has the install details and scopes, and [migration.md](migration.md) covers copies left by the old `release.sh` of agentic-problem-solving.
 
 Every release is tagged `v<version>` on GitHub, and its notes come from [CHANGELOG.md](../CHANGELOG.md). A **Managed install** can be updated from its source. A **Snapshot install** never updates; you replace it by hand.
 
@@ -10,7 +10,7 @@ Every release is tagged `v<version>` on GitHub, and its notes come from [CHANGEL
 | Codex plugin | Managed | `codex plugin marketplace upgrade evanscastonguay` | `codex plugin remove evanscastonguay-skills@evanscastonguay`, then `codex plugin marketplace remove evanscastonguay` |
 | Editable skills (skills CLI) | Managed copies you may edit | `npx skills@latest update` (project) or `npx skills@latest update -g` (user) | `npx skills@latest remove <name>` or `remove -s '*'`, with `-g` for user scope |
 | Manual copy of `skills/<name>/` | Snapshot | Copy the folder again from a newer tag | Delete the folder |
-| Uploaded ZIP or pasted chat edition | Snapshot | Not possible; upload or paste the newer release asset | Delete it in the client, or remove the pasted text |
+| Upload bundle, Plugin ZIP or Chat edition | Snapshot | Not possible; upload or paste the newer release asset | Delete it in the client, or remove the pasted text |
 
 ## Claude Code plugin
 
