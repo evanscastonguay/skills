@@ -102,7 +102,7 @@ test("reports stray files such as .DS_Store inside or beside skills", () => {
 
 test("reports manifests that are stale relative to package.json", () => {
   const root = fixture();
-  edit(root, "package.json", (t) => t.replace('"version": "0.1.0"', '"version": "0.2.0"'));
+  edit(root, "package.json", (t) => t.replace(/"version": "[^"]+"/, '"version": "99.0.0"'));
   assert.deepEqual(validateRepo(root), [
     ".claude-plugin/plugin.json: out of date with package.json; run npm run gen:manifests",
     "plugin.json: out of date with package.json; run npm run gen:manifests",

@@ -24,17 +24,21 @@ test("npm run version:packages turns a patch changeset into one new version ever
   git("add", "-A");
   git("commit", "-qm", "changeset");
 
+  const [major, minor, patch] = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version.split(".").map(Number);
+  const prev = `${major}.${minor}.${patch}`;
+  const next = `${major}.${minor}.${patch + 1}`;
+
   execFileSync(npm, ["run", "version:packages"], { cwd: root, stdio: "pipe" });
 
   const read = (f) => JSON.parse(readFileSync(join(root, f), "utf8"));
-  assert.equal(read("package.json").version, "0.1.1");
-  assert.equal(read("plugin.json").version, "0.1.1");
-  assert.equal(read(".claude-plugin/plugin.json").version, "0.1.1");
-  assert.equal(read("package-lock.json").version, "0.1.1");
-  assert.equal(read("package-lock.json").packages[""].version, "0.1.1");
+  assert.equal(read("package.json").version, next);
+  assert.equal(read("plugin.json").version, next);
+  assert.equal(read(".claude-plugin/plugin.json").version, next);
+  assert.equal(read("package-lock.json").version, next);
+  assert.equal(read("package-lock.json").packages[""].version, next);
   assert.deepEqual(manifestDrift(root), []);
   const changelog = readFileSync(join(root, "CHANGELOG.md"), "utf8");
-  assert.ok(changelog.indexOf("## 0.1.1") < changelog.indexOf("## 0.1.0"), changelog);
-  assert.match(changelog, /## 0\.1\.1\n\n### Patch Changes\n\n- [0-9a-f]{7}: Fix the handoff wording\./);
+  assert.ok(changelog.indexOf(`## ${next}`) < changelog.indexOf(`## ${prev}`), changelog);
+  assert.match(changelog, new RegExp(`## ${next.replaceAll(".", "\\.")}\\n\\n### Patch Changes\\n\\n- [0-9a-f]{7}: Fix the handoff wording\\.`));
   assert.ok(!existsSync(join(root, ".changeset/brave-fix.md")), "changeset consumed");
 });
