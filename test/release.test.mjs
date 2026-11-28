@@ -191,6 +191,17 @@ test("an immutable published release that lacks assets fails with a clear messag
   assert.deepEqual(remote.mutations(), []);
 });
 
+test("a gh that does not know the isImmutable field still releases, treating the release as mutable", () => {
+  const f = fixture();
+  const remote = new FakeRemote({ tag: HEAD, release: { isDraft: false, assets: completeAssets(f).slice(1) } });
+  const run = (cmd, args) => (cmd === "gh" && args[1] === "view" && args.at(-1).includes("isImmutable")
+    ? { status: 1, stdout: "", stderr: 'Unknown JSON field: "isImmutable"\nAvailable fields:\n  apiUrl\n  assets\n  isDraft\n' }
+    : remote.run(cmd, args));
+  publish({ ...f, run, log: () => {} });
+  assert.deepEqual(remote.release.assets.map((a) => a.name).sort(), ASSET_NAMES);
+  assert.equal(remote.mutations().length, 1);
+});
+
 test("no CHANGELOG section for the version: fails before touching the remote", () => {
   const f = fixture({ changelog: "# x\n\n## 0.0.1\n\n- older\n" });
   const remote = new FakeRemote();

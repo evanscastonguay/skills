@@ -41,10 +41,12 @@ function sameAsset(remote, local) {
 }
 
 export function publish({ root, outDir = join(root, "dist"), run, build, log = console.log }) {
-  const call = (cmd, args) => {
+  /** Run a command; throw on failure unless stderr matches `allow`, in which case return null. */
+  const call = (cmd, args, { allow } = {}) => {
     const r = run(cmd, args);
-    if (r.status !== 0) throw new Error(`${cmd} ${args.join(" ")} failed (exit ${r.status}): ${r.stderr.trim()}`);
-    return r.stdout;
+    if (r.status === 0) return r.stdout;
+    if (allow?.test(r.stderr)) return null;
+    throw new Error(`${cmd} ${args.join(" ")} failed (exit ${r.status}): ${r.stderr.trim()}`);
   };
   const pkg = readPackage(root);
   const tag = `v${pkg.version}`;
@@ -56,27 +58,26 @@ export function publish({ root, outDir = join(root, "dist"), run, build, log = c
   const notes = changelogSection(readFileSync(join(root, "CHANGELOG.md"), "utf8"), pkg.version);
 
   const head = call("git", ["rev-parse", "HEAD"]).trim();
-  const tagged = call("git", ["ls-remote", "--tags", "origin", `refs/tags/${tag}`]).trim().split(/\s+/)[0] || null;
-  if (!tagged) {
+  const tagCommit = call("git", ["ls-remote", "--tags", "origin", `refs/tags/${tag}`]).trim().split(/\s+/)[0] || null;
+  if (!tagCommit) {
     call("git", ["push", "origin", `${head}:refs/tags/${tag}`]);
     log(`pushed tag ${tag} at ${head}`);
   }
 
-  const view = run("gh", ["release", "view", tag, "--json", "isDraft,isImmutable,assets"]);
-  let release;
-  if (view.status === 0) release = JSON.parse(view.stdout);
-  else if (/release not found/i.test(view.stderr)) release = null;
-  else throw new Error(`gh release view ${tag} failed (exit ${view.status}): ${view.stderr.trim()}`);
+  // Older gh versions reject the isImmutable field: ask again without it and treat the release as mutable.
+  const view = (fields) => call("gh", ["release", "view", tag, "--json", fields], { allow: /release not found|Unknown JSON field: "isImmutable"/i });
+  const found = view("isDraft,isImmutable,assets") ?? view("isDraft,assets");
+  let release = found === null ? null : { isImmutable: false, ...JSON.parse(found) };
 
-  if (tagged && tagged !== head) {
+  if (tagCommit && tagCommit !== head) {
     // This version was tagged at an earlier commit; HEAD's build would carry a different source
     // stamp, so it must not replace anything. Only confirm that the release is complete.
     const complete = release && !release.isDraft && assets.every((a) => release.assets.some((r) => r.name === a.name));
     if (!complete) {
-      throw new Error(`release ${tag} is incomplete and its tag points to ${tagged}, not HEAD (${head}). `
+      throw new Error(`release ${tag} is incomplete and its tag points to ${tagCommit}, not HEAD (${head}). `
         + `Re-run the Release workflow (workflow_dispatch) from tag ${tag}, or bump the version with a changeset.`);
     }
-    log(`release ${tag} (tag at ${tagged}) is complete; nothing to do for HEAD ${head}`);
+    log(`release ${tag} (tag at ${tagCommit}) is complete; nothing to do for HEAD ${head}`);
     return;
   }
 
@@ -100,5 +101,5 @@ export function publish({ root, outDir = join(root, "dist"), run, build, log = c
     call("gh", ["release", "edit", tag, "--draft=false"]);
     log(`published release ${tag}`);
   }
-  if (!stale.length && !release.isDraft && tagged) log(`release ${tag} is complete; nothing to do`);
+  if (!stale.length && !release.isDraft && tagCommit) log(`release ${tag} is complete; nothing to do`);
 }
