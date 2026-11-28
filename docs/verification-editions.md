@@ -36,13 +36,12 @@ Editions were built from commit `4f7587f`.
 
 ## Plugin ZIP in Claude Code
 
-- **Branch manifests:** the manifests are owned by the parallel ticket and are not on this branch yet. To test them, a scratch merge of this branch with the local `t2/native` commit `4daaaf0` was built, then checked as follows:
-  - `npm test`: 41/41 passed after merging.
+- **With manifests:** checked on this branch after merging `integration` (`4daaaf0`, the native manifests ticket); merge commit `f86edcd`.
+  - `npm test`: 41/41 passed. `npm run validate`: "11 skills valid; manifests match package.json".
   - The plugin ZIP root contains `.claude-plugin/{plugin,marketplace}.json`, `plugin.json`, `README.md`, `LICENSE`, `THIRD_PARTY_NOTICES.md`, `EDITION.txt` and `skills/`.
-  - After extracting the ZIP, `claude plugin validate --strict` passes on both the root (marketplace) and `.claude-plugin/plugin.json`. `EDITION.txt` causes no warning.
+  - After extracting the ZIP, `claude plugin validate --strict` passes on both the root (marketplace) and `.claude-plugin/plugin.json`. `EDITION.txt` causes no warning. (This was run on a scratch merge of the same two commits.)
   - `claude -p --plugin-dir dist/evanscastonguay-skills-0.1.0-plugin.zip --setting-sources project`: the init event lists plugin `evanscastonguay-skills` version `0.1.0` and exactly 11 skills (`evanscastonguay-skills:fog` … `:ubiquitous-language`).
-  - This must be re-run on the integration tip after both tickets merge.
-- **Without manifests** (this branch alone): Claude Code still loads the 11 skills from the ZIP, but names the plugin after the file (`evanscastonguay-skills-0.1.0-plugin`). Ship the manifests in the ZIP.
+- **Without manifests** (before the merge): Claude Code still loads the 11 skills from the ZIP, but names the plugin after the file (`evanscastonguay-skills-0.1.0-plugin`). Ship the manifests in the ZIP.
 
 ## Not verified
 
