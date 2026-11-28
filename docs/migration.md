@@ -22,12 +22,13 @@ node scripts/legacy-inventory.mjs --home /path/to/other/home
 ```
 
 The script is read-only. It lists every entry in the folders above:
-- `remove` marks one of the eleven skills of this collection, a prompt, command or workflow generated from one of them, or a `.aps-managed` file.
-- `keep` marks anything else, such as your own skills, private skills deployed with `release.sh --extra-skills`, and client folders such as Codex's `.system`.
+- `remove` marks a skill of this collection that a `.aps-managed` file lists, a prompt, command or workflow generated from one of them (matched by file name), or a `.aps-managed` file.
+- `check` marks a skill folder or link with the name of a skill of this collection that no `.aps-managed` file lists. It may be your own skill or another tool's copy, so the script suggests no command for it. Inspect it and decide yourself.
+- `keep` marks anything else: your own skills, private skills deployed with `release.sh --extra-skills`, client folders such as Codex's `.system`, and links into `~/.agents/skills`, which are a global skills CLI install (the current editable route, not `release.sh`).
 
 It also shows the line range of any rules block, and it warns when legacy copies sit next to an installed `evanscastonguay-skills` plugin in `~/.claude/plugins/cache/` or `~/.codex/plugins/cache/`. At the end it prints suggested `rm` commands.
 
-A `remove` entry is matched by name. If you wrote a skill of your own called `tdd` or `handoff`, check it before you delete it.
+Generated prompts, commands and workflows are matched by file name. If you wrote a command of your own called `tdd.md` or `handoff.md`, check it before you delete it.
 
 ## 2. Remove the legacy items by hand
 
@@ -35,6 +36,6 @@ Review each suggested command, then run the ones you agree with. The script neve
 
 ## 3. Install one route
 
-Pick one route per agent from [install.md](install.md): the Claude Code plugin, the Codex plugin, or the skills CLI's editable copies. Then run the inventory again. It should report no `remove` entries and no duplicate warning.
+Pick one route per agent from [install.md](install.md): the Claude Code plugin, the Codex plugin, or the skills CLI's editable copies. Then run the inventory again. It should report no `remove` entries and no duplicate warning. A skills CLI install made with `-g` shows up as `keep` entries that link into `~/.agents/skills`. Any `check` entry left is yours to decide.
 
 Cursor and Windsurf used generated commands and workflows, not skills. The new routes do not produce those. For Cursor, use the editable skills route (`-a cursor`); for Windsurf, nothing in this collection has been tested.

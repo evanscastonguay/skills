@@ -1,7 +1,7 @@
 // Read-only inventory of what the old release.sh of evanscastonguay/agentic-problem-solving
 // installed under a HOME directory. It never writes or deletes; it only suggests commands.
-import { existsSync, lstatSync, readdirSync, readFileSync, readlinkSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, lstatSync, readdirSync, readFileSync, readlinkSync, realpathSync, statSync } from "node:fs";
+import { dirname, join, resolve, sep } from "node:path";
 import { EXPECTED_SKILLS } from "./skills.mjs";
 
 const MARKER = ".aps-managed";
@@ -19,6 +19,8 @@ const GENERATED_DIRS = [
   { client: "Cursor", dir: ".cursor/commands", kind: "command" },
   { client: "Windsurf", dir: ".codeium/windsurf/global_workflows", kind: "workflow" },
 ];
+// Where a global skills CLI install (`npx skills add -g`) keeps its copies; client folders link here.
+const SKILLS_CLI_DIR = ".agents/skills";
 const RULE_FILES = [".claude/CLAUDE.md", ".codex/AGENTS.md"];
 const PLUGIN_CACHES = [
   { client: "Claude Code", dir: ".claude/plugins/cache" },
@@ -29,6 +31,13 @@ const quote = (p) => `'${p.replaceAll("'", "'\\''")}'`;
 const isDir = (p) => { try { return statSync(p).isDirectory(); } catch { return false; } };
 const isDirOrLink = (p) => { try { const s = lstatSync(p); return s.isDirectory() || s.isSymbolicLink(); } catch { return false; } };
 const list = (dir) => (isDir(dir) ? readdirSync(dir).sort() : []);
+const real = (p) => { try { return realpathSync(p); } catch { return resolve(p); } };
+/** True when the symlink at path resolves to somewhere inside dir. */
+const linksInto = (path, link, dir) => {
+  const target = real(resolve(dirname(path), link));
+  const root = real(dir);
+  return target === root || target.startsWith(root + sep);
+};
 
 function markerNames(dir) {
   const path = join(dir, MARKER);
@@ -49,8 +58,18 @@ function scanTarget(home, { client, dir, kind }, nameOf) {
     const listed = managed?.includes(entry) ?? false;
     let status, reason;
     if (name && EXPECTED_SKILLS.includes(name)) {
-      status = "remove";
-      reason = listed ? `listed in ${MARKER}` : "same name as a skill of this collection";
+      if (link && kind === "skill" && linksInto(path, link, join(home, SKILLS_CLI_DIR))) {
+        status = "keep";
+        reason = `skills CLI global install in ~/${SKILLS_CLI_DIR} (a current route, not release.sh)`;
+      } else if (listed || kind !== "skill") {
+        // release.sh lists what it wrote in .aps-managed. Generated prompts, commands and workflows
+        // are plain <skill>.md files that nothing else names that way, so they are matched by name.
+        status = "remove";
+        reason = listed ? `listed in ${MARKER}` : `named like a file release.sh generated (${MARKER} missing or incomplete)`;
+      } else {
+        status = "check";
+        reason = `same name as a skill of this collection, but not listed in ${MARKER}; it may be your own skill or another tool's copy, so inspect it before removing`;
+      }
     } else if (listed) {
       status = "keep";
       reason = "private skill deployed with release.sh --extra-skills; not part of this collection";

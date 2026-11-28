@@ -98,12 +98,49 @@ test("legacy skills, generated files and their markers are marked for removal; p
   assert.equal(report.commands.length, 11 + 1 + 2 + 1 + 2 + 1 + 1 + 1);
 });
 
-test("a symlinked legacy skill is removed as a link, never followed", () => {
+test("a symlinked skill listed in .aps-managed is removed as a link, never followed", () => {
+  const target = fakeHome(skill("tdd"));
+  const home = fakeHome({ ".claude/skills/tdd": { symlink: join(target, "tdd") }, ".claude/skills/.aps-managed": "tdd\n" });
+  const report = inventory(home);
+  assert.ok(report.commands.includes(`rm '${join(home, ".claude/skills/tdd")}'`), report.commands.join("\n"));
+  assert.match(report.items[0].reason, /symlink to /);
+});
+
+test("a skill folder with one of our names that no .aps-managed lists is only flagged for checking", () => {
+  const home = fakeHome({
+    ...skillsIn(".claude/skills", ["tdd", "handoff"]),
+    ".claude/skills/.aps-managed": "handoff\n",
+    ...skillsIn(".codex/skills", ["fog"]),
+  });
+  const report = inventory(home);
+  assert.equal(statusOf(report, ".claude/skills", "handoff"), "remove");
+  assert.equal(statusOf(report, ".claude/skills", "tdd"), "check");
+  assert.equal(statusOf(report, ".codex/skills", "fog"), "check");
+  assert.match(report.items.find((i) => i.entry === "tdd").reason, /not listed in \.aps-managed/);
+  assert.ok(!report.commands.some((c) => /tdd|fog/.test(c)), report.commands.join("\n"));
+  const text = cli(["--home", home]);
+  assert.match(text.stdout, /check +tdd/);
+});
+
+test("a symlink into ~/.agents/skills is a skills CLI install (the new route) and is kept", () => {
+  const home = fakeHome({
+    ...skillsIn(".agents/skills", ["tdd", "fog"]),
+    ".claude/skills/tdd": { symlink: "../../.agents/skills/tdd" },
+    ".claude/skills/.aps-managed": "tdd\n",
+  });
+  symlinkSync(join(home, ".agents/skills/fog"), join(home, ".claude/skills/fog"));
+  const report = inventory(home);
+  assert.equal(statusOf(report, ".claude/skills", "tdd"), "keep");
+  assert.equal(statusOf(report, ".claude/skills", "fog"), "keep");
+  assert.match(report.items.find((i) => i.entry === "tdd").reason, /skills CLI/);
+  assert.ok(!report.commands.some((c) => /tdd|fog/.test(c)), report.commands.join("\n"));
+});
+
+test("a symlink with one of our names that points elsewhere and is not listed is flagged for checking", () => {
   const target = fakeHome(skill("tdd"));
   const home = fakeHome({ ".claude/skills/tdd": { symlink: join(target, "tdd") } });
-  const report = inventory(home);
-  assert.deepEqual(report.commands, [`rm '${join(home, ".claude/skills/tdd")}'`]);
-  assert.match(report.items[0].reason, /symlink to /);
+  assert.equal(statusOf(inventory(home), ".claude/skills", "tdd"), "check");
+  assert.deepEqual(inventory(home).commands, []);
 });
 
 test("legacy copies next to an installed plugin raise a duplicate warning per client", () => {
@@ -150,7 +187,7 @@ test("the CLI rejects unknown arguments", () => {
 });
 
 test("a deploy folder that is itself a symlink (e.g. into a dotfiles repo) is still inventoried", () => {
-  const dotfiles = fakeHome(skill("tdd"));
+  const dotfiles = fakeHome({ ...skill("tdd"), ".aps-managed": "tdd\n" });
   const home = fakeHome({ ".claude/skills": { symlink: dotfiles } });
   assert.equal(statusOf(inventory(home), ".claude/skills", "tdd"), "remove");
 });
