@@ -4,7 +4,8 @@
 import { mkdtempSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
-import { inspectDist, parseSums, sha256 } from "./dist-check.mjs";
+import { inspectDist, parseSums } from "./dist-check.mjs";
+import { sha256File } from "./files.mjs";
 import { readPackage } from "./manifests.mjs";
 
 /** The `## <version>` section of a Changesets CHANGELOG.md, without its heading. */
@@ -29,7 +30,7 @@ export function releaseAssets(outDir) {
   if (new Set(assets.map((a) => a.name)).size !== assets.length) throw new Error("two artifacts share a file name; release assets must be unique");
   const flat = join(mkdtempSync(join(tmpdir(), "release-sums-")), "SHA256SUMS");
   writeFileSync(flat, sums.map(({ hash, file }) => `${hash}  ${basename(file)}\n`).join(""));
-  assets.push({ name: "SHA256SUMS", path: flat, sha256: sha256(flat) });
+  assets.push({ name: "SHA256SUMS", path: flat, sha256: sha256File(flat) });
   return assets;
 }
 

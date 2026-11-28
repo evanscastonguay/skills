@@ -1,9 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cpSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { chmodSync, cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { createHash } from "node:crypto";
+import { spawnSync } from "node:child_process";
 import { build } from "../scripts/build.mjs";
 import { publish } from "../scripts/lib/release.mjs";
 import { EXPECTED_SKILLS } from "../scripts/lib/skills.mjs";
@@ -217,9 +218,7 @@ test("a dist that fails inspection is never released", () => {
   assert.deepEqual(remote.calls, []);
 });
 
-test("node scripts/release.mjs exits non-zero when gh is not authenticated", async () => {
-  const { chmodSync, mkdirSync } = await import("node:fs");
-  const { spawnSync } = await import("node:child_process");
+test("node scripts/release.mjs exits non-zero when gh is not authenticated", () => {
   const root = mkdtempSync(join(tmpdir(), "rel-cli-"));
   for (const f of ["skills", "LICENSE", "THIRD_PARTY_NOTICES.md", "README.md", "package.json", "plugin.json", ".claude-plugin", "scripts"]) {
     cpSync(join(REPO, f), join(root, f), { recursive: true });

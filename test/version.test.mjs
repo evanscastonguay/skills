@@ -9,7 +9,7 @@ import { manifestDrift } from "../scripts/lib/manifests.mjs";
 const REPO = new URL("..", import.meta.url).pathname;
 const npm = process.platform === "win32" ? "npm.cmd" : "npm";
 
-test("npm run version turns a patch changeset into one new version everywhere", { timeout: 120_000 }, () => {
+test("npm run version:packages turns a patch changeset into one new version everywhere", { timeout: 120_000 }, () => {
   const root = mkdtempSync(join(tmpdir(), "version-"));
   for (const f of ["package.json", "package-lock.json", ".changeset/config.json", "scripts", "CHANGELOG.md", "plugin.json", ".claude-plugin"]) {
     cpSync(join(REPO, f), join(root, f), { recursive: true });
@@ -24,7 +24,7 @@ test("npm run version turns a patch changeset into one new version everywhere", 
   git("add", "-A");
   git("commit", "-qm", "changeset");
 
-  execFileSync(npm, ["run", "version"], { cwd: root, stdio: "pipe" });
+  execFileSync(npm, ["run", "version:packages"], { cwd: root, stdio: "pipe" });
 
   const read = (f) => JSON.parse(readFileSync(join(root, f), "utf8"));
   assert.equal(read("package.json").version, "0.1.1");

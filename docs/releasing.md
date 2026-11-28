@@ -5,7 +5,7 @@
 ## Flow
 
 1. **Changeset.** With a change that users should see, run `npx changeset`, choose patch, minor or major, and write one line for the changelog. Commit the file in `.changeset/` with the change.
-2. **Version Packages PR.** On every push to `main` the Release workflow runs [changesets/action](https://github.com/changesets/action) (pinned to v1.9.0). While changesets are pending, it opens or updates a pull request named "Version Packages". That PR runs `npm run version`, which:
+2. **Version Packages PR.** On every push to `main` the Release workflow runs [changesets/action](https://github.com/changesets/action) (pinned to v1.9.0). While changesets are pending, it opens or updates a pull request named "Version Packages". That PR runs `npm run version:packages`, which:
    - consumes the changesets;
    - bumps `package.json` and `package-lock.json`;
    - writes the new `CHANGELOG.md` section;

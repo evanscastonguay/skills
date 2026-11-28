@@ -1,9 +1,9 @@
 // Inspect a built dist/ before it is released: expected file set, SHA256SUMS, safe ZIP entries
 // and one version everywhere. Returns one string per problem; [] means the dist is releasable.
-import { createHash } from "node:crypto";
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { EXPECTED_SKILLS } from "./skills.mjs";
+import { listFiles, sha256File } from "./files.mjs";
 import { isJunkPath } from "./markdown.mjs";
 import { collectionIdentity } from "./manifests.mjs";
 import { listZip, readZip } from "./zip.mjs";
@@ -32,15 +32,6 @@ export const parseSums = (text) => text.split("\n").filter(Boolean).map((line) =
   if (!m) throw new Error(`SHA256SUMS: malformed line ${JSON.stringify(line)}`);
   return { hash: m[1], file: m[2] };
 });
-
-export const sha256 = (path) => createHash("sha256").update(readFileSync(path)).digest("hex");
-
-function filesUnder(dir, rel = "") {
-  return readdirSync(join(dir, rel)).flatMap((f) => {
-    const r = rel ? `${rel}/${f}` : f;
-    return statSync(join(dir, r)).isDirectory() ? filesUnder(dir, r) : [r];
-  });
-}
 
 const unsafe = (name) => !name || name.startsWith("/") || name.includes("\\") || /^[A-Za-z]:/.test(name)
   || name.split("/").some((seg) => seg === ".." || seg === "." || seg === "");
@@ -84,7 +75,7 @@ function zipProblems(rel, path, { skill, version }) {
 export function inspectDist(outDir, pkg) {
   const { id, version } = collectionIdentity(pkg);
   const expected = expectedArtifacts(pkg);
-  const present = existsSync(outDir) ? filesUnder(outDir).filter((f) => f !== "SHA256SUMS") : [];
+  const present = existsSync(outDir) ? listFiles(outDir).filter((f) => f !== "SHA256SUMS") : [];
   const problems = [];
   for (const f of expected) if (!present.includes(f)) problems.push(`missing artifact: ${f}`);
   for (const f of present) if (!expected.includes(f)) problems.push(`unexpected file: ${f}`);
@@ -95,7 +86,7 @@ export function inspectDist(outDir, pkg) {
     const listed = sums.map((s) => s.file);
     for (const { hash, file } of sums) {
       if (!present.includes(file)) problems.push(`SHA256SUMS: ${file} is listed but missing`);
-      else if (sha256(join(outDir, file)) !== hash) problems.push(`SHA256SUMS: ${file} does not match`);
+      else if (sha256File(join(outDir, file)) !== hash) problems.push(`SHA256SUMS: ${file} does not match`);
     }
     for (const f of present) if (!listed.includes(f)) problems.push(`SHA256SUMS: ${f} is not listed`);
   }
