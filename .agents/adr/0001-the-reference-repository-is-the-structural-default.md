@@ -25,3 +25,11 @@ The earlier maintainer notes said a `skills` key in a manifest makes Cursor and 
 Cursor's [plugins reference](https://cursor.com/docs/reference/plugins) (read 2026-11-28) confirms the replace half: a manifest `skills` field replaces folder discovery. But Cursor reads `.cursor-plugin/plugin.json` or a root Agent Plugins `plugin.json`, and does not mention `.claude-plugin/plugin.json`. The root `plugin.json` was removed with the custom build, so the `skills` array now lives only where Cursor does not look. And a list that names every skill gives the same set whether it replaces or adds. The Reference repository's choice, an explicit list of every promoted skill in `.claude-plugin/plugin.json`, stands.
 
 Cursor's docs describe default discovery as subfolders of `skills/` holding a `SKILL.md`, without saying it recurses, so a Cursor plugin might miss the grouped `skills/<group>/<name>/` layout. Cursor plugin installs stay unsupported; Cursor uses the skills CLI, which copies skill folders flat. No Cursor client was run for this record.
+
+## Other departures
+
+These need no verified finding, because they follow from what this repository is rather than from a disputed claim.
+
+- **No `scripts/list-skills.sh`.** The Reference repository ships it, but none of its rules or workflows call it, and `find skills -name SKILL.md` does the same job. It returns when a rule or workflow here needs it.
+- **A `docs/agents/issue-tracker.md` page.** The Reference repository documents only its triage labels. This repository adds a short tracker page so an agent knows where issues live and that they stay free of private identifiers. It covers only operations this repository uses.
+- **A Talks section in `README.md`.** The Reference repository has none. The six-step method is taught in talks and training guides, and the README points to the repository that holds them.

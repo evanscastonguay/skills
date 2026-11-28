@@ -1,11 +1,11 @@
 # Personal Conversation Skills
 
-A personal collection of reusable conversation methods for coding agents and chat assistants.
+A personal collection of reusable conversation methods for coding agents.
 
 ## Language
 
 **Conversation skill**:
-A reusable set of instructions for guiding an assistant through a particular kind of conversation or task, in a coding agent or a browser chat.
+A reusable set of instructions for guiding an assistant through a particular kind of conversation or task in a coding agent.
 _Avoid_: Coding-only skill
 
 **Skill collection**:

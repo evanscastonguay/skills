@@ -9,6 +9,15 @@
   "homepage": "https://github.com/evanscastonguay/skills",
   "repository": "https://github.com/evanscastonguay/skills",
   "license": "MIT",
+  "keywords": [
+    "problem-solving",
+    "skills",
+    "tdd",
+    "grilling",
+    "handoff",
+    "glossary",
+    "productivity"
+  ],
   "skills": [
     "./skills/problem-solving/s1-explore",
     "./skills/problem-solving/s2-clarify",
