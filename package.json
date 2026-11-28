@@ -9,5 +9,10 @@
   "license": "MIT",
   "type": "module",
   "engines": { "node": ">=22" },
-  "scripts": { "test": "node --test", "build": "node scripts/build.mjs" }
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build.mjs",
+    "validate": "node scripts/validate.mjs",
+    "gen:manifests": "node scripts/gen-manifests.mjs"
+  }
 }
