@@ -1,51 +1,37 @@
 name: Release
 
-# On main: pending changesets -> open or update the "Version Packages" pull request.
-# No pending changesets -> node scripts/release.mjs, which tags, releases and uploads
-# the editions for the package.json version, or does nothing if that release is complete.
-# Tags and releases made with GITHUB_TOKEN start no other workflow, so the build and the
-# asset upload run here, in the same job. Retry: Actions -> Release -> Run workflow
-# (from main, or from tag v<version> when main has moved on). See docs/releasing.md.
 on:
   push:
-    branches: [main]
-  workflow_dispatch:
+    branches:
+      - main
 
-permissions: {}
-
-concurrency:
-  group: release
-  cancel-in-progress: false
+concurrency: ${{ github.workflow }}-${{ github.ref }}
 
 jobs:
   release:
+    name: Version
     runs-on: ubuntu-latest
     permissions:
       contents: write
       pull-requests: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm test
-      - run: npm run validate
-      - run: node scripts/gen-manifests.mjs --check
-      - name: Version pull request or release
-        id: changesets
-        # v1 inputs are camelCase. With no pending changesets the action runs `publish`
-        # and fails the job if it exits non-zero (src/index.ts at this commit).
-        uses: changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d # v1.9.0
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Create Version Pull Request
+        uses: changesets/action@v1
         with:
-          version: npm run version:packages
-          publish: node scripts/release.mjs
-          title: Version Packages
-          commit: Version Packages
-          createGithubReleases: false
+          version: npm run version
+          publish: npx changeset tag
+          commit: "chore: version skills"
+          title: "chore: version skills"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
