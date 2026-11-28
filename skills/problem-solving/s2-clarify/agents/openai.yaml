@@ -1,0 +1,5 @@
+interface:
+  display_name: "S2 Clarify"
+  short_description: "Clarify a request with targeted questions"
+policy:
+  allow_implicit_invocation: false

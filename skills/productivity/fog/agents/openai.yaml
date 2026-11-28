@@ -1,0 +1,3 @@
+interface:
+  display_name: "Fog"
+  short_description: "Rebuild a you-are-here page for a session"

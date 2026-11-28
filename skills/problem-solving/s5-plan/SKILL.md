@@ -1,6 +1,7 @@
 ---
 name: s5-plan
-description: Step 5 of 6 — Define scope, phased steps, risks, tests, checkpoints, and the first action, then write the plan to a file. Use when the user asks for a plan, roadmap, or phased steps, or before implementing anything non-trivial.
+description: "Step 5 of 6: write a phased plan with scope, risks, tests, checkpoints and a first action."
+disable-model-invocation: true
 ---
 
 # Step 5 — Plan

@@ -1,0 +1,5 @@
+interface:
+  display_name: "S6 Implement"
+  short_description: "Change, test, self-review, open a PR"
+policy:
+  allow_implicit_invocation: false

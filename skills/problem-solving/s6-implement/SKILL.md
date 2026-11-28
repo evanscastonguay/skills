@@ -1,6 +1,7 @@
 ---
 name: s6-implement
-description: Step 6 of 6 — Local change to test to self-review to PR loop. Reduce uncertainty with small changes and fast feedback. Use when the user asks to implement, build, fix, or ship a change, when a plan file exists and is ready to execute, or to execute an agreed research, writing, strategy, or decision plan.
+description: "Step 6 of 6: small change, test, self-review and pull request loop."
+disable-model-invocation: true
 ---
 
 # Step 6 — Implement
@@ -15,7 +16,7 @@ Code changes follow the process below; research, writing, strategy, or decision 
 - clarify the goal and constraints
 - inspect current behavior (read the code before changing it)
 - create a feature branch from the default branch
-- TDD: write a failing test, make the smallest change, test passes
+- TDD: call the Skill tool with "tdd", then write a failing test, make the smallest change, test passes
 - run the full test suite to catch regressions
 - do the inline self-review (below)
 - commit and push

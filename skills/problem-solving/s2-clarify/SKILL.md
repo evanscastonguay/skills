@@ -1,6 +1,7 @@
 ---
 name: s2-clarify
-description: Step 2 of 6 — Ask targeted multiple-choice questions to clarify the request and confirm understanding before work begins. Use when a request is ambiguous, underspecified, or could be read more than one way, or when the user asks to clarify requirements.
+description: "Step 2 of 6: ask targeted multiple-choice questions until the request is clear."
+disable-model-invocation: true
 ---
 
 # Step 2 — Clarify

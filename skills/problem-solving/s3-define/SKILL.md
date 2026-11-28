@@ -1,6 +1,7 @@
 ---
 name: s3-define
-description: Step 3 of 6 — Define the problem statement, constraints, and success criteria before exploring solutions. Use when the user asks to define a problem or write a problem statement, or when scope and success criteria are unclear before choosing a solution.
+description: "Step 3 of 6: write the problem statement, constraints and success criteria."
+disable-model-invocation: true
 ---
 
 # Step 3 — Define

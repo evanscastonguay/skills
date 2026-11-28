@@ -1,6 +1,7 @@
 ---
 name: s4-solutions
-description: Step 4 of 6 — Provide 3 distinct solutions with pros/cons; use first principles to recommend the simplest effective one. Use when the user asks for options, approaches, alternatives, or a recommendation, or before committing to a design.
+description: "Step 4 of 6: compare three distinct solutions and recommend the simplest effective one."
+disable-model-invocation: true
 ---
 
 # Step 4 — Solutions

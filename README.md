@@ -1,6 +1,6 @@
 # skills
 
-Evans Castonguay's conversation skills for coding agents and chat assistants: a six-step problem-solving method plus a few supporting skills. Each skill is one folder under [`skills/`](skills/) with a `SKILL.md` and any files it needs. Installing adds skills only; it does not change your global instructions.
+Evans Castonguay's conversation skills for coding agents and chat assistants: a six-step problem-solving method plus a few supporting skills. Each skill is one folder in a group under [`skills/`](skills/) with a `SKILL.md` and any files it needs. Installing adds skills only; it does not change your global instructions.
 
 ## The skills
 

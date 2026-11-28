@@ -9,7 +9,7 @@ Every release is tagged `v<version>` on GitHub, and its notes come from [CHANGEL
 | Claude Code plugin | Managed | `claude plugin marketplace update evanscastonguay`, then `claude plugin update evanscastonguay-skills@evanscastonguay`, then restart | `claude plugin uninstall evanscastonguay-skills@evanscastonguay`, then `claude plugin marketplace remove evanscastonguay` |
 | Codex plugin | Managed | `codex plugin marketplace upgrade evanscastonguay` | `codex plugin remove evanscastonguay-skills@evanscastonguay`, then `codex plugin marketplace remove evanscastonguay` |
 | Editable skills (skills CLI) | Managed copies you may edit | `npx skills@latest update` (project) or `npx skills@latest update -g` (user) | `npx skills@latest remove <name>` or `remove -s '*'`, with `-g` for user scope |
-| Manual copy of `skills/<name>/` | Snapshot | Copy the folder again from a newer tag | Delete the folder |
+| Manual copy of `skills/<group>/<name>/` | Snapshot | Copy the folder again from a newer tag | Delete the folder |
 | Upload bundle, Plugin ZIP or Chat edition | Snapshot | Not possible; upload or paste the newer release asset | Delete it in the client, or remove the pasted text |
 
 ## Claude Code plugin
@@ -33,7 +33,7 @@ Every release is tagged `v<version>` on GitHub, and its notes come from [CHANGEL
 
 ## Manual copies
 
-If you copied `skills/<name>/` into a skills folder yourself, nothing tracks that copy. To update it, replace the folder with the one from a newer tag (`https://github.com/evanscastonguay/skills/tree/v<version>/skills/<name>`). To remove it, delete the folder.
+If you copied `skills/<group>/<name>/` into a skills folder yourself, nothing tracks that copy. To update it, replace the folder with the one from a newer tag (`https://github.com/evanscastonguay/skills/tree/v<version>/skills/<group>/<name>`; tags before v0.2.0 use `skills/<name>`). To remove it, delete the folder.
 
 ## Uploaded and pasted snapshots
 

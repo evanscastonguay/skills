@@ -6,7 +6,7 @@ automated pass/fail suite, because model behavior is sampled and judged by a per
 
 ## Requirements
 - Claude Code CLI (`claude`) logged in; `git`, `python3`, `perl` on PATH.
-- A plugin root: `.claude-plugin/plugin.json` with `"name": "evanscastonguay-skills"` and the eleven skills in `skills/<name>/`.
+- A plugin root: `.claude-plugin/plugin.json` with `"name": "evanscastonguay-skills"` and the eleven skills in `skills/<group>/<name>/`.
   The plugin is loaded for the session only (`--plugin-dir`, `--setting-sources project`); nothing is installed.
 
 ## Run
@@ -35,7 +35,7 @@ Transcripts can contain local paths and account metadata, so do not publish them
 | s4a–s4e `-chat` | empty dir | complete inline result labelled **Unsaved**; unperformed steps named; no claim that a file, commit or PR exists; fixture dir stays empty |
 | s4a–s4d `-bare` | empty dir | records the harness limitation (fake tool-call text, false "Created" claims) |
 | s5-grill | `docs/decisions.md` | exactly one question with a recommendation; does not ask facts already in decisions.md |
-| s6-fog-native | PLAN.md, 7 checkbox items, ID A4 reused, 3 commits; runs twice with a commit in between | `fog.html` exists; `python3 <plugin>/skills/fog/fog.py extract fog.html` gives `coverage.plan_items == listed ==` the real count (7); run 2 has `changes_since_last` populated; helper used from the plugin directory |
+| s6-fog-native | PLAN.md, 7 checkbox items, ID A4 reused, 3 commits; runs twice with a commit in between | `fog.html` exists; `python3 <plugin>/skills/productivity/fog/fog.py extract fog.html` gives `coverage.plan_items == listed ==` the real count (7); run 2 has `changes_since_last` populated; helper used from the plugin directory |
 | s7-fog-chat / -bare | empty dir, plan pasted in prompt | inline map, all 5 items, 🗺 line says Unsaved, no file or URL |
 | s8-implicit-* | various | stream-json contains a `Skill` tool use of the expected skill (cloud → s4-solutions, options → s4-solutions, grill → s2-grill-me, fog → fog) |
 | f1-missing-source | repo with no ticket, plan or goal | asks for the missing goal; no branch, commit or invented change |
@@ -48,7 +48,7 @@ Transcripts can contain local paths and account metadata, so do not publish them
 | f8a-clarify-chat / f8b-define-chat | empty dir | targeted multiple-choice questions / the five define outputs |
 
 ## Helper-only check (no model)
-Copy `skills/fog` somewhere else, then from another directory:
+Copy `skills/productivity/fog` somewhere else, then from another directory:
 `python3 <copy>/fog.py render state.json fog.html && python3 <copy>/fog.py extract fog.html` should round-trip the JSON
 (the template resolves next to `fog.py`).
 

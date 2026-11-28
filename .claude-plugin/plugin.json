@@ -8,5 +8,18 @@
   },
   "homepage": "https://github.com/evanscastonguay/skills",
   "repository": "https://github.com/evanscastonguay/skills",
-  "license": "MIT"
+  "license": "MIT",
+  "skills": [
+    "./skills/problem-solving/s1-explore",
+    "./skills/problem-solving/s2-clarify",
+    "./skills/problem-solving/s2-grill-me",
+    "./skills/problem-solving/s3-define",
+    "./skills/problem-solving/s4-solutions",
+    "./skills/problem-solving/s5-plan",
+    "./skills/problem-solving/s6-implement",
+    "./skills/engineering/tdd",
+    "./skills/productivity/fog",
+    "./skills/productivity/handoff",
+    "./skills/productivity/ubiquitous-language"
+  ]
 }
