@@ -1,5 +1,11 @@
 # evanscastonguay-skills
 
+## 0.1.1
+
+### Patch Changes
+
+- 981f410: Document that rebuilt ZIPs can differ in compressed bytes across Node/zlib builds; verify downloads against the release `SHA256SUMS`.
+
 ## 0.1.0
 
 ### Minor Changes
