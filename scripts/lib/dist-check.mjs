@@ -9,6 +9,12 @@ import { collectionIdentity } from "./manifests.mjs";
 import { listZip, readZip } from "./zip.mjs";
 
 const PLUGIN_MANIFESTS = ["plugin.json", ".claude-plugin/plugin.json"];
+const MARKETPLACE = ".claude-plugin/marketplace.json";
+
+/** Every "version" value anywhere in a parsed JSON document. */
+const versionsIn = (value) => (value && typeof value === "object"
+  ? Object.entries(value).flatMap(([k, v]) => (k === "version" && typeof v === "string" ? [v] : versionsIn(v)))
+  : []);
 
 /** Relative paths of every artifact a build of this package version must produce (SHA256SUMS excluded). */
 export function expectedArtifacts(pkg) {
@@ -54,17 +60,29 @@ function zipProblems(rel, path, { skill, version }) {
   if (problems.length) return problems;
   let content;
   try { content = readZip(path); } catch (e) { return [`${rel}: ${e.message}`]; }
+  const edition = skill ? `${skill}/EDITION.txt` : "EDITION.txt";
+  if (!content.has(edition)) problems.push(`${rel}: missing ${edition}`);
+  else if (!content.get(edition).toString().split("\n")[0].endsWith(` version ${version}`)) {
+    problems.push(`${rel}: ${edition} does not state version ${version}`);
+  }
   if (skill) return problems;
   for (const m of PLUGIN_MANIFESTS) {
     if (!content.has(m)) { problems.push(`${rel}: missing ${m}`); continue; }
     const found = JSON.parse(content.get(m).toString()).version;
     if (found !== version) problems.push(`${rel}: ${m} version is ${found}, not ${version}`);
   }
+  // The marketplace file carries no version today; if one is added, it must agree too.
+  if (!content.has(MARKETPLACE)) problems.push(`${rel}: missing ${MARKETPLACE}`);
+  else {
+    for (const found of versionsIn(JSON.parse(content.get(MARKETPLACE).toString()))) {
+      if (found !== version) problems.push(`${rel}: ${MARKETPLACE} version is ${found}, not ${version}`);
+    }
+  }
   return problems;
 }
 
 export function inspectDist(outDir, pkg) {
-  const { version } = collectionIdentity(pkg);
+  const { id, version } = collectionIdentity(pkg);
   const expected = expectedArtifacts(pkg);
   const present = existsSync(outDir) ? filesUnder(outDir).filter((f) => f !== "SHA256SUMS") : [];
   const problems = [];
@@ -82,6 +100,11 @@ export function inspectDist(outDir, pkg) {
     for (const f of present) if (!listed.includes(f)) problems.push(`SHA256SUMS: ${f} is not listed`);
   }
 
+  for (const rel of present.filter((f) => f.startsWith("chat/") && expected.includes(f))) {
+    if (!readFileSync(join(outDir, rel), "utf8").split("\n", 4).includes(`- Collection: ${id}, version ${version}`)) {
+      problems.push(`${rel}: header does not state version ${version}`);
+    }
+  }
   for (const rel of present.filter((f) => f.endsWith(".zip") && expected.includes(f))) {
     const skill = rel.startsWith("skills/") ? rel.slice("skills/".length, -`-${version}.zip`.length) : null;
     problems.push(...zipProblems(rel, join(outDir, rel), { skill, version }));
