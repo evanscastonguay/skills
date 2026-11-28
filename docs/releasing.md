@@ -17,7 +17,7 @@
    4. uploads every missing or different asset with `--clobber`;
    5. publishes the draft.
 
-The release assets are every edition in `dist/` plus a `SHA256SUMS` that lists them by file name. GitHub stores assets flat, so the release `SHA256SUMS` lists file names without the `skills/` and `chat/` folders. Check a download with `shasum -a 256 -c SHA256SUMS --ignore-missing` in the folder that holds the assets and the release's `SHA256SUMS`.
+The release assets are every edition in `dist/` plus a `SHA256SUMS` that lists them by file name. GitHub stores assets flat, so the release `SHA256SUMS` lists file names without the `skills/` and `chat/` folders. Check a download with `shasum -a 256 -c SHA256SUMS --ignore-missing` in the folder that holds the assets and the release's `SHA256SUMS`. A local rebuild reproduces the chat editions byte for byte, but its ZIPs can differ in compressed bytes when Node's zlib differs from CI's. Compare extracted contents instead.
 
 `release.mjs` is idempotent:
 - On a complete release it does nothing and exits 0. That is also what happens on a push to `main` that carries no version bump. If the tag points at an earlier commit, the script checks only that the release is complete; it never replaces assets with a build of a different commit.
