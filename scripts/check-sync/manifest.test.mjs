@@ -1,0 +1,38 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { makeRepo, runCheck } from "./repo.mjs";
+
+const manifest = (skills) => JSON.stringify({ name: "fixture", skills });
+
+test("fails when a promoted skill is missing from plugin.json", (t) => {
+  const { root, write } = makeRepo(t);
+  write(".claude-plugin/plugin.json", manifest([]));
+  const result = runCheck(root);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /\.claude-plugin\/plugin\.json skills: missing engineering\/tdd/);
+});
+
+test("fails when plugin.json lists a skill that is not promoted", (t) => {
+  const { root, write, addSkill } = makeRepo(t);
+  addSkill("misc", "scratch");
+  write(".claude-plugin/plugin.json", manifest(["./skills/engineering/tdd", "./skills/misc/scratch"]));
+  const result = runCheck(root);
+  assert.equal(result.status, 1);
+  assert.match(
+    result.stderr,
+    /\.claude-plugin\/plugin\.json skills: lists misc\/scratch, which is not a promoted skill/,
+  );
+});
+
+for (const entry of ["skills/engineering/tdd", "./skills/engineering/tdd/SKILL.md", "./engineering/tdd"]) {
+  test(`fails naming the malformed plugin.json entry ${entry}`, (t) => {
+    const { root, write } = makeRepo(t);
+    write(".claude-plugin/plugin.json", manifest([entry]));
+    const result = runCheck(root);
+    assert.equal(result.status, 1);
+    assert.ok(
+      result.stderr.includes(`.claude-plugin/plugin.json skills: malformed entry "${entry}"`),
+      result.stderr,
+    );
+  });
+}

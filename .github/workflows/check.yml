@@ -8,7 +8,7 @@ on:
 
 jobs:
   frontmatter:
-    name: SKILL.md frontmatter
+    name: Frontmatter and sync
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -26,3 +26,9 @@ jobs:
 
       - name: Check frontmatter
         run: npm run check-frontmatter
+
+      - name: Check sync
+        run: npm run check-sync
+
+      - name: Test sync check
+        run: npm run test-sync
