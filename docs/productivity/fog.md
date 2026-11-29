@@ -1,6 +1,6 @@
 # fog
 
-> **Archived.** Removed in 0.2.0, when this collection narrowed to the problem-solving method. It is no longer published and has no replacement.
+> **Archived.** Removed in 0.2.0, when this collection narrowed to the problem-solving method. It is retired and has no replacement.
 
 ## What it does
 

@@ -16,6 +16,10 @@ _Avoid_: Six-step method when referring to the entire collection
 The ordered explore, clarify, define, compare solutions, plan, and implement sequence within the **Skill collection**.
 _Avoid_: The entire skill collection
 
+**Step variant**:
+A skill that performs one step of the **Six-step method** in a different way than the step's main skill, suited to a different kind of problem.
+_Avoid_: Extra step, seventh step
+
 **Reference repository**:
 Matt Pocock's public skills repository, the model for this repository's structure, conventions and distribution. When a structural choice is unclear, its decision is the default. It is never a source of skill content. Its plugin may be used as a tool when working on this repository; no skill here requires it.
 _Avoid_: Upstream, dependency
