@@ -35,3 +35,7 @@ _Avoid_: Snapshot install
 **Snapshot install**:
 A copy of one version that never updates itself, such as a skill folder copied by hand or a v0.1 release download. The user replaces or removes it by hand.
 _Avoid_: Subscription
+
+**Verification record**:
+A written claim that something was checked against a real client, kept in an ADR, docs page, issue or PR, such as the findings in ADR 0001. It names the install it was checked on.
+_Avoid_: Test result, proof
