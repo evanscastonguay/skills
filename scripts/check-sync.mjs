@@ -3,10 +3,12 @@
 // non-promoted skills appear in none of them; each skill's invocation is
 // declared the same way for Claude Code and Codex; CLAUDE.md links to AGENTS.md.
 import { existsSync, lstatSync, readFileSync, readdirSync, readlinkSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { parse } from "yaml";
 
-const root = new URL("..", import.meta.url).pathname;
+// Usage: node scripts/check-sync.mjs [root]. The root defaults to this repo;
+// tests pass a throwaway tree.
+const root = process.argv[2] ? resolve(process.argv[2]) : new URL("..", import.meta.url).pathname;
 const PROMOTED = ["problem-solving", "engineering"];
 const failures = [];
 const read = (path) => readFileSync(join(root, path), "utf8");
