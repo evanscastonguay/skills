@@ -6,14 +6,13 @@ Skills are organized into group folders under `skills/`:
 
 - `problem-solving/`: the six-step method (s1 to s6) and s2-grill-me
 - `engineering/`: code work
-- `productivity/`: general workflow tools, not code-specific
 - `misc/`: kept around but rarely used, not promoted
 - `in-progress/`: public on purpose, feedback wanted, not shipped in the plugin
 - `deprecated/`: no longer used
 
 Create `misc/`, `in-progress/` or `deprecated/` only when the first skill moves into it. A skill's helper files stay beside its `SKILL.md`.
 
-`problem-solving/`, `engineering/` and `productivity/` are the **promoted** groups: the plugin ships exactly their skills. Each promoted skill is linked from the top-level `README.md` and its group `README.md` (one-line description, grouped into **User-invoked** and **Model-invoked**), listed in `.claude-plugin/plugin.json`'s `skills` array, and has a docs page at `docs/<group>/<skill-name>.md`. Skills in `misc/`, `in-progress/` and `deprecated/` appear in none of these (a promoted skill removed outright keeps its page, marked archived). `npm run check-sync` enforces this, the invocation pairing below, and the `CLAUDE.md` symlink.
+`problem-solving/` and `engineering/` are the **promoted** groups: the plugin ships exactly their skills. Each promoted skill is linked from the top-level `README.md` and its group `README.md` (one-line description, grouped into **User-invoked** and **Model-invoked**), listed in `.claude-plugin/plugin.json`'s `skills` array, and has a docs page at `docs/<group>/<skill-name>.md`. Skills in `misc/`, `in-progress/` and `deprecated/` appear in none of these (a promoted skill removed outright keeps its page, marked archived). `npm run check-sync` enforces this, the invocation pairing below, and the `CLAUDE.md` symlink.
 
 When you add, rename, or change the behaviour of a promoted skill, create or re-sync its docs page following [.agents/writing-docs.md](./.agents/writing-docs.md).
 

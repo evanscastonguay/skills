@@ -2,7 +2,7 @@
 
 This repository follows the **Reference repository**, [mattpocock/skills](https://github.com/mattpocock/skills) (examined at version 1.3.2), for structure, conventions, distribution and lifecycle. When a structural choice is unclear, its decision is the default, so a new question needs no new debate: look up what it does and copy the pattern.
 
-It never supplies skill content. No skill, wording or workflow is imported from it, and nothing here depends on its plugin. The skills it once inspired (tdd, handoff, s2-grill-me, ubiquitous-language) are this collection's own copies, credited in [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md). Its public-contributor files (scope bar, contributing guide, out-of-scope records, issue templates, label automation) and its router skill are not copied.
+It never supplies skill content. No skill, wording or workflow is imported from it, and nothing here depends on its plugin. The skills it once inspired (tdd, s2-grill-me) are this collection's own copies, credited in [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md). Its public-contributor files (scope bar, contributing guide, out-of-scope records, issue templates, label automation) and its router skill are not copied.
 
 Where this repository departs from the Reference repository, the departure is forced by a verified finding and recorded below. Checking an inherited claim is how a departure gets earned: a claim that fails verification is dropped, and one that holds is recorded here while the Reference repository's choice is kept as far as the finding allows.
 

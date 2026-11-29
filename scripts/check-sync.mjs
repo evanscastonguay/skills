@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { parse } from "yaml";
 
 const root = new URL("..", import.meta.url).pathname;
-const PROMOTED = ["problem-solving", "engineering", "productivity"];
+const PROMOTED = ["problem-solving", "engineering"];
 const failures = [];
 const read = (path) => readFileSync(join(root, path), "utf8");
 
