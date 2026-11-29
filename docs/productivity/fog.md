@@ -1,5 +1,7 @@
 # fog
 
+> **Archived.** Removed in 0.2.0, when this collection narrowed to the problem-solving method. It is no longer published and has no replacement.
+
 ## What it does
 
 `fog` rebuilds a plain-language "you are here" page for a long session and saves it as `fog.html`: the goal, what is done, in progress and left, what is waiting on you, and what every code and nickname in the conversation means. It replies in chat with a six-line summary and the link.

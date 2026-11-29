@@ -1,5 +1,7 @@
 # ubiquitous-language
 
+> **Archived.** Removed in 0.2.0, when this collection narrowed to the problem-solving method. Its replacement is `domain-modeling` in [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling), which maintains the whole domain model rather than one glossary.
+
 ## What it does
 
 `ubiquitous-language` extracts the domain terms from the current conversation into a glossary: each term with a one-sentence definition, the aliases to avoid, the relationships between terms, and a short example dialogue that uses them precisely. It also summarises what it found in the chat.

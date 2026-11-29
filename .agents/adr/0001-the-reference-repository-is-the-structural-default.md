@@ -2,7 +2,7 @@
 
 This repository follows the **Reference repository**, [mattpocock/skills](https://github.com/mattpocock/skills) (examined at version 1.3.2), for structure, conventions, distribution and lifecycle. When a structural choice is unclear, its decision is the default, so a new question needs no new debate: look up what it does and copy the pattern.
 
-It never supplies skill content. No skill, wording or workflow is imported from it, and nothing here depends on its plugin. The skills it once inspired (tdd, handoff, s2-grill-me, ubiquitous-language) are this collection's own copies, credited in [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md). Its public-contributor files (scope bar, contributing guide, out-of-scope records, issue templates, label automation) and its router skill are not copied.
+It never supplies skill content. No skill, wording or workflow is imported from it, and nothing here depends on its plugin. The one skill it inspired that remains, s2-grill-me, is this collection's own copy, credited in [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md); the copies of tdd, handoff and ubiquitous-language were removed by [ADR 0003](./0003-narrow-to-the-problem-solving-method.md). Its plugin may be used as a tool when working on this repository. Its public-contributor files (scope bar, contributing guide, out-of-scope records, issue templates, label automation) and its router skill are not copied.
 
 Where this repository departs from the Reference repository, the departure is forced by a verified finding and recorded below. Checking an inherited claim is how a departure gets earned: a claim that fails verification is dropped, and one that holds is recorded here while the Reference repository's choice is kept as far as the finding allows.
 
@@ -31,5 +31,5 @@ Cursor's docs describe default discovery as subfolders of `skills/` holding a `S
 These need no verified finding, because they follow from what this repository is rather than from a disputed claim.
 
 - **No `scripts/list-skills.sh`.** The Reference repository ships it, but none of its rules or workflows call it, and `find skills -name SKILL.md` does the same job. It returns when a rule or workflow here needs it.
-- **A `docs/agents/issue-tracker.md` page.** The Reference repository documents only its triage labels. This repository adds a short tracker page so an agent knows where issues live and that they stay free of private identifiers. It covers only operations this repository uses.
+- **A `docs/agents/issue-tracker.md` page.** The Reference repository documents only its triage labels. This repository keeps a tracker page because the Reference repository's issue skills (`to-tickets`, `triage`, `wayfinder`) need it when its plugin is used on this repository, and it records that issues stay free of private identifiers.
 - **A Talks section in `README.md`.** The Reference repository has none. The six-step method is taught in talks and training guides, and the README points to the repository that holds them.

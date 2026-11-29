@@ -5,15 +5,13 @@ When a structural choice is unclear, do what [mattpocock/skills](https://github.
 Skills are organized into group folders under `skills/`:
 
 - `problem-solving/`: the six-step method (s1 to s6) and s2-grill-me
-- `engineering/`: code work
-- `productivity/`: general workflow tools, not code-specific
 - `misc/`: kept around but rarely used, not promoted
 - `in-progress/`: public on purpose, feedback wanted, not shipped in the plugin
 - `deprecated/`: no longer used
 
 Create `misc/`, `in-progress/` or `deprecated/` only when the first skill moves into it. A skill's helper files stay beside its `SKILL.md`.
 
-Every skill in `problem-solving/`, `engineering/` or `productivity/` (the **promoted** groups) must have a reference in the top-level `README.md` and an entry in `.claude-plugin/plugin.json`'s `skills` array (the plugin ships exactly the promoted set). Skills in `misc/`, `in-progress/` and `deprecated/` must not appear in either.
+Every skill in `problem-solving/` (the only **promoted** group) must have a reference in the top-level `README.md` and an entry in `.claude-plugin/plugin.json`'s `skills` array (the plugin ships exactly the promoted set). Skills in `misc/`, `in-progress/` and `deprecated/` must not appear in either.
 
 Install commands are copied verbatim from [.agents/install-block.md](./.agents/install-block.md). `.claude-plugin/marketplace.json` is the repo's own marketplace, and every plugin route installs from it. Run `claude plugin validate . --strict` after touching either manifest.
 
@@ -33,9 +31,13 @@ Every skill that dispatches a subagent says to start it with a fresh context win
 
 ADRs live in `.agents/adr/`, numbered in order. Record a new decision there; never start a second ADR folder.
 
-Public, MIT. Never commit employer or client identifiers, internal hosts, ticket keys, or third-party transcripts. Private skills live outside this repo.
+This repo ships only the problem-solving method ([ADR 0003](./.agents/adr/0003-narrow-to-the-problem-solving-method.md)). A general-purpose skill does not belong here: use the Reference repository's plugin as a tool while working on this repo, and keep private skills outside it.
+
+Public, MIT. Never commit employer or client identifiers, internal hosts, ticket keys, or third-party transcripts.
 
 ## Agent skills
+
+These pages configure the Reference repository's plugin (its issue and triage skills) for work on this repo. They were written by its `setup-matt-pocock-skills`.
 
 ### Issue tracker
 

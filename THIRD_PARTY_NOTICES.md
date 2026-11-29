@@ -1,22 +1,16 @@
 # Third-party notices
 
-Some skills in this collection are copied or adapted from Matt Pocock's MIT-licensed [mattpocock/skills](https://github.com/mattpocock/skills). The table records the earliest upstream revision whose file content is byte-identical to the content first imported here (found by Git blob search), or the closest matching revision for adapted files. The exact revision imported was not recorded at the time; these are evidence-based matches, not an import log.
+One skill in this collection is adapted from Matt Pocock's MIT-licensed [mattpocock/skills](https://github.com/mattpocock/skills). The table records the earliest upstream revision whose file content is byte-identical to the content first imported here (found by Git blob search), or the closest matching revision for adapted files. The exact revision imported was not recorded at the time; these are evidence-based matches, not an import log.
 
 | Skill file(s) here | Upstream path | Matching upstream revision | Relationship |
 | --- | --- | --- | --- |
-| `skills/engineering/tdd/SKILL.md` | `tdd/SKILL.md` | [`b2039ab`](https://github.com/mattpocock/skills/blob/b2039ab896a01ebcc539704f69974f7bcdfb1226/tdd/SKILL.md) (2026-02-04) | Copied; later modified here (execution-evidence paragraph) |
-| `skills/engineering/tdd/{tests,mocking,deep-modules,interface-design,refactoring}.md` | `tdd/*.md` | [`985d8fc`](https://github.com/mattpocock/skills/tree/985d8fce764dae479e7b77b632429abe38891ee8/tdd) (2026-02-03) | Copied unchanged |
-| `skills/productivity/ubiquitous-language/SKILL.md` | `ubiquitous-language/SKILL.md` | [`eebfb3c`](https://github.com/mattpocock/skills/blob/eebfb3c99aa955d4928192fab5de247d36633502/ubiquitous-language/SKILL.md) (2026-03-26) | Copied; later modified here (destination and unsaved output) |
 | `skills/problem-solving/s2-grill-me/SKILL.md` | `skills/grill-me/SKILL.md` (now `skills/productivity/grill-me/`) | body identical at [`383b6a0`](https://github.com/mattpocock/skills/blob/383b6a06d59c/skills/grill-me/SKILL.md) (2026-04-28) | Renamed and re-described; later modified here (non-code fact lookup) |
-| `skills/productivity/handoff/SKILL.md` | `skills/productivity/handoff/SKILL.md` | closest: [`d54c497`](https://github.com/mattpocock/skills/blob/d54c497aa944/skills/productivity/handoff/SKILL.md) (2026-05-19) | Adapted (heading, source note); later modified here (destination and unsaved output) |
 
-`skills/engineering/tdd/deep-modules.md` summarises an idea from John Ousterhout's *A Philosophy of Software Design*; the acknowledgement is conceptual and does not reproduce the book.
-
-The other skills (`s1-explore`, `s2-clarify`, `s3-define`, `s4-solutions`, `s5-plan`, `s6-implement`, `fog`) are original to this collection.
+The other skills (`s1-explore`, `s2-clarify`, `s3-define`, `s4-solutions`, `s5-plan`, `s6-implement`) are original to this collection.
 
 ## mattpocock/skills license
 
-Reproduced from upstream revision `bbadaa6` (2026-11-27). Some earlier matching revisions predate the upstream LICENSE file; this notice is retained for all material listed above.
+Reproduced from upstream revision `bbadaa6` (2026-11-27). Some earlier matching revisions predate the upstream LICENSE file; this notice is retained for the material listed above. Earlier releases also shipped copies of `tdd`, `handoff` and `ubiquitous-language`; they were removed in 0.2.0 ([ADR 0003](./.agents/adr/0003-narrow-to-the-problem-solving-method.md)), and this notice still covers those releases.
 
 ```
 MIT License

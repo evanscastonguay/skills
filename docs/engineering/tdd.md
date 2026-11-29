@@ -1,5 +1,7 @@
 # tdd
 
+> **Archived.** Removed in 0.2.0, when this collection narrowed to the problem-solving method. Its replacement is `tdd` in [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd). [s6-implement](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s6-implement.md) still calls a `tdd` skill when one is installed.
+
 ## What it does
 
 `tdd` builds a feature or fixes a bug test-first: one failing test, just enough code to pass it, then the next behaviour, with a refactor pass once everything is green. It carries the standards that make the loop worth running: tests that verify behaviour through public interfaces, mocks only where they belong, and interfaces designed to be testable.

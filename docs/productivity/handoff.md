@@ -1,5 +1,7 @@
 # handoff
 
+> **Archived.** Removed in 0.2.0, when this collection narrowed to the problem-solving method. Its replacement is `handoff` in [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff).
+
 ## What it does
 
 `handoff` compacts the conversation you are in into a **handoff document** that a fresh agent can read to continue the work. It saves the document where you tell it, or at your project's established handoff location, or otherwise in your operating system's temporary directory, never loose in the workspace.
