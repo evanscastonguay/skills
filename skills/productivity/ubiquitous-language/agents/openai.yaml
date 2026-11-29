@@ -1,0 +1,3 @@
+interface:
+  display_name: "Ubiquitous Language"
+  short_description: "Extract a domain glossary"

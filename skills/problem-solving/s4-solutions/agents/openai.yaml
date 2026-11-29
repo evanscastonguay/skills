@@ -1,0 +1,5 @@
+interface:
+  display_name: "S4 Solutions"
+  short_description: "Compare three solutions, pick the simplest"
+policy:
+  allow_implicit_invocation: false

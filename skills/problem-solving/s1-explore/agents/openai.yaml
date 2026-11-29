@@ -1,0 +1,5 @@
+interface:
+  display_name: "S1 Explore"
+  short_description: "Understand a project before changing it"
+policy:
+  allow_implicit_invocation: false

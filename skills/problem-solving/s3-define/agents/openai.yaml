@@ -1,0 +1,5 @@
+interface:
+  display_name: "S3 Define"
+  short_description: "Define the problem and success criteria"
+policy:
+  allow_implicit_invocation: false

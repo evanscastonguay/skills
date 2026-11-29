@@ -1,4 +1,2 @@
-node_modules/
-dist/
-.DS_Store
-*.tmp
+node_modules
+.claude

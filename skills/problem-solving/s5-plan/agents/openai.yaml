@@ -1,0 +1,5 @@
+interface:
+  display_name: "S5 Plan"
+  short_description: "Write a phased plan to a file"
+policy:
+  allow_implicit_invocation: false

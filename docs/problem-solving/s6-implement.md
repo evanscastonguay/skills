@@ -1,0 +1,46 @@
+# s6-implement
+
+## What it does
+
+`s6-implement` makes a change in small steps with fast feedback: read the current behaviour, branch, change test-first, run the full suite, review its own diff, commit, push and open a pull request.
+
+It never claims a step it did not perform. When a capability is missing (editing, running tests, pushing, opening the pull request), it completes every step it can, then gives a patch or exact instructions for the rest and names each step that did not run. A proposed command or an expected result is not evidence that something ran.
+
+## When to reach for it
+
+You invoke this by typing `/s6-implement`, and the agent won't reach for it on its own.
+
+Reach for this when you know what to change and want it built, tested and proposed as a pull request. It suits a small, isolated change directly, and a larger one when a plan breaks it into phases. For research, writing, strategy or decision work it runs the same loop with evidence suited to the deliverable (sources opened, acceptance checks, your confirmation) in place of Git and tests. If the work spans several sessions and has no plan yet, run [s5-plan](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s5-plan.md) first.
+
+## Prerequisites
+
+The scope of the change. The agent reads the spec, ticket or plan you supply, or one at the repo root, and asks only for context the change depends on. For code work it also needs a Git repository and a way to run the tests; without them it reports what it could not do.
+
+## Small change, fast feedback
+
+The leading idea is **small change, fast feedback**: reduce uncertainty one step at a time, and scale the review to the risk of the change.
+
+| Risk of the change | Review |
+| --- | --- |
+| Any change | The mandatory inline self-review: the diff touches only the intended files, the test run happened and was green, the change matches the spec, each success criterion has evidence |
+| Load-bearing change | Also one adversarial reviewer, before the pull request, looking for broken edge cases, untested behaviour and scope creep |
+
+Test-first work goes through [tdd](https://github.com/evanscastonguay/skills/blob/main/docs/engineering/tdd.md), which this skill calls explicitly, so red and green are observed test results rather than claims. After a review asks for changes, it applies them, pushes once, and stops instead of looping on its own.
+
+## Common questions
+
+**Why doesn't the agent start it on its own any more?**
+
+Since 0.2.0 every step of the six-step method is user-invoked, in both Claude Code and Codex. This step creates branches, commits and pull requests, so it runs only when you type `/s6-implement`. A "fix this" in passing no longer starts it.
+
+## It's working if
+
+- The work happens on a feature branch, never on the default branch.
+- A failing test appears before the change that makes it pass.
+- The full suite runs and is green before anything is pushed.
+- The pull request summary includes the test results, and names any step that did not run.
+- Fixes after a push arrive as new commits, never as an amended one.
+
+## Where it fits
+
+`s6-implement` is the last **chain step**: `s1-explore → s2-clarify → s3-define → s4-solutions → s5-plan → s6-implement`. It reads its scope from [s5-plan](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s5-plan.md) and drives [tdd](https://github.com/evanscastonguay/skills/blob/main/docs/engineering/tdd.md) for every test-first change. For the whole collection, see [the README reference](https://github.com/evanscastonguay/skills#reference).

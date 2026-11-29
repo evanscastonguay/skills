@@ -3,29 +3,21 @@
   "version": "0.1.1",
   "private": true,
   "description": "Evans Castonguay's conversation skills: a six-step problem-solving method plus TDD, grilling, handoff, glossary and fog-of-war orientation.",
-  "author": {
-    "name": "Evans Castonguay",
-    "url": "https://github.com/evanscastonguay"
-  },
-  "homepage": "https://github.com/evanscastonguay/skills",
   "repository": {
     "type": "git",
     "url": "https://github.com/evanscastonguay/skills"
   },
   "license": "MIT",
-  "type": "module",
-  "engines": {
-    "node": ">=22"
-  },
   "scripts": {
-    "test": "node --test",
-    "build": "node scripts/build.mjs",
-    "validate": "node scripts/validate.mjs",
-    "gen:manifests": "node scripts/gen-manifests.mjs",
-    "version:packages": "changeset version && node scripts/gen-manifests.mjs && npm install --package-lock-only --ignore-scripts --no-audit --no-fund",
-    "check:dist": "node scripts/check-dist.mjs"
+    "changeset": "changeset",
+    "version": "changeset version && node scripts/sync-plugin-version.mjs",
+    "check-plugin-version": "node scripts/sync-plugin-version.mjs --check",
+    "check-frontmatter": "node scripts/check-frontmatter.mjs"
   },
   "devDependencies": {
-    "@changesets/cli": "^2.31.1"
-  }
+    "@changesets/changelog-github": "^0.7.0",
+    "@changesets/cli": "^2.31.1",
+    "yaml": "^2.9.1"
+  },
+  "packageManager": "npm@11.19.1"
 }
