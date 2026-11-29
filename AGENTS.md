@@ -26,7 +26,7 @@ No em-dashes in new prose (`SKILL.md` files, docs, `README.md`, ADRs, changesets
 
 Every skill that dispatches a subagent says to start it with a fresh context window. Some harnesses (Codex, for one) fork the parent conversation by default, and a fork inherits the parent's context, which is what the subagent was meant to escape.
 
-ADRs live in `.agents/adr/`, numbered in order. Record a new decision there; never start a second ADR folder. A verification record names its install source, and only an install from GitHub counts as evidence of what users receive: a local-folder install copies uncommitted files.
+ADRs live in `.agents/adr/`, numbered in order. Record a new decision there; never start a second ADR folder. A **Verification record** names its install source, and only a **Managed install** or **Snapshot install** taken from GitHub counts as evidence of what users receive: a local-folder install copies uncommitted files.
 
 Public, MIT. Never commit employer or client identifiers, internal hosts, ticket keys, or third-party transcripts. Private skills live outside this repo.
 
