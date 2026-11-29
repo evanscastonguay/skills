@@ -2,13 +2,14 @@
 // plugin manifest, the top-level README, its group README and has a docs page;
 // non-promoted skills appear in none of them; each skill's invocation is
 // declared the same way for Claude Code and Codex; CLAUDE.md links to AGENTS.md.
-import { existsSync, lstatSync, readFileSync, readdirSync, readlinkSync } from "node:fs";
+import { existsSync, lstatSync, readFileSync, readdirSync, realpathSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 
 // Usage: node scripts/check-sync.mjs [root]. The root defaults to this repo;
 // tests pass a throwaway tree.
-const root = process.argv[2] ? resolve(process.argv[2]) : new URL("..", import.meta.url).pathname;
+const root = process.argv[2] ? resolve(process.argv[2]) : fileURLToPath(new URL("..", import.meta.url));
 const PROMOTED = ["problem-solving", "engineering"];
 const failures = [];
 const read = (path) => readFileSync(join(root, path), "utf8");
@@ -23,26 +24,47 @@ const skills = readdirSync(join(root, "skills"), { withFileTypes: true })
   );
 const promoted = new Set(skills.filter((s) => PROMOTED.includes(s.split("/")[0])));
 
-function compare(label, actual) {
+// Records a failure for each promoted skill missing from actual and each entry
+// of actual that is not a promoted skill.
+function expectPromotedSet(label, actual) {
   for (const s of promoted) if (!actual.has(s)) failures.push(`${label}: missing ${s}`);
   for (const s of actual) if (!promoted.has(s)) failures.push(`${label}: lists ${s}, which is not a promoted skill`);
 }
 
-// Plugin manifest.
+// Plugin manifest: entries of the form ./skills/<group>/<name>.
 const manifest = JSON.parse(read(".claude-plugin/plugin.json"));
-compare(
-  ".claude-plugin/plugin.json skills",
-  new Set((manifest.skills ?? []).map((p) => p.replace(/^\.\/skills\//, "").replace(/\/$/, ""))),
-);
+const manifestLabel = ".claude-plugin/plugin.json skills";
+const manifestSkills = new Set();
+for (const entry of Array.isArray(manifest.skills) ? manifest.skills : []) {
+  const m = typeof entry === "string" && entry.match(/^\.\/skills\/([^/]+\/[^/]+?)\/?$/);
+  if (m) manifestSkills.add(m[1]);
+  else failures.push(`${manifestLabel}: malformed entry ${JSON.stringify(entry)}, expected ./skills/<group>/<name>`);
+}
+expectPromotedSet(manifestLabel, manifestSkills);
 
-// Top-level README: links of the form ./skills/<group>/<name>/SKILL.md. Only the
-// ## Reference section must match the promoted set; other prose is free, but a
-// non-promoted skill may not be linked anywhere.
+// Link targets in markdown text: inline links [x](target) and reference-style
+// definitions [x]: target. Angle brackets, titles and #anchors are dropped.
+const linkTargets = (text) =>
+  [...text.matchAll(/\]\(\s*<?([^)\s>]+)|^[ \t]{0,3}\[[^\]]+\]:[ \t]*<?([^\s>]+)/gm)].map((m) =>
+    (m[1] ?? m[2]).replace(/#.*$/, ""),
+  );
+
+// The "<group>/<name>" a README link points to, whatever its form: with or
+// without ./, to the skill folder or its SKILL.md, or as a full GitHub URL.
+const README_URL = /^https:\/\/github\.com\/evanscastonguay\/skills\/(?:blob|tree)\/main\//;
 const readmeLinks = (text) =>
-  new Set([...text.matchAll(/\]\(\.\/skills\/([^/)]+\/[^/)]+)\/SKILL\.md\)/g)].map((m) => m[1]));
+  new Set(
+    linkTargets(text)
+      .map((t) => t.replace(README_URL, "").replace(/^\.\//, "").match(/^skills\/([^/]+\/[^/]+)(?:\/(?:SKILL\.md)?)?$/))
+      .filter(Boolean)
+      .map((m) => m[1]),
+  );
+
+// Top-level README: only the ## Reference section must match the promoted set;
+// other prose is free, but a non-promoted skill may not be linked anywhere.
 const readme = read("README.md");
 const reference = readme.match(/^## Reference[ \t]*\r?\n([\s\S]*?)(?=^## |(?![\s\S]))/m)?.[1] ?? "";
-compare("README.md ## Reference", readmeLinks(reference));
+expectPromotedSet("README.md ## Reference", readmeLinks(reference));
 for (const s of readmeLinks(readme)) {
   if (!promoted.has(s)) failures.push(`README.md: links ${s}, which is not a promoted skill`);
 }
@@ -63,7 +85,7 @@ for (const group of PROMOTED) {
 // Docs pages: docs/<group>/<name>.md for promoted skills only. A page with no
 // matching skill is allowed when it opens, after the H1, with "> **Archived.**".
 const archived = (path) => /^# [^\n]*\n+> \*\*Archived\.\*\*/.test(read(path).replace(/\r\n/g, "\n"));
-compare(
+expectPromotedSet(
   "docs pages",
   new Set(
     PROMOTED.flatMap((group) =>
@@ -77,16 +99,35 @@ compare(
   ),
 );
 
+// Parses YAML into a mapping (empty text gives {}). On a parse error or a
+// non-mapping, records message and returns undefined.
+function parseYaml(text, message) {
+  try {
+    const value = parse(text) ?? {};
+    if (typeof value === "object" && !Array.isArray(value)) return value;
+    failures.push(`${message} (not a mapping)`);
+  } catch (error) {
+    failures.push(`${message} (${error.message.split("\n")[0]})`);
+  }
+  return undefined;
+}
+
 // Invocation: the Claude Code flag and the Codex policy come as a pair.
 for (const skill of skills) {
   const dir = `skills/${skill}`;
-  const front = parse(read(`${dir}/SKILL.md`).match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? "") ?? {};
-  const userInvoked = front["disable-model-invocation"] === true;
+  const frontText = read(`${dir}/SKILL.md`).match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1];
+  if (frontText === undefined) {
+    failures.push(`${dir}/SKILL.md: missing frontmatter`);
+    continue;
+  }
+  const front = parseYaml(frontText, `${dir}/SKILL.md: frontmatter is not valid YAML`);
   if (!existsSync(join(root, dir, "agents/openai.yaml"))) {
     failures.push(`${dir}: missing agents/openai.yaml`);
     continue;
   }
-  const codex = parse(read(`${dir}/agents/openai.yaml`)) ?? {};
+  const codex = parseYaml(read(`${dir}/agents/openai.yaml`), `${dir}/agents/openai.yaml: not valid YAML`);
+  if (front === undefined || codex === undefined) continue;
+  const userInvoked = front["disable-model-invocation"] === true;
   const implicitOff = codex.policy?.allow_implicit_invocation === false;
   if (userInvoked !== implicitOff) {
     failures.push(
@@ -97,9 +138,15 @@ for (const skill of skills) {
   }
 }
 
-// CLAUDE.md is a symlink to AGENTS.md (ADR 0001).
+// CLAUDE.md is a symlink that resolves to this repo's AGENTS.md (ADR 0001).
 const claude = join(root, "CLAUDE.md");
-if (!existsSync(claude) || !lstatSync(claude).isSymbolicLink() || readlinkSync(claude) !== "AGENTS.md") {
+const agents = join(root, "AGENTS.md");
+if (
+  !existsSync(claude) ||
+  !existsSync(agents) ||
+  !lstatSync(claude).isSymbolicLink() ||
+  realpathSync(claude) !== realpathSync(agents)
+) {
   failures.push("CLAUDE.md: must be a symlink to AGENTS.md");
 }
 

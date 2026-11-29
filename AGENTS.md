@@ -12,11 +12,20 @@ Skills are organized into group folders under `skills/`:
 
 Create `misc/`, `in-progress/` or `deprecated/` only when the first skill moves into it. A skill's helper files stay beside its `SKILL.md`.
 
-`problem-solving/` and `engineering/` are the **promoted** groups: the plugin ships exactly their skills. Each promoted skill is linked from the `## Reference` section of the top-level `README.md` and from its group `README.md` (one-line description, grouped into **User-invoked** and **Model-invoked**), listed in `.claude-plugin/plugin.json`'s `skills` array, and has a docs page at `docs/<group>/<skill-name>.md`. Skills in `misc/`, `in-progress/` and `deprecated/` appear in none of these (a promoted skill removed outright keeps its page, opening with a `> **Archived.**` notice). `npm run check-sync` enforces this, the invocation pairing below, and the `CLAUDE.md` symlink.
+`problem-solving/` and `engineering/` are the **promoted** groups: the plugin ships exactly their skills.
 
-When you add, rename, or change the behaviour of a promoted skill, create or re-sync its docs page following [.agents/writing-docs.md](./.agents/writing-docs.md).
+Each group folder, including `misc/` and `in-progress/`, has a `README.md` that lists every skill in the group with a one-line description, the skill name linked to its `SKILL.md`. Each skill entry in the top-level `README.md` also links the skill name to its `SKILL.md`. The promoted groups' `README.md`s and the top-level `README.md` group entries into **User-invoked** and **Model-invoked**; non-promoted group `README.md`s use a flat list.
 
-Every `SKILL.md` is either user-invoked (reachable only by the human) or model-invoked (model- or user-reachable). See [.agents/invocation.md](./.agents/invocation.md).
+Promoted skills have a human-facing docs page at `docs/<group>/<skill-name>.md`. When you add, rename, or change the behaviour of a promoted skill, create or re-sync its docs page following [.agents/writing-docs.md](./.agents/writing-docs.md). Skills in `misc/`, `in-progress/` and `deprecated/` get **no** docs page.
+
+`npm run check-sync` enforces the rules below, and none of the rules above:
+
+- Promoted set: every promoted skill, and no other, is in the `## Reference` section of the top-level `README.md`, its group `README.md`, `.claude-plugin/plugin.json`'s `skills` array, and `docs/<group>/`. A page whose skill was removed outright stays if it opens, after its H1, with a `> **Archived.**` notice.
+- Non-promoted skills (`misc/`, `in-progress/`, `deprecated/`) are linked nowhere in the top-level `README.md` and are not in `plugin.json`.
+- Invocation pairing: every skill has `agents/openai.yaml`, and its invocation is declared the same way in both files (see below).
+- `CLAUDE.md` is a symlink to `AGENTS.md`.
+
+Every `SKILL.md` is either user-invoked (`disable-model-invocation: true` plus `policy.allow_implicit_invocation: false` in `agents/openai.yaml`, reachable only by the human) or model-invoked (model- or user-reachable). See [.agents/invocation.md](./.agents/invocation.md).
 
 Install commands are copied verbatim from [.agents/install-block.md](./.agents/install-block.md). `.claude-plugin/marketplace.json` is the repo's own marketplace, and every plugin route installs from it. Run `claude plugin validate . --strict` after touching either manifest.
 
