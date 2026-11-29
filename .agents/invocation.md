@@ -17,6 +17,6 @@ Write a dependency as an explicit instruction to **call the Skill tool** with th
 
 This covers **operative** instructions: a skill's own steps telling the agent to run another skill now. Prose that only names skills for a human to pick from (group `README.md`s, docs pages) invokes nothing, so it keeps `/skill`-style names as plain labels.
 
-The Skill tool takes one skill per call. A step that needs two skills is two calls: say so (`Call the Skill tool twice, for "<first>" and "<second>"`).
+The Skill tool takes one skill per call. A step that needs two skills is two calls: say so (`Call the Skill tool twice, for "<skill-a>" and "<skill-b>"`).
 
 The convention holds only when the named skill is **model-invoked**. A user-invoked skill is out of reach of every other skill, including through the Skill tool. When a step's precondition is a user-invoked skill (for example `s5-plan` before `s6-implement`), phrase it as an instruction for the human: "tell the user to run `/s5-plan`", never as a Skill tool call.

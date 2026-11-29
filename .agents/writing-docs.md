@@ -35,7 +35,7 @@ Two beats, both effectively always present:
 
 ## Prerequisites
 
-Optional: include only when the skill needs something in place to work, and omit the heading otherwise. Covers a **workspace it writes into** (`s5-plan` writes a plan file), **prior work** it reads (`s6-implement` reads a spec, ticket or plan), or **tooling** (`s6-implement` needs Git and a way to run the tests). A stateless skill that runs anywhere has no prerequisites.
+Optional: include only when the skill needs something in place to work, and omit the heading otherwise. Covers a **workspace it writes into** (`s5-plan` writes the plan file), **prior work** it reads (`s6-implement` reads a spec, ticket or plan), or **tooling** (`s6-implement` needs a Git repository and a way to run the tests). A stateless skill that runs anywhere has no prerequisites.
 
 ## <free-form middle>
 
