@@ -35,11 +35,17 @@ compare(
   new Set((manifest.skills ?? []).map((p) => p.replace(/^\.\/skills\//, "").replace(/\/$/, ""))),
 );
 
-// Top-level README: links of the form ./skills/<group>/<name>/SKILL.md.
-compare(
-  "README.md",
-  new Set([...read("README.md").matchAll(/\]\(\.\/skills\/([^/)]+\/[^/)]+)\/SKILL\.md\)/g)].map((m) => m[1])),
-);
+// Top-level README: links of the form ./skills/<group>/<name>/SKILL.md. Only the
+// ## Reference section must match the promoted set; other prose is free, but a
+// non-promoted skill may not be linked anywhere.
+const readmeLinks = (text) =>
+  new Set([...text.matchAll(/\]\(\.\/skills\/([^/)]+\/[^/)]+)\/SKILL\.md\)/g)].map((m) => m[1]));
+const readme = read("README.md");
+const reference = readme.match(/^## Reference[ \t]*\r?\n([\s\S]*?)(?=^## |(?![\s\S]))/m)?.[1] ?? "";
+compare("README.md ## Reference", readmeLinks(reference));
+for (const s of readmeLinks(readme)) {
+  if (!promoted.has(s)) failures.push(`README.md: links ${s}, which is not a promoted skill`);
+}
 
 // Group READMEs: links of the form ./<name>/SKILL.md, in each promoted group.
 for (const group of PROMOTED) {
@@ -54,7 +60,9 @@ for (const group of PROMOTED) {
   for (const s of listed) if (!inGroup.has(s)) failures.push(`${path}: lists ${s}, which is not in this group`);
 }
 
-// Docs pages: docs/<group>/<name>.md for promoted skills only.
+// Docs pages: docs/<group>/<name>.md for promoted skills only. A page with no
+// matching skill is allowed when it opens, after the H1, with "> **Archived.**".
+const archived = (path) => /^# [^\n]*\n+> \*\*Archived\.\*\*/.test(read(path).replace(/\r\n/g, "\n"));
 compare(
   "docs pages",
   new Set(
@@ -63,6 +71,7 @@ compare(
         ? readdirSync(join(root, "docs", group))
             .filter((f) => f.endsWith(".md"))
             .map((f) => `${group}/${f.slice(0, -3)}`)
+            .filter((s) => promoted.has(s) || !archived(`docs/${s}.md`))
         : [],
     ),
   ),
