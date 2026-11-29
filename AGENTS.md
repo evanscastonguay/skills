@@ -6,14 +6,13 @@ Skills are organized into group folders under `skills/`:
 
 - `problem-solving/`: the six-step method (s1 to s6) and s2-grill-me
 - `engineering/`: code work
-- `productivity/`: general workflow tools, not code-specific
 - `misc/`: kept around but rarely used, not promoted
 - `in-progress/`: public on purpose, feedback wanted, not shipped in the plugin
 - `deprecated/`: no longer used
 
 Create `misc/`, `in-progress/` or `deprecated/` only when the first skill moves into it. A skill's helper files stay beside its `SKILL.md`.
 
-Every skill in `problem-solving/`, `engineering/` or `productivity/` (the **promoted** groups) must have a reference in the top-level `README.md` and an entry in `.claude-plugin/plugin.json`'s `skills` array (the plugin ships exactly the promoted set). Skills in `misc/`, `in-progress/` and `deprecated/` must not appear in either.
+Every skill in `problem-solving/` or `engineering/` (the **promoted** groups) must have a reference in the top-level `README.md` and an entry in `.claude-plugin/plugin.json`'s `skills` array (the plugin ships exactly the promoted set). Skills in `misc/`, `in-progress/` and `deprecated/` must not appear in either.
 
 Install commands are copied verbatim from [.agents/install-block.md](./.agents/install-block.md). `.claude-plugin/marketplace.json` is the repo's own marketplace, and every plugin route installs from it. Run `claude plugin validate . --strict` after touching either manifest.
 
