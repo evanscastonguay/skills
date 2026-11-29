@@ -1,6 +1,6 @@
 # Writing docs pages
 
-Every skill in a promoted group (`problem-solving/`, `engineering/`, `productivity/`) has a human-facing **docs page** at `docs/<group>/<skill-name>.md`. The docs tree mirrors those group folders under `skills/`. There is no website: the page is read on GitHub. The page is not the skill and not a copy of `SKILL.md`. Skills in `misc/`, `in-progress/` and `deprecated/` get no page.
+Every skill in a promoted group (`problem-solving/`, `engineering/`) has a human-facing **docs page** at `docs/<group>/<skill-name>.md`. The docs tree mirrors those group folders under `skills/`. There is no website: the page is read on GitHub. The page is not the skill and not a copy of `SKILL.md`. Skills in `misc/`, `in-progress/` and `deprecated/` get no page.
 
 Most of these skills are **user-invoked**: the agent never fires them for you, so _you_ are the index that has to remember they exist and when to reach for them. That memory is **cognitive load**. A docs page relieves it: it orients one reader around one skill so they can hold it in their head, know when to reach for it, and see where it sits in the collection.
 
@@ -35,13 +35,13 @@ Two beats, both effectively always present:
 
 ## Prerequisites
 
-Optional: include only when the skill needs something in place to work, and omit the heading otherwise. Covers a **workspace it writes into** (`fog` writes `fog.html`; `ubiquitous-language` writes the glossary), **prior work** it reads (`s6-implement` reads a spec, ticket or plan), or **tooling** (`fog` runs Python). A stateless skill that runs anywhere has no prerequisites.
+Optional: include only when the skill needs something in place to work, and omit the heading otherwise. Covers a **workspace it writes into** (`s5-plan` writes the plan file), **prior work** it reads (`s6-implement` reads a spec, ticket or plan), or **tooling** (`s6-implement` needs a Git repository and a way to run the tests). A stateless skill that runs anywhere has no prerequisites.
 
 ## <free-form middle>
 
 One to three short sections, in the skill's _own vocabulary_, that make it click: the loop it runs, the artifact it produces, the fork it makes, the one anti-pattern it kills. There is no prescribed heading.
 
-The single non-negotiable: **surface the skill's leading word** (_red-green_, _save point_, _fog of war_). The reader learns what the skill _is_, and the word they will later think with to _reach for_ it.
+The single non-negotiable: **surface the skill's leading word** (_red-green_, _save point_, _scouting_). The reader learns what the skill _is_, and the word they will later think with to _reach for_ it.
 
 ## Common questions
 
@@ -63,7 +63,7 @@ A few bullets naming what the reader sees when the skill is doing its job, each 
 
 Always present, in a sentence or two:
 
-- **Role.** A **chain step** (`s1-explore → s2-clarify → s3-define → s4-solutions → s5-plan → s6-implement`), a **reach-for-it-anytime standalone** (`fog`, `handoff`), or a **discipline another skill calls** (`tdd`, called by `s6-implement`).
+- **Role.** A **chain step** (`s1-explore → s2-clarify → s3-define → s4-solutions → s5-plan → s6-implement`), a **reach-for-it-anytime standalone** (none at present), or a **discipline another skill calls** (`tdd`, called by `s6-implement`).
 - **Neighbours.** The one or two siblings that matter, each with a because-clause, linked absolutely.
 - **The map.** Point to [the README reference](https://github.com/evanscastonguay/skills#reference), so this page stays a node and never redraws the whole collection.
 

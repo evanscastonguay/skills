@@ -65,12 +65,6 @@ Installing adds skills only; it never edits your global instructions. Each relea
 
 **The Fix**: [`/s6-implement`](./skills/problem-solving/s6-implement/SKILL.md) makes small changes with fast feedback, and drives [`tdd`](./skills/engineering/tdd/SKILL.md) for test-first work, where red and green are observed test results.
 
-### #4: You Lose the Map
-
-**The Problem**: After hours of autonomous work, you have lost the map, not the plot.
-
-**The Fix**: [`fog`](./skills/productivity/fog/SKILL.md) rebuilds a plain-language "you are here" page. [`/handoff`](./skills/productivity/handoff/SKILL.md) compacts the session so another agent can continue, and [`ubiquitous-language`](./skills/productivity/ubiquitous-language/SKILL.md) pins down the words you and the agent use.
-
 ## Reference
 
 These split on one axis: who can invoke them. **User-invoked** skills run only when you type them (e.g. `/s3-define`), so the agent never starts a branch, a commit or a long interview you did not ask for. **Model-invoked** skills can be invoked by you _or_ reached for automatically by the agent when the task fits. A user-invoked skill may invoke model-invoked skills, but never another user-invoked one.
@@ -96,19 +90,6 @@ Skills for code work.
 **Model-invoked**
 
 - **[tdd](./skills/engineering/tdd/SKILL.md)**: Test-driven development with a red-green-refactor loop.
-
-### Productivity
-
-General workflow tools, not code-specific.
-
-**User-invoked**
-
-- **[handoff](./skills/productivity/handoff/SKILL.md)**: Compact the current conversation into a handoff document for another agent to pick up.
-
-**Model-invoked**
-
-- **[fog](./skills/productivity/fog/SKILL.md)**: Rebuild a plain-language "you are here" page for a long session (goal, done, doing, remaining, what waits on you) and save it as `fog.html`.
-- **[ubiquitous-language](./skills/productivity/ubiquitous-language/SKILL.md)**: Extract a domain glossary from the conversation, flagging ambiguities and proposing canonical terms.
 
 ## Talks
 
