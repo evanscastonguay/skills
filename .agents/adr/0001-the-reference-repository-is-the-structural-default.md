@@ -32,4 +32,5 @@ These need no verified finding, because they follow from what this repository is
 
 - **No `scripts/list-skills.sh`.** The Reference repository ships it, but none of its rules or workflows call it, and `find skills -name SKILL.md` does the same job. It returns when a rule or workflow here needs it.
 - **A `docs/agents/issue-tracker.md` page.** The Reference repository documents only its triage labels. This repository adds a short tracker page so an agent knows where issues live and that they stay free of private identifiers. It covers only operations this repository uses.
+- **A sync check in CI (`scripts/check-sync.mjs`).** The Reference repository states its README, manifest, docs-page and invocation rules in prose only. Here a script enforces them beside the frontmatter check, so a skill added without its README entry, docs page or Codex policy fails in CI rather than at install.
 - **A Talks section in `README.md`.** The Reference repository has none. The six-step method is taught in talks and training guides, and the README points to the repository that holds them.
