@@ -1,10 +1,10 @@
 # Writing docs pages
 
-Every skill in a promoted group (`problem-solving/`, `engineering/`) has a human-facing **docs page** at `docs/<group>/<skill-name>.md`. The docs tree mirrors those group folders under `skills/`. There is no website: the page is read on GitHub. The page is not the skill and not a copy of `SKILL.md`. Skills in `misc/`, `in-progress/` and `deprecated/` get no page.
+Every skill in a promoted group (today only `problem-solving/`) has a human-facing **docs page** at `docs/<group>/<skill-name>.md`. The docs tree mirrors those group folders under `skills/`. There is no website: the page is read on GitHub. The page is not the skill and not a copy of `SKILL.md`. Skills in `misc/`, `in-progress/` and `deprecated/` get no page.
 
-Most of these skills are **user-invoked**: the agent never fires them for you, so _you_ are the index that has to remember they exist and when to reach for them. That memory is **cognitive load**. A docs page relieves it: it orients one reader around one skill so they can hold it in their head, know when to reach for it, and see where it sits in the collection.
+Every skill here is **user-invoked**: the agent never fires them for you, so _you_ are the index that has to remember they exist and when to reach for them. That memory is **cognitive load**. A docs page relieves it: it orients one reader around one skill so they can hold it in their head, know when to reach for it, and see where it sits in the collection.
 
-Act whenever a promoted skill is added, renamed, or has its behaviour changed: create or re-sync its docs page. A rename moves the file too (`docs/<group>/<old>.md` to `docs/<group>/<new>.md`), and a skill that moves between groups moves its page to the matching folder. A skill moving out of a promoted group loses its page; one moving in gains a page. A promoted skill that is removed outright keeps its page as an **archived** page: leave the body as it was and open it with a blockquote notice (`> **Archived.** ...`) naming the version it was removed in and any replacement, so links to it keep resolving.
+Act whenever a promoted skill is added, renamed, or has its behaviour changed: create or re-sync its docs page. A rename moves the file too (`docs/<group>/<old>.md` to `docs/<group>/<new>.md`), and a skill that moves between groups moves its page to the matching folder. A skill moving out of a promoted group loses its page; one moving in gains a page. A promoted skill that is removed outright keeps its page as an **archived** page: leave the body as it was and open it with a blockquote notice (`> **Archived.** ...`) naming the version it was removed in and any replacement, so links to it keep resolving. An archived page stays in its original folder even after its group is removed, so its link keeps working.
 
 **Every link is absolute.** A link to another skill's page points at `https://github.com/evanscastonguay/skills/blob/main/docs/<group>/<name>.md`; a link into the repo points at its full `https://github.com/evanscastonguay/skills/...` URL. Pages are read on GitHub, in forks, and in installed plugin copies, and a relative path breaks in the last of these.
 
@@ -41,7 +41,7 @@ Optional: include only when the skill needs something in place to work, and omit
 
 One to three short sections, in the skill's _own vocabulary_, that make it click: the loop it runs, the artifact it produces, the fork it makes, the one anti-pattern it kills. There is no prescribed heading.
 
-The single non-negotiable: **surface the skill's leading word** (_red-green_, _save point_, _scouting_). The reader learns what the skill _is_, and the word they will later think with to _reach for_ it.
+The single non-negotiable: **surface the skill's leading word** (_red-green_, _save point_, _small change, fast feedback_). The reader learns what the skill _is_, and the word they will later think with to _reach for_ it.
 
 ## Common questions
 
@@ -63,7 +63,7 @@ A few bullets naming what the reader sees when the skill is doing its job, each 
 
 Always present, in a sentence or two:
 
-- **Role.** A **chain step** (`s1-explore → s2-clarify → s3-define → s4-solutions → s5-plan → s6-implement`), a **reach-for-it-anytime standalone** (none at present), or a **discipline another skill calls** (`tdd`, called by `s6-implement`).
+- **Role.** A **chain step** (`s1-explore → s2-clarify → s3-define → s4-solutions → s5-plan → s6-implement`) or a **step variant** that stands in for one step (`s2-grill-me` for step 2).
 - **Neighbours.** The one or two siblings that matter, each with a because-clause, linked absolutely.
 - **The map.** Point to [the README reference](https://github.com/evanscastonguay/skills#reference), so this page stays a node and never redraws the whole collection.
 

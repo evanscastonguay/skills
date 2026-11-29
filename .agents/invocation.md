@@ -13,7 +13,7 @@ Group `README.md`s and the top-level `README.md` list entries under **User-invok
 
 ## Dependencies between them
 
-Write a dependency as an explicit instruction to **call the Skill tool** with the named skill (`Call the Skill tool with "tdd"`). Avoid deep `../other-skill/FILE.md` cross-references and bare `/skill` mentions left for the model to interpret. Naming the tool is what gets it fired: most harnesses expose skill invocation as a tool the model calls. Dropping the leading `/` keeps the instruction harness-neutral. Shared reference material lives inside the skill that owns it; other skills reach it by calling the Skill tool with that skill.
+Write a dependency as an explicit instruction to **call the Skill tool** with the named skill (`Call the Skill tool with "tdd"`). When the named skill may not be installed, say what to do without it, as `s6-implement` does. Avoid deep `../other-skill/FILE.md` cross-references and bare `/skill` mentions left for the model to interpret. Naming the tool is what gets it fired: most harnesses expose skill invocation as a tool the model calls. Dropping the leading `/` keeps the instruction harness-neutral. Shared reference material lives inside the skill that owns it; other skills reach it by calling the Skill tool with that skill.
 
 This covers **operative** instructions: a skill's own steps telling the agent to run another skill now. Prose that only names skills for a human to pick from (group `README.md`s, docs pages) invokes nothing, so it keeps `/skill`-style names as plain labels.
 

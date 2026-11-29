@@ -1,7 +1,7 @@
 {
   "name": "evanscastonguay-skills",
   "version": "0.1.1",
-  "description": "Evans Castonguay's conversation skills: a six-step problem-solving method plus TDD and grilling.",
+  "description": "Evans Castonguay's conversation skills: a six-step problem-solving method for code, research, writing, strategy and decisions.",
   "author": {
     "name": "Evans Castonguay",
     "url": "https://github.com/evanscastonguay"
@@ -12,8 +12,9 @@
   "keywords": [
     "problem-solving",
     "skills",
-    "tdd",
-    "grilling"
+    "grilling",
+    "planning",
+    "implementation"
   ],
   "skills": [
     "./skills/problem-solving/s1-explore",
@@ -22,7 +23,6 @@
     "./skills/problem-solving/s3-define",
     "./skills/problem-solving/s4-solutions",
     "./skills/problem-solving/s5-plan",
-    "./skills/problem-solving/s6-implement",
-    "./skills/engineering/tdd"
+    "./skills/problem-solving/s6-implement"
   ]
 }

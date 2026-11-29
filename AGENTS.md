@@ -5,14 +5,13 @@ When a structural choice is unclear, do what [mattpocock/skills](https://github.
 Skills are organized into group folders under `skills/`:
 
 - `problem-solving/`: the six-step method (s1 to s6) and s2-grill-me
-- `engineering/`: code work
 - `misc/`: kept around but rarely used, not promoted
 - `in-progress/`: public on purpose, feedback wanted, not shipped in the plugin
 - `deprecated/`: no longer used
 
 Create `misc/`, `in-progress/` or `deprecated/` only when the first skill moves into it. A skill's helper files stay beside its `SKILL.md`.
 
-`problem-solving/` and `engineering/` are the **promoted** groups: the plugin ships exactly their skills.
+`problem-solving/` is the only **promoted** group: the plugin ships exactly its skills.
 
 Each group folder, including `misc/` and `in-progress/`, has a `README.md` that lists every skill in the group with a one-line description, the skill name linked to its `SKILL.md`. Each skill entry in the top-level `README.md` also links the skill name to its `SKILL.md`. The promoted groups' `README.md`s and the top-level `README.md` group entries into **User-invoked** and **Model-invoked**; non-promoted group `README.md`s use a flat list.
 
@@ -37,9 +36,13 @@ Every skill that dispatches a subagent says to start it with a fresh context win
 
 ADRs live in `.agents/adr/`, numbered in order. Record a new decision there; never start a second ADR folder. A **Verification record** names its install source, and only a **Managed install** from the GitHub marketplace counts as evidence of what users receive: a local-folder install copies uncommitted files.
 
-Public, MIT. Never commit employer or client identifiers, internal hosts, ticket keys, or third-party transcripts. Private skills live outside this repo.
+This repo ships only the problem-solving method ([ADR 0003](./.agents/adr/0003-narrow-to-the-problem-solving-method.md)). A general-purpose skill does not belong here: use the Reference repository's plugin as a tool while working on this repo, and keep private skills outside it.
+
+Public, MIT. Never commit employer or client identifiers, internal hosts, ticket keys, or third-party transcripts.
 
 ## Agent skills
+
+These pages configure the Reference repository's plugin (its issue and triage skills) for work on this repo. They were written by its `setup-matt-pocock-skills`.
 
 ### Issue tracker
 
