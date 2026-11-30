@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: How to contribute
+    url: https://github.com/evanscastonguay/skills/blob/main/CONTRIBUTING.md
+    about: Where each request goes, and the bar for a change.

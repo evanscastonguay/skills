@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { makeRepo, runCheck } from "./repo.mjs";
+import { MANIFEST, makeRepo, runCheck } from "./repo.mjs";
 
 const NON_PROMOTED = ["misc", "in-progress", "deprecated"];
 
@@ -21,9 +21,10 @@ for (const folder of NON_PROMOTED) {
 
   test(`fails when a skill in ${folder}/ is in plugin.json`, (t) => {
     const { root, write } = repoWithSkillIn(t, folder);
+    // A skill outside the plugin folder can only be named by a path that leaves it.
     write(
-      ".claude-plugin/plugin.json",
-      JSON.stringify({ name: "fixture", skills: ["./skills/problem-solving/sample", `./skills/${folder}/draft`] }, null, 2),
+      MANIFEST,
+      JSON.stringify({ name: "problem-solving", skills: ["./skills/sample", `../../skills/${folder}/draft`] }, null, 2),
     );
     const result = runCheck(root);
     assert.equal(result.status, 1);

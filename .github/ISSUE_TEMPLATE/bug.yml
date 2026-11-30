@@ -1,0 +1,41 @@
+name: Bug
+description: A step did the wrong thing in a real session, or the plugin failed to install or update.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: One problem per issue, short enough to fit on one screen. See [CONTRIBUTING.md](https://github.com/evanscastonguay/skills/blob/main/CONTRIBUTING.md).
+  - type: input
+    id: step
+    attributes:
+      label: Step
+      description: The skill you ran, or "install" for an install or update problem.
+      placeholder: /s4-solutions
+    validations:
+      required: true
+  - type: textarea
+    id: ran
+    attributes:
+      label: What you ran
+      description: The command or prompt, and what you gave the step (trim private details).
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Agent, version and install route
+      placeholder: Claude Code 2.1.332, plugin problem-solving@evanscastonguay 0.5.0
+    validations:
+      required: true

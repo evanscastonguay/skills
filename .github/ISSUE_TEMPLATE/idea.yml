@@ -1,0 +1,28 @@
+name: Idea
+description: A change to an existing step, backed by a session where the step fell short.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: An idea stays open when it describes an observed failure and fits the collection. See [the bar in CONTRIBUTING.md](https://github.com/evanscastonguay/skills/blob/main/CONTRIBUTING.md#the-bar-for-a-change).
+  - type: input
+    id: step
+    attributes:
+      label: Step
+      placeholder: /s2-clarify
+    validations:
+      required: true
+  - type: textarea
+    id: session
+    attributes:
+      label: The session where it fell short
+      description: What you ran, what the step did, and what you needed instead.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: The change you want, in a sentence or two
+      description: Describe the behaviour, not a rewritten SKILL.md.
+    validations:
+      required: true
