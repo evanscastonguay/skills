@@ -16,10 +16,10 @@ A plugin reinstalls only when `version` in its manifests changes. `npm run versi
 | Route | Verified | Updates itself? |
 | --- | --- | --- |
 | Claude Code, one command | 2.1.332, GitHub marketplace, 2026-11-30 (E1 in [experiments](./research/local-install-experiments.md)) | Not by default: auto-update is off for third-party marketplaces until turned on in `/plugin` |
-| Codex plugin | 0.163.0, GitHub marketplace, 2026-11-30 | Not tested: `codex plugin marketplace upgrade evanscastonguay` moved 0.1.0 to 0.1.1 |
-| Factory Droid plugin | 0.124.0, GitHub marketplace, 2026-11-30 (marketplace is named `skills`) | Not tested |
+| Codex plugin | 0.163.0, GitHub marketplace, 2026-11-30 (E6 in [experiments](./research/local-install-experiments.md)); start with `$problem-solving:s1-explore` | Not tested: `codex plugin marketplace upgrade evanscastonguay` moved 0.1.0 to 0.1.1 |
+| Factory Droid plugin | 0.124.0, GitHub marketplace, 2026-11-30 (marketplace is named `skills`; E6: install only, the start command is untested) | Not tested |
 | Copilot CLI plugin | 1.0.117, the README command, 2026-11-30 (E4 in [experiments](./research/local-install-experiments.md)); start with `/problem-solving:s1-explore` | Not tested |
-| Skills CLI | OpenCode 1.18.9, Goose 1.33.1, Claude Code, Cursor (2026-11-28) | No. `npx skills@latest update` refreshes copies; new skills need another `add` |
+| Skills CLI | OpenCode 1.18.9, Goose 1.33.1, Claude Code, Cursor (2026-11-28); Goose 1.33.1 with 0.6.0, started with `/skills s1-explore` (E6, 2026-11-30) | No. `npx skills@latest update` refreshes copies; new skills need another `add` |
 | Claude apps, Cursor editor, VS Code Copilot, ChatGPT, upload zips | Not yet: vendor docs only ([web chats](./research/web-chats.md), [coding agents](./research/coding-agents.md)) | Plugins from a marketplace: per the vendor. Zips: no |
 
 ## Claude Code
@@ -53,7 +53,7 @@ codex plugin marketplace add evanscastonguay/skills
 codex plugin add problem-solving@evanscastonguay
 ```
 
-Start a step with `$s1-explore`. To update: `codex plugin marketplace upgrade evanscastonguay`.
+Start a step with `$problem-solving:s1-explore`; the plugin prefixes each name, so `$s1-explore` alone does not start it. To update: `codex plugin marketplace upgrade evanscastonguay`.
 
 </details>
 

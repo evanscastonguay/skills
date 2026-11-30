@@ -25,7 +25,7 @@ codex plugin marketplace add evanscastonguay/skills
 codex plugin add problem-solving@evanscastonguay
 ```
 
-Start a step with `$s1-explore`. To update: `codex plugin marketplace upgrade evanscastonguay`.
+Start a step with `$problem-solving:s1-explore`; the plugin prefixes each name, so `$s1-explore` alone does not start it. To update: `codex plugin marketplace upgrade evanscastonguay`.
 
 </details>
 

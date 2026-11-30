@@ -43,3 +43,11 @@ Release 0.6.0 from GitHub (`main` at `f54ce50`), each agent installed from npm i
 
 - **GitHub Copilot CLI 1.0.117**, the README command `copilot plugin install evanscastonguay/skills:plugins/problem-solving`: 0.6.0 installed with the 7 skills, listed under "Plugin skills" and hidden from the model. No step loaded on 8 plain prompts. A step starts with `/problem-solving:s1-explore` (or `/s1` and Tab); `/s1-explore` is an unknown command there, so the README now gives the qualified name for the CLI and keeps `†` on the VS Code part only. The CLI warns that direct installs are deprecated; the marketplace pair (`copilot plugin marketplace add evanscastonguay/skills`, then `copilot plugin install problem-solving@evanscastonguay`) also installed 0.6.0 with the 7 skills.
 - **Gemini CLI 0.71.1**, skills CLI route (`npx skills@latest add evanscastonguay/skills -a gemini-cli`): `gemini skills list` shows the 7 once the folder is trusted. Model runs untested: Gemini CLI needs an API key, Vertex AI or Gemini Code Assist, and none was available without an interactive login.
+
+## Verification record: Codex, Factory Droid and Goose, 2026-11-30
+
+Release 0.6.0 from GitHub (`main` at `f54ce50`), each agent in a disposable home (E6 in [experiments](../research/local-install-experiments.md)).
+
+- **codex-cli 0.163.0**, the README commands: 0.6.0 installed with the 7 skills, hidden from the model. No step loaded on 3 plain prompts or 1 nudged one. A step starts with `$problem-solving:s1-explore`; `$s1-explore` is not resolved for a plugin skill, so the README, install block and plugin README now give the qualified name.
+- **Goose 1.33.1**, skills CLI route: the 7 appear in `/skills`. Goose shows them to the model, so only the description guards them: no step loaded on 3 plain prompts, one did on a prompt that invites skills. `/skills s1-explore` starts a step.
+- **Factory Droid 0.124.0**, `problem-solving@skills`: install verified, 7 skills in the cache at `f54ce50`. Untested: explicit start and a reliable plain-prompt check, because no Factory login was available; a 3B local model through custom models gave only weak evidence (the 7 were not named when it listed its skills). The binary filters `disable-model-invocation` skills out of the model's `Skill` tool.
