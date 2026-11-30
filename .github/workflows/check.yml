@@ -26,3 +26,26 @@ jobs:
 
       - name: Test the check itself
         run: npm test
+
+      # The plugin directory's own checks, on this fresh checkout, so CI sees
+      # exactly what a submission holds. --strict fails on any warning.
+      - name: Validate the plugin for the plugin directory
+        run: npx -y @anthropic-ai/claude-code@latest plugin validate plugins/problem-solving --profile directory --strict
+
+      - name: Validate the marketplace
+        run: npx -y @anthropic-ai/claude-code@latest plugin validate . --strict
+
+      # Indexes show the GitHub description, so it must say what the plugin
+      # manifest says (.agents/publishing.md). Only on main: a PR may change the
+      # manifest before the description can follow.
+      - name: GitHub description matches the plugin manifest
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          want=$(node -p "require('./plugins/problem-solving/.claude-plugin/plugin.json').description")
+          have=$(gh repo view "$GITHUB_REPOSITORY" --json description -q .description)
+          if [ "$want" != "$have" ]; then
+            echo "::error::The GitHub description differs from plugin.json. Run: gh repo edit $GITHUB_REPOSITORY --description \"$want\""
+            exit 1
+          fi

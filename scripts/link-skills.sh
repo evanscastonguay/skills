@@ -11,7 +11,7 @@ repo=$(cd "$(dirname "$0")/.." && pwd)
 
 for dest in "$HOME/.claude/skills" "$HOME/.agents/skills"; do
   # A destination that is itself a link into this repo would receive the new
-  # links inside skills/ and pollute the working copy.
+  # links inside the repo and pollute the working copy.
   if [ -L "$dest" ]; then
     case "$(readlink -f "$dest")" in
       "$repo" | "$repo"/*)
@@ -22,7 +22,10 @@ for dest in "$HOME/.claude/skills" "$HOME/.agents/skills"; do
   fi
   mkdir -p "$dest"
 
-  find "$repo/skills" -name SKILL.md -not -path '*/deprecated/*' -not -path '*/misc/*' -print0 |
+  # Promoted skills live in plugins/<group>/skills/, the rest in skills/<group>/.
+  roots=("$repo/plugins")
+  [ -d "$repo/skills" ] && roots+=("$repo/skills")
+  find "${roots[@]}" -name SKILL.md -not -path '*/deprecated/*' -not -path '*/misc/*' -print0 |
     while IFS= read -r -d '' skill_file; do
       skill_dir=$(dirname "$skill_file")
       link="$dest/$(basename "$skill_dir")"

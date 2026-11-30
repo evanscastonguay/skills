@@ -1,6 +1,6 @@
 # Maintaining this repository
 
-Edit this file only. `CLAUDE.md` is a symlink to it, so Claude Code and Codex share one set of rules, and it must stay a symlink: a plain `CLAUDE.md` at the plugin root fails `claude plugin validate --strict` ([ADR 0001](./.agents/adr/0001-a-self-contained-problem-solving-collection.md)).
+Edit this file only. `CLAUDE.md` is a symlink to it, so Claude Code and Codex share one set of rules ([ADR 0001](./.agents/adr/0001-a-self-contained-problem-solving-collection.md)). Both sit at the repository root, outside the plugin folder.
 
 ## What belongs here
 
@@ -14,16 +14,18 @@ The collection must also sit beside other skill collections without conflict ([A
 
 ## Layout
 
-| Folder under `skills/` | Holds | Ships in the plugin |
+A promoted group ships as its own plugin folder; every other group stays under the root `skills/` and ships nowhere ([ADR 0003](./.agents/adr/0003-ship-the-plugin-from-a-subfolder-named-problem-solving.md)).
+
+| Folder | Holds | Ships |
 | --- | --- | --- |
-| `problem-solving/` | the six steps (s1 to s6) and their step variants, such as s2-interview | yes, the only promoted group |
-| `misc/` | old skills, seldom used | no |
-| `in-progress/` | drafts published for feedback | no |
-| `deprecated/` | retired skills awaiting deletion | no |
+| `plugins/problem-solving/` | the plugin: `.claude-plugin/plugin.json`, `.claude-plugin/icon.png`, `README.md` and `skills/<name>/` for the six steps (s1 to s6) and their step variants, such as s2-interview | yes, the only promoted group |
+| `skills/misc/` | old skills, seldom used | no |
+| `skills/in-progress/` | drafts published for feedback | no |
+| `skills/deprecated/` | retired skills awaiting deletion | no |
 
-Make one of the last three folders only when a skill first needs it. Files a skill uses sit next to its `SKILL.md`.
+The plugin folder holds only what users install. Package files, lockfiles, scripts, docs and symlinks stay at the repository root. Make one of the last three folders only when a skill first needs it. Files a skill uses sit next to its `SKILL.md`.
 
-Every group folder carries a `README.md` with one line per skill, its name linked to the `SKILL.md`. The top-level `README.md` lists the promoted skills under `## Reference` in the same form. Lists of promoted skills are headed **User-invoked** and **Model-invoked**; other groups use a plain list.
+The plugin folder's `README.md`, also the page the plugin directory shows, lists one line per skill, its name linked to `./skills/<name>/SKILL.md`; a non-promoted group folder carries a `README.md` in the same form. The top-level `README.md` lists the promoted skills under `## Reference`. Lists of promoted skills are headed **User-invoked** and **Model-invoked**; other groups use a plain list.
 
 ## Docs pages
 
@@ -35,22 +37,15 @@ A skill is user-invoked (only the person can start it) or model-invoked (the age
 
 ## Checks
 
-`npm run check` verifies, and CI runs it on every push and PR:
-
-- each `SKILL.md`, wherever it sits under `skills/`, parses as YAML frontmatter with a non-empty `name` and `description`;
-- the promoted skills, and only they, appear in `README.md`'s `## Reference`, their group `README.md`, the `skills` array of `.claude-plugin/plugin.json`, and `docs/<group>/`;
-- skills outside promoted groups are not linked from `README.md` and not in `plugin.json`;
-- each skill has `agents/openai.yaml`, with the same invocation as its `SKILL.md`;
-- every file a promoted skill ships names only skills in this collection and uses none of the listed trigger words;
-- `CLAUDE.md` links to `AGENTS.md`, and `plugin.json` carries the version in `package.json`.
-
-`npm test` runs the tests of the check itself; CI runs them too.
+`npm run check` enforces the rules in this file; its header comment and failure messages in `scripts/check-sync.mjs` list them. `npm test` tests the check itself, one `scripts/check-sync/<rule>.test.mjs` per rule. CI runs both, then the plugin directory validator, on every push and PR.
 
 ## Releases and installs
 
 Add a changeset (`npx changeset`) to any change a user would notice. The Release workflow collects pending changesets into a "chore: version skills" PR, and merging that PR tags the version.
 
-The install instructions in `README.md` come word for word from [.agents/install-block.md](./.agents/install-block.md). This repo is its own marketplace (`.claude-plugin/marketplace.json`) for every plugin install. After editing either manifest, run `claude plugin validate . --strict`.
+The install instructions in `README.md` come word for word from [.agents/install-block.md](./.agents/install-block.md). This repo is its own **Marketplace** (`.claude-plugin/marketplace.json`), pointing at `plugins/problem-solving`. After editing a manifest or anything in the plugin folder, run `claude plugin validate plugins/problem-solving --profile directory --strict`, which applies the **Plugin directory** checks.
+
+Before submitting to the **Plugin directory** or a **Skill index**, or when a listing changes, read [.agents/publishing.md](./.agents/publishing.md): their requirements, the listing text and the submission order.
 
 For local work, `scripts/link-skills.sh` symlinks every skill except those in `deprecated/` and `misc/` into `~/.claude/skills` and `~/.agents/skills`. Pulling the repo then updates them; run the script again whenever a skill is added, renamed or removed.
 

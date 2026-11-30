@@ -4,19 +4,20 @@
     "name": "Evans Castonguay",
     "url": "https://github.com/evanscastonguay"
   },
-  "description": "Evans Castonguay's conversation skills: a six-step problem-solving method for code, research, writing, strategy and decisions.",
+  "description": "Evans Castonguay's plugins for coding agents, home of problem-solving: a six-step method from exploring a problem to shipping a tested change.",
   "plugins": [
     {
-      "name": "evanscastonguay-skills",
-      "source": "./",
-      "description": "Evans Castonguay's conversation skills: a six-step problem-solving method for code, research, writing, strategy and decisions.",
+      "name": "problem-solving",
+      "source": "./plugins/problem-solving",
+      "description": "A six-step problem-solving method for coding agents: explore, clarify, define, compare solutions, plan and implement. Works for code, research, writing, strategy and decisions.",
       "category": "productivity",
       "keywords": [
         "problem-solving",
-        "skills",
-        "interview",
         "planning",
-        "implementation"
+        "interview",
+        "requirements",
+        "implementation",
+        "skills"
       ]
     }
   ]

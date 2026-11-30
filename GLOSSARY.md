@@ -35,3 +35,15 @@ _Avoid_: Automatic skill, auto skill
 **Verification record**:
 A written claim that something was checked against a real client, kept in an ADR, docs page, issue or PR. It names the client, its version and the install it was checked on.
 _Avoid_: Test result, proof
+
+**Marketplace**:
+This repository's own catalog of its plugin, which a person adds by name to their agent before installing. Being in it makes the plugin installable, not findable.
+_Avoid_: Store, plugin directory
+
+**Plugin directory**:
+Anthropic's curated catalog of plugins, searchable from inside Claude Code. A plugin enters it only by submission and review.
+_Avoid_: Marketplace, store
+
+**Skill index**:
+A third-party site or list that people search to find skills, such as skills.sh or a community list. Each has its own way of adding a collection.
+_Avoid_: Marketplace, registry

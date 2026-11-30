@@ -1,12 +1,13 @@
 // Enforces the rules in AGENTS.md: every SKILL.md has valid frontmatter with a
-// name and a description; every promoted skill is listed in the plugin
-// manifest, the top-level README and its group README, and has a docs page;
-// non-promoted skills appear in none of them; each skill's invocation is
-// declared the same way for Claude Code and Codex; promoted skills name no skill
-// outside this collection and avoid other collections' trigger words;
-// CLAUDE.md links to AGENTS.md.
+// name and a description; each promoted group ships as a plugin folder that the
+// marketplace points at and that holds only what users need; every promoted
+// skill is listed in its plugin manifest, the top-level README and its plugin
+// README, and has a docs page; non-promoted skills appear in none of them; each
+// skill's invocation is declared the same way for Claude Code and Codex;
+// promoted skills name no skill outside this collection and avoid other
+// collections' trigger words; CLAUDE.md links to AGENTS.md.
 import { existsSync, lstatSync, readFileSync, readdirSync, realpathSync } from "node:fs";
-import { basename, join, relative, resolve, sep } from "node:path";
+import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 
@@ -17,37 +18,131 @@ const root = process.argv[2] ? resolve(process.argv[2]) : fileURLToPath(new URL(
 // script and its tests read one list.
 const PROMOTED = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).config.promotedGroups;
 const failures = [];
+const exists = (path) => existsSync(join(root, path));
 const read = (path) => readFileSync(join(root, path), "utf8");
-// The repo-relative POSIX path of an absolute path under root.
-const repoPath = (absolute) => relative(root, absolute).split(sep).join("/");
-
-// Every skill on disk, as "<group>/<name>".
-const skills = readdirSync(join(root, "skills"), { withFileTypes: true })
-  .filter((g) => g.isDirectory())
-  .flatMap((g) =>
-    readdirSync(join(root, "skills", g.name), { withFileTypes: true })
-      .filter((s) => s.isDirectory() && existsSync(join(root, "skills", g.name, s.name, "SKILL.md")))
-      .map((s) => `${g.name}/${s.name}`),
+const subdirs = (path) =>
+  exists(path) ? readdirSync(join(root, path), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name) : [];
+// Every file path under dir (repo-relative, POSIX), without following symlinks.
+const filesUnder = (dir) =>
+  readdirSync(join(root, dir), { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? filesUnder(`${dir}/${e.name}`) : e.isFile() ? [`${dir}/${e.name}`] : [],
   );
+
+// Layout (ADR 0003): a promoted group ships as the plugin in plugins/<group>/,
+// its skills at plugins/<group>/skills/<name>. Any other group stays in
+// skills/<group>/<name> at the root and ships in no plugin.
+// Maps every skill on disk, as "<group>/<name>", to its folder.
+const skillDir = new Map();
+for (const group of PROMOTED) {
+  for (const name of subdirs(`plugins/${group}/skills`)) {
+    const dir = `plugins/${group}/skills/${name}`;
+    if (exists(`${dir}/SKILL.md`)) skillDir.set(`${group}/${name}`, dir);
+  }
+}
+for (const group of subdirs("skills")) {
+  for (const name of subdirs(`skills/${group}`)) {
+    const dir = `skills/${group}/${name}`;
+    if (!exists(`${dir}/SKILL.md`)) continue;
+    if (PROMOTED.includes(group)) failures.push(`${dir}: a promoted skill belongs in plugins/${group}/skills/${name}`);
+    else skillDir.set(`${group}/${name}`, dir);
+  }
+}
+const skills = [...skillDir.keys()];
 const promoted = new Set(skills.filter((s) => PROMOTED.includes(s.split("/")[0])));
+const inGroup = (group) => new Set([...promoted].filter((s) => s.startsWith(`${group}/`)));
 
-// Records a failure for each promoted skill missing from actual and each entry
-// of actual that is not a promoted skill.
-function expectPromotedSet(label, actual) {
-  for (const s of promoted) if (!actual.has(s)) failures.push(`${label}: missing ${s}`);
-  for (const s of actual) if (!promoted.has(s)) failures.push(`${label}: lists ${s}, which is not a promoted skill`);
+// Records a failure for each skill of expected missing from actual and each
+// entry of actual not in expected.
+function expectSet(label, actual, expected = promoted, other = "which is not a promoted skill") {
+  for (const s of expected) if (!actual.has(s)) failures.push(`${label}: missing ${s}`);
+  for (const s of actual) if (!expected.has(s)) failures.push(`${label}: lists ${s}, ${other}`);
 }
 
-// Plugin manifest: entries of the form ./skills/<group>/<name>.
-const manifest = JSON.parse(read(".claude-plugin/plugin.json"));
-const manifestLabel = ".claude-plugin/plugin.json skills";
-const manifestSkills = new Set();
-for (const entry of Array.isArray(manifest.skills) ? manifest.skills : []) {
-  const m = typeof entry === "string" && entry.match(/^\.\/skills\/([^/]+\/[^/]+?)\/?$/);
-  if (m) manifestSkills.add(m[1]);
-  else failures.push(`${manifestLabel}: malformed entry ${JSON.stringify(entry)}, expected ./skills/<group>/<name>`);
+// Plugin manifests: plugins/<group>/.claude-plugin/plugin.json, with skills
+// entries of the form ./skills/<name>.
+const manifests = new Map();
+for (const group of PROMOTED) {
+  const path = `plugins/${group}/.claude-plugin/plugin.json`;
+  if (!exists(path)) {
+    if (inGroup(group).size > 0) failures.push(`${path}: missing`);
+    continue;
+  }
+  const manifest = JSON.parse(read(path));
+  manifests.set(group, manifest);
+  const listed = new Set();
+  for (const entry of Array.isArray(manifest.skills) ? manifest.skills : []) {
+    const m = typeof entry === "string" && entry.match(/^\.\/skills\/([^/]+?)\/?$/);
+    if (m) listed.add(`${group}/${m[1]}`);
+    else failures.push(`${path} skills: malformed entry ${JSON.stringify(entry)}, expected ./skills/<name>`);
+  }
+  expectSet(`${path} skills`, listed, inGroup(group), "which is not a skill in this plugin");
 }
-expectPromotedSet(manifestLabel, manifestSkills);
+
+// Marketplace: one entry per plugin folder, under the plugin's own name, and
+// no entry pointing anywhere else.
+const marketplacePath = ".claude-plugin/marketplace.json";
+const normalizeSource = (source) => (typeof source === "string" ? source.replace(/^\.\//, "").replace(/\/$/, "") : source);
+if (manifests.size > 0) {
+  const entries = exists(marketplacePath) ? (JSON.parse(read(marketplacePath)).plugins ?? []) : [];
+  if (!exists(marketplacePath)) failures.push(`${marketplacePath}: missing`);
+  for (const [group, manifest] of manifests) {
+    const entry = entries.find((e) => normalizeSource(e.source) === `plugins/${group}`);
+    if (!entry) failures.push(`${marketplacePath}: no plugin entry with source ./plugins/${group}`);
+    else if (entry.name !== manifest.name) {
+      failures.push(`${marketplacePath}: the entry for ./plugins/${group} is named ${entry.name}, but its plugin.json says ${manifest.name}`);
+    }
+  }
+  for (const e of entries) {
+    const source = normalizeSource(e.source);
+    if (![...manifests.keys()].some((g) => source === `plugins/${g}`)) {
+      failures.push(`${marketplacePath}: lists source ${JSON.stringify(e.source)}, which is not a promoted plugin folder`);
+    }
+  }
+}
+
+// The plugin ships only what users need (ADR 0003): the plugin directory
+// rejects symlinks and OS metadata files, and holds any plugin that carries
+// package tooling, which Claude Code would install for every user. Its icon is
+// a square PNG of 512 to 2048 px under 2 MB, fixed at the first submission.
+const OS_METADATA = new Set([".DS_Store", "Thumbs.db", "desktop.ini", "__MACOSX"]);
+const PACKAGE_TOOLING = new Set([
+  "package.json",
+  "package-lock.json",
+  "npm-shrinkwrap.json",
+  "yarn.lock",
+  "pnpm-lock.yaml",
+  "bun.lock",
+  "bun.lockb",
+  "node_modules",
+]);
+function checkShipped(dir) {
+  for (const e of readdirSync(join(root, dir), { withFileTypes: true })) {
+    const path = `${dir}/${e.name}`;
+    if (e.isSymbolicLink()) failures.push(`${path}: a symlink in the plugin; the plugin directory rejects symlinks`);
+    else if (OS_METADATA.has(e.name)) failures.push(`${path}: an OS metadata file in the plugin; delete it`);
+    else if (PACKAGE_TOOLING.has(e.name)) {
+      failures.push(`${path}: package tooling in the plugin; keep it at the repository root (ADR 0003)`);
+    } else if (e.isDirectory()) checkShipped(path);
+  }
+}
+const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+for (const [group, manifest] of manifests) {
+  checkShipped(`plugins/${group}`);
+  const icon = `plugins/${group}/${typeof manifest.icon === "string" ? manifest.icon.replace(/^\.\//, "") : ".claude-plugin/icon.png"}`;
+  if (!exists(icon)) {
+    failures.push(`${icon}: missing; the plugin directory needs a square PNG icon of 512 to 2048 px`);
+    continue;
+  }
+  const png = readFileSync(join(root, icon));
+  if (png.length > 2 * 1024 * 1024) failures.push(`${icon}: over 2 MB`);
+  if (png.length < 24 || !png.subarray(0, 8).equals(PNG_SIGNATURE) || png.toString("latin1", 12, 16) !== "IHDR") {
+    failures.push(`${icon}: not a PNG`);
+    continue;
+  }
+  const [width, height] = [png.readUInt32BE(16), png.readUInt32BE(20)];
+  if (width !== height) failures.push(`${icon}: ${width}x${height} is not square`);
+  else if (width < 512 || width > 2048) failures.push(`${icon}: ${width} px is outside 512 to 2048 px`);
+}
 
 // Link targets in markdown text: inline links [x](target) and reference-style
 // definitions [x]: target. Angle brackets, titles and #anchors are dropped.
@@ -56,45 +151,46 @@ const linkTargets = (text) =>
     (m[1] ?? m[2]).replace(/#.*$/, ""),
   );
 
-// The "<group>/<name>" a README link points to, whatever its form: with or
-// without ./, to the skill folder or its SKILL.md, or as a full GitHub URL.
+// README links to skills, whatever their form: with or without ./, to the
+// skill folder or its SKILL.md, or as a full GitHub URL. Returns
+// [{ target, id, dir }], id being "<group>/<name>" and dir the linked folder.
 const README_URL = /^https:\/\/github\.com\/evanscastonguay\/skills\/(?:blob|tree)\/main\//;
+const SKILL_LINK = /^(plugins\/([^/]+)\/skills\/([^/]+)|skills\/([^/]+)\/([^/]+))(?:\/(?:SKILL\.md)?)?$/;
 const readmeLinks = (text) =>
-  new Set(
-    linkTargets(text)
-      .map((t) => t.replace(README_URL, "").replace(/^\.\//, "").match(/^skills\/([^/]+\/[^/]+)(?:\/(?:SKILL\.md)?)?$/))
-      .filter(Boolean)
-      .map((m) => m[1]),
-  );
+  linkTargets(text).flatMap((target) => {
+    const m = target.replace(README_URL, "").replace(/^\.\//, "").match(SKILL_LINK);
+    return m ? [{ target, id: m[2] ? `${m[2]}/${m[3]}` : `${m[4]}/${m[5]}`, dir: m[1] }] : [];
+  });
 
 // Top-level README: only the ## Reference section must match the promoted set;
-// other prose is free, but a non-promoted skill may not be linked anywhere.
+// other prose is free, but a non-promoted skill may not be linked anywhere, and
+// every skill link must point at the folder the skill lives in.
 const readme = read("README.md");
 const reference = readme.match(/^## Reference[ \t]*\r?\n([\s\S]*?)(?=^## |(?![\s\S]))/m)?.[1] ?? "";
-expectPromotedSet("README.md ## Reference", readmeLinks(reference));
-for (const s of readmeLinks(readme)) {
-  if (!promoted.has(s)) failures.push(`README.md: links ${s}, which is not a promoted skill`);
+expectSet("README.md ## Reference", new Set(readmeLinks(reference).map((l) => l.id)));
+for (const { target, id, dir } of readmeLinks(readme)) {
+  if (!promoted.has(id)) failures.push(`README.md: links ${id}, which is not a promoted skill`);
+  else if (skillDir.get(id) !== dir) failures.push(`README.md: links ${target}, but ${id} lives in ${skillDir.get(id)}`);
 }
 
-// Group READMEs: links of the form ./<name>/SKILL.md, in each promoted group.
+// Plugin READMEs: links of the form ./skills/<name>/SKILL.md, in each promoted
+// group. The README is also what the plugin directory shows.
 for (const group of PROMOTED) {
-  const path = `skills/${group}/README.md`;
-  const inGroup = new Set([...promoted].filter((s) => s.startsWith(`${group}/`)));
-  if (!existsSync(join(root, path))) {
-    if (inGroup.size > 0) failures.push(`${path}: missing`);
+  const path = `plugins/${group}/README.md`;
+  if (!exists(path)) {
+    if (inGroup(group).size > 0) failures.push(`${path}: missing`);
     continue;
   }
-  const listed = new Set([...read(path).matchAll(/\]\(\.\/([^/)]+)\/SKILL\.md\)/g)].map((m) => `${group}/${m[1]}`));
-  for (const s of inGroup) if (!listed.has(s)) failures.push(`${path}: missing ${s}`);
-  for (const s of listed) if (!inGroup.has(s)) failures.push(`${path}: lists ${s}, which is not in this group`);
+  const listed = new Set([...read(path).matchAll(/\]\(\.\/skills\/([^/)]+)\/SKILL\.md\)/g)].map((m) => `${group}/${m[1]}`));
+  expectSet(path, listed, inGroup(group), "which is not in this group");
 }
 
 // Docs pages: docs/<group>/<name>.md for promoted skills, and nothing else.
-expectPromotedSet(
+expectSet(
   "docs pages",
   new Set(
     PROMOTED.flatMap((group) =>
-      existsSync(join(root, "docs", group))
+      exists(`docs/${group}`)
         ? readdirSync(join(root, "docs", group))
             .filter((f) => f.endsWith(".md"))
             .map((f) => `${group}/${f.slice(0, -3)}`)
@@ -116,14 +212,14 @@ function parseYaml(text, message) {
   return undefined;
 }
 
-// Frontmatter of every SKILL.md under skills/, at any depth: valid YAML (the
-// parser the skills CLI uses, so a skill it would skip fails here first) with a
-// non-empty name and description. Maps each path to its parsed frontmatter.
+// Frontmatter of every SKILL.md under skills/ and plugins/, at any depth: valid
+// YAML (the parser the skills CLI uses, so a skill it would skip fails here
+// first) with a non-empty name and description. Maps each path to its parsed
+// frontmatter.
 const frontmatter = new Map();
 const failuresBeforeFrontmatter = failures.length;
-for (const file of readdirSync(join(root, "skills"), { recursive: true })) {
-  const path = repoPath(join(root, "skills", file));
-  if (basename(path) !== "SKILL.md") continue;
+for (const path of ["skills", "plugins"].filter(exists).flatMap(filesUnder)) {
+  if (!path.endsWith("/SKILL.md")) continue;
   const frontText = read(path).match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1];
   if (frontText === undefined) {
     failures.push(`${path}: missing frontmatter`);
@@ -142,11 +238,10 @@ if (failures.length > failuresBeforeFrontmatter) {
 }
 
 // Invocation: the Claude Code flag and the Codex policy come as a pair.
-for (const skill of skills) {
-  const dir = `skills/${skill}`;
+for (const dir of skillDir.values()) {
   if (!frontmatter.has(`${dir}/SKILL.md`)) continue; // no frontmatter: reported above
   const front = frontmatter.get(`${dir}/SKILL.md`);
-  if (!existsSync(join(root, dir, "agents/openai.yaml"))) {
+  if (!exists(`${dir}/agents/openai.yaml`)) {
     failures.push(`${dir}: missing agents/openai.yaml`);
     continue;
   }
@@ -168,11 +263,12 @@ for (const skill of skills) {
 // avoids the trigger words of other collections' model-invoked skills.
 const FOREIGN_TRIGGERS = ["grill"];
 const collectionSkillNames = new Set([...promoted].map((s) => s.split("/")[1]));
+const pluginNames = new Set([...manifests.values()].map((m) => String(m.name).toLowerCase()));
 // Names compare lowercased: /TDD names the same skill as /tdd.
 const ownSkill = (ref) => {
   const lower = ref.toLowerCase();
-  const [plugin, name] = lower.includes(":") ? lower.split(":") : [manifest.name, lower];
-  return plugin === manifest.name && collectionSkillNames.has(name);
+  const [plugin, name] = lower.includes(":") ? lower.split(":") : [undefined, lower];
+  return (plugin === undefined || pluginNames.has(plugin)) && collectionSkillNames.has(name);
 };
 // A slash reference starts a word (after space, a quote, a bracket or markdown
 // emphasis; not inside a path, a URL or and/or) and ends it. A bare one-word
@@ -185,9 +281,7 @@ const SKILL_TOOL_LINE = /skill tool([^\n]*)/gi;
 const QUOTED_NAME = /["`]([^"`\s]+)["`]/g;
 const SKILL_FUNCTION_CALL = /\bSkill\(\s*["'`]([^"'`\s]+)["'`]/gi;
 for (const skill of promoted) {
-  for (const file of readdirSync(join(root, "skills", skill), { recursive: true, withFileTypes: true })) {
-    if (!file.isFile()) continue;
-    const path = repoPath(join(file.parentPath, file.name));
+  for (const path of filesUnder(skillDir.get(skill))) {
     const text = read(path);
     for (const [, ref] of text.matchAll(SLASH_REF)) {
       if (!ownSkill(ref)) failures.push(`${path}: names /${ref}, which is not a skill in this collection`);

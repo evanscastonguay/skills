@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { makeRepo, openaiYaml, runCheck, skillMd } from "./repo.mjs";
 
-const DIR = "skills/problem-solving/sample";
+const DIR = "plugins/problem-solving/skills/sample";
 
 test("fails when a skill has no agents/openai.yaml", (t) => {
   const { root } = makeRepo(t);
@@ -80,9 +80,9 @@ for (const key of ["name", "description"]) {
 
 test("checks the frontmatter of a SKILL.md nested deeper than <group>/<name>, with a quoting hint", (t) => {
   const { root, write } = makeRepo(t);
-  write("skills/problem-solving/sample/examples/nested/SKILL.md", "---\nname: nested\n---\n\nBody.\n");
+  write("plugins/problem-solving/skills/sample/examples/nested/SKILL.md", "---\nname: nested\n---\n\nBody.\n");
   const result = runCheck(root);
   assert.equal(result.status, 1);
-  assert.match(result.stderr, /skills\/problem-solving\/sample\/examples\/nested\/SKILL\.md: missing `description` in frontmatter/);
+  assert.match(result.stderr, /plugins\/problem-solving\/skills\/sample\/examples\/nested\/SKILL\.md: missing `description` in frontmatter/);
   assert.match(result.stderr, /Hint: quote any frontmatter value/);
 });

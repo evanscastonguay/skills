@@ -25,10 +25,10 @@ Sources: the lifecycle test of 2026-11-28 (recorded in [ADR 0001](./adr/0001-a-s
 
 ```bash
 claude plugin marketplace add evanscastonguay/skills
-claude plugin install evanscastonguay-skills@evanscastonguay
+claude plugin install problem-solving@evanscastonguay
 ```
 
-To update, run `claude plugin marketplace update evanscastonguay`, then `claude plugin update evanscastonguay-skills@evanscastonguay`, or turn on auto-update for the marketplace in `/plugin`.
+To update, run `claude plugin marketplace update evanscastonguay`, then `claude plugin update problem-solving@evanscastonguay`, or turn on auto-update for the marketplace in `/plugin`.
 
 </copy-to-readme>
 
@@ -38,7 +38,7 @@ To update, run `claude plugin marketplace update evanscastonguay`, then `claude 
 
 ```bash
 codex plugin marketplace add evanscastonguay/skills
-codex plugin add evanscastonguay-skills@evanscastonguay
+codex plugin add problem-solving@evanscastonguay
 ```
 
 To update, run `codex plugin marketplace upgrade evanscastonguay`.

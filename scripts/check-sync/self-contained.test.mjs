@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { makeRepo, runCheck, skillMd } from "./repo.mjs";
 
 // Writes body into the sample skill's SKILL.md, keeping its frontmatter valid.
-const withBody = (write, body) => write("skills/problem-solving/sample/SKILL.md", skillMd("sample").replace("Body.", body));
+const withBody = (write, body) => write("plugins/problem-solving/skills/sample/SKILL.md", skillMd("sample").replace("Body.", body));
 
 test("a slash reference to a skill in this collection passes", (t) => {
   const { root, write, addSkill } = makeRepo(t);
@@ -18,7 +18,7 @@ test("fails on a slash reference to a skill outside this collection", (t) => {
   withBody(write, "Then run `/to-tickets`.");
   const result = runCheck(root);
   assert.equal(result.status, 1);
-  assert.match(result.stderr, /skills\/problem-solving\/sample\/SKILL\.md: names \/to-tickets, which is not a skill in this collection/);
+  assert.match(result.stderr, /plugins\/problem-solving\/skills\/sample\/SKILL\.md: names \/to-tickets, which is not a skill in this collection/);
 });
 
 test("fails on a namespaced slash reference to another plugin", (t) => {
@@ -39,10 +39,10 @@ test("fails on a Skill tool call to a skill outside this collection", (t) => {
 
 test("fails on a trigger word of another collection's model-invoked skill, in any shipped file", (t) => {
   const { root, write } = makeRepo(t);
-  write("skills/problem-solving/sample/agents/openai.yaml", 'interface:\n  display_name: "Grill Sample"\n');
+  write("plugins/problem-solving/skills/sample/agents/openai.yaml", 'interface:\n  display_name: "Grill Sample"\n');
   const result = runCheck(root);
   assert.equal(result.status, 1);
-  assert.match(result.stderr, /skills\/problem-solving\/sample\/agents\/openai\.yaml: uses "grill"/);
+  assert.match(result.stderr, /plugins\/problem-solving\/skills\/sample\/agents\/openai\.yaml: uses "grill"/);
 });
 
 test("paths, anchors and and/or are not slash references", (t) => {
@@ -99,7 +99,7 @@ test("checks every quoted name in a Skill tool call", (t) => {
 
 test("a namespaced slash reference to this plugin passes", (t) => {
   const { root, write } = makeRepo(t);
-  withBody(write, "Run /fixture:sample again.");
+  withBody(write, "Run /problem-solving:sample again.");
   const result = runCheck(root);
   assert.equal(result.status, 0, result.stderr);
 });

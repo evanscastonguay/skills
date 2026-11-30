@@ -1,0 +1,30 @@
+{
+  "name": "problem-solving",
+  "version": "0.4.0",
+  "description": "A six-step problem-solving method for coding agents: explore, clarify, define, compare solutions, plan and implement. Works for code, research, writing, strategy and decisions.",
+  "author": {
+    "name": "Evans Castonguay",
+    "url": "https://github.com/evanscastonguay"
+  },
+  "homepage": "https://github.com/evanscastonguay/skills#readme",
+  "repository": "https://github.com/evanscastonguay/skills",
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
+  "keywords": [
+    "problem-solving",
+    "planning",
+    "interview",
+    "requirements",
+    "implementation",
+    "skills"
+  ],
+  "skills": [
+    "./skills/s1-explore",
+    "./skills/s2-clarify",
+    "./skills/s2-interview",
+    "./skills/s3-define",
+    "./skills/s4-solutions",
+    "./skills/s5-plan",
+    "./skills/s6-implement"
+  ]
+}
