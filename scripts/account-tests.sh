@@ -232,7 +232,9 @@ check() {
   record "$1" "$2" "${outcome:-unclear}" "$notes"
 }
 
-# invocation_tests "App" "Explicit syntax": the two tests every app gets.
+# invocation_tests "App" "Explicit syntax" ["Prefixed syntax"]: the tests every
+# app gets. Plugin installs pass the prefixed form too, since Codex and the
+# Copilot CLI start a plugin step only as problem-solving:s1-explore.
 invocation_tests() {
   step "In a NEW chat, paste this, and do NOT name any skill:"
   note "  $PLAIN_PROMPT"
@@ -242,6 +244,13 @@ invocation_tests() {
   check "$1" "plain prompt does not auto-load s5-plan"
   step "New chat: type $2 and send. Pass = the skill loads and asks what to explore."
   check "$1" "explicit $2 starts the step"
+  if [[ -n "${3:-}" ]]; then
+    step "New chat: type $3 and send. Pass = the skill loads."
+    check "$1" "explicit $3 starts the step"
+  fi
+  step "Type the first character of $2 followed by 's1', without sending."
+  step "In the notes, copy exactly what the menu offers (for example 's1-explore' or 'problem-solving:s1-explore'), or 'no menu'."
+  check "$1" "the menu offers the step"
 }
 
 banner "Account install tests for problem-solving"
@@ -274,7 +283,7 @@ if has_account "a Claude (claude.ai)"; then
   step "Customize > Plugins > Add > Add marketplace, enter: evanscastonguay/skills"
   step "Install problem-solving. Check Customize > Skills lists the 7 steps."
   check "Claude apps" "marketplace install shows 7 skills"
-  invocation_tests "Claude apps" "/s1-explore"
+  invocation_tests "Claude apps" "/s1-explore" "/problem-solving:s1-explore"
   step "If you have the desktop app with Cowork, repeat the explicit /s1-explore test there."
   check "Claude Cowork" "explicit /s1-explore starts the step"
 fi
@@ -310,7 +319,7 @@ if has_account "a ChatGPT"; then
   step "Upload: $(ls "$ZIPS"/problem-solving-*.zip 2>/dev/null | head -1)"
   step "Pass = installs, and the Skills tab lists the 7 steps."
   check "ChatGPT" "plugin zip upload shows 7 skills"
-  invocation_tests "ChatGPT" "@s1-explore"
+  invocation_tests "ChatGPT" "@s1-explore" "@problem-solving:s1-explore"
 fi
 
 # ── 6 ────────────────────────────────────────────────────────────────────
@@ -329,7 +338,7 @@ if has_account "Cursor (signed in)"; then
   step "In Cursor: Customize > Plugins > From GitHub Repository, enter evanscastonguay/skills"
   step "Pass = problem-solving installs and / lists the 7 steps."
   check "Cursor editor" "install from GitHub shows 7 skills"
-  invocation_tests "Cursor editor" "/s1-explore"
+  invocation_tests "Cursor editor" "/s1-explore" "/problem-solving:s1-explore"
 fi
 
 # ── 8 ────────────────────────────────────────────────────────────────────
@@ -339,7 +348,7 @@ if has_account "GitHub Copilot in VS Code"; then
   step "Command Palette > 'Chat: Install Plugin from Source', enter evanscastonguay/skills"
   step "Pass = problem-solving installs and / in Agent mode lists the 7 steps."
   check "VS Code Copilot" "install from source shows 7 skills"
-  invocation_tests "VS Code Copilot" "/s1-explore"
+  invocation_tests "VS Code Copilot" "/s1-explore" "/problem-solving:s1-explore"
 fi
 
 # ── 9 ────────────────────────────────────────────────────────────────────
