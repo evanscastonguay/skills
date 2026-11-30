@@ -6,11 +6,11 @@
 
 It never claims a step it did not perform. When a capability is missing (editing, running tests, pushing, opening the pull request), it completes every step it can, then gives a patch or exact instructions for the rest and names each step that did not run. A proposed command or an expected result is not evidence that something ran.
 
-## When to reach for it
+## When to use it
 
-You invoke this by typing `/s6-implement`, and the agent won't reach for it on its own.
+Only you can start it, by typing `/s6-implement`; the agent never runs it unasked.
 
-Reach for this when you know what to change and want it built, tested and proposed as a pull request. It suits a small, isolated change directly, and a larger one when a plan breaks it into phases. For research, writing, strategy or decision work it runs the same loop with evidence suited to the deliverable (sources opened, acceptance checks, your confirmation) in place of Git and tests. If the work spans several sessions and has no plan yet, run [s5-plan](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s5-plan.md) first.
+Use it when you know what to change and want it built, tested and proposed as a pull request. It suits a small, isolated change directly, and a larger one when a plan breaks it into phases. For research, writing, strategy or decision work it runs the same loop with evidence suited to the deliverable (sources opened, acceptance checks, your confirmation) in place of Git and tests. If the work spans several sessions and has no plan yet, run [s5-plan](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s5-plan.md) first.
 
 ## Prerequisites
 

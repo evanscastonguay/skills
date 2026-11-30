@@ -4,7 +4,7 @@ description: "Step 2 of 6: ask targeted multiple-choice questions until the requ
 disable-model-invocation: true
 ---
 
-# Step 2 — Clarify
+# Step 2: Clarify
 
 - ask targeted multiple-choice questions to surface ambiguity
 - prefer multiple-choice so the model names the ambiguity and you just pick

@@ -1,6 +1,6 @@
 # Writing docs pages
 
-Each promoted skill has a page at `docs/<group>/<skill-name>.md`, read on GitHub. A page is not the skill and not a copy of `SKILL.md`: it helps a person remember the skill exists, know when to type it, and see where it sits in the method. Every skill here is user-invoked, so the person, not the agent, has to remember to reach for it.
+Each promoted skill has a page at `docs/<group>/<skill-name>.md`, read on GitHub. The page complements the skill rather than repeating `SKILL.md`: it helps a person remember the skill exists, recognise the moment to type it, and place it within the method. Every skill here is user-invoked, so the person, not the agent, has to remember to reach for it.
 
 ## When to touch a page
 
@@ -32,9 +32,9 @@ Keep this order. Delete an optional section rather than padding it.
 
 The skill's job in one sentence, then the **defining constraint**: the one thing it does differently from the obvious default (for `s4-solutions`: it always gives three genuinely distinct options before recommending one). Write it as a plain sentence. Never omit it.
 
-## When to reach for it
+## When to use it
 
-"You invoke this by typing `/<name>`, and the agent won't reach for it on its own." Then "Reach for this when …", and where a sibling could be confused with it, "for <X> instead, use [<sibling>](<absolute link>)."
+First say who can start it. User-invoked: "Only you can start it, by typing `/<name>`; the agent never runs it unasked." Model-invoked: "Type `/<name>`, or let the agent start it when a task calls for it." Then "Use it when …", and where a sibling could be confused with it, "for <X> instead, use [<sibling>](<absolute link>)."
 
 ## Prerequisites
 
@@ -42,7 +42,7 @@ Optional. What must already exist: a file it writes into or reads (`s6-implement
 
 ## <the skill's leading idea>
 
-One to three short sections, headed in the skill's own vocabulary, that make it click: the loop it runs, the artifact it produces, the mistake it prevents. Name the **leading word** the reader will think with (_save point_, _small change, fast feedback_).
+One to three short sections that explain how the skill thinks, each headed with a term the skill itself uses: its cycle, its output, or the error it guards against. Name the **leading word** the reader will think with (_save point_, _small change, fast feedback_).
 
 ## Common questions
 
@@ -61,6 +61,6 @@ Its role, a **Chain step** in `s1-explore → s2-clarify → s3-define → s4-so
 ## Done when
 
 - The page is at the right path, and no stale page is left after a rename, move or removal.
-- `What it does` states the defining constraint, and `When to reach for it` states how it is invoked and when to use it.
+- `What it does` states the defining constraint, and `When to use it` states who can start it and when to use it.
 - The leading word appears, `Where it fits` links the README reference, and every link is absolute and resolves.
 - Optional sections are present only when they have real content.

@@ -4,7 +4,7 @@ This repository ships one thing: the six-step problem-solving method (`s1-explor
 
 ## Context
 
-Earlier releases carried more. 0.1.0 and 0.1.1 shipped a custom build (about 25 scripts and 10 test files) that produced chat editions, per-skill upload ZIPs, a plugin ZIP and `SHA256SUMS` as release assets, alongside supporting skills (`tdd`, `handoff`, `ubiquitous-language`, `fog`) that were not part of the method. 0.2.0 retired the build and the supporting skills. 0.3.0 removed the last borrowed material: a step-2 skill and three tooling files that had been adapted from another public skills repository, with a third-party notice to match. They were rewritten here, and the notice went with them. The v0.1.x and v0.2.0 releases keep their files and notices, untouched.
+Earlier releases carried more. 0.1.0 and 0.1.1 shipped a custom build (about 25 scripts and 10 test files) that produced chat editions, per-skill upload ZIPs, a plugin ZIP and `SHA256SUMS` as release assets, alongside supporting skills (`tdd`, `handoff`, `ubiquitous-language`, `fog`) that were not part of the method. 0.2.0 retired the build and the supporting skills, keeping archived docs pages for the removed skills. 0.3.0 deleted those pages and removed the last borrowed material: a step-2 skill and three tooling files that had been adapted from another public skills repository, with a third-party notice to match. They were rewritten here, and the notice went with them. The v0.1.x and v0.2.0 releases keep their files and notices, untouched.
 
 ## Decision
 
@@ -13,7 +13,7 @@ Earlier releases carried more. 0.1.0 and 0.1.1 shipped a custom build (about 25 
 - **Layout.** Skills sit in group folders, `skills/<group>/<name>/SKILL.md`, each with `agents/openai.yaml` for Codex. `problem-solving/` is the only promoted group. `.claude-plugin/plugin.json` lists every promoted skill path explicitly, and `.claude-plugin/marketplace.json` is the repo's own marketplace.
 - **Release lifecycle.** `package.json` is private, used only for tooling, and holds the version. Every user-visible change carries a changeset; the Release workflow opens a "chore: version skills" PR, and merging it tags the release. `npm run version` copies the version into `plugin.json` (`scripts/sync-plugin-version.mjs`), because installed plugins only update when that field moves.
 - **Installs.** Plugin marketplace (Claude Code, Codex) or the skills CLI only, worded as in [the install block](../install-block.md). No chat, upload or paste editions.
-- **Enforced, not just written.** The structural rules in `AGENTS.md` (listings, manifest, docs pages, invocation pairing, frontmatter, the `CLAUDE.md` link, the plugin version) were once prose only and were missed in review. `scripts/check-sync.mjs` checks them in CI, with one test file per rule under `scripts/check-sync/`.
+- **Enforced, not just written.** The structural rules in `AGENTS.md` were once prose only and were missed in review. `npm run check` now runs in CI: `scripts/check-sync.mjs` covers the listings, manifest, docs pages, invocation pairing, frontmatter and the `CLAUDE.md` link (one test file per rule under `scripts/check-sync/`), and `scripts/sync-plugin-version.mjs --check` covers the plugin version. The promoted groups are listed once, in `package.json` (`config.promotedGroups`).
 - **Removed means deleted.** A removed skill loses its folder, its listings and its docs page in the same change, and its changeset says what replaces it, if anything. The docs are read on GitHub, where Git history keeps the old page.
 
 ## Findings

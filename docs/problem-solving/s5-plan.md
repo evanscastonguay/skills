@@ -6,11 +6,11 @@
 
 The plan is written to a file. A plan that lives only in the conversation disappears with it; a file is something you and the agent can resume from in a later session. Without file access the agent gives the plan in chat labelled **Unsaved**, and it becomes a save point only once someone stores it.
 
-## When to reach for it
+## When to use it
 
-You invoke this by typing `/s5-plan`, and the agent won't reach for it on its own.
+Only you can start it, by typing `/s5-plan`; the agent never runs it unasked.
 
-Reach for this when the work will take more than one sitting, more than one session, or more than one person, and you need a shared route to follow. For a small, isolated change you can make in one go, go straight to [s6-implement](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s6-implement.md) instead.
+Use it when the work will take more than one sitting, more than one session, or more than one person, and you need a shared route to follow. For a small, isolated change you can make in one go, go straight to [s6-implement](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s6-implement.md) instead.
 
 ## Prerequisites
 

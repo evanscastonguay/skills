@@ -6,11 +6,11 @@
 
 It always gives three genuinely distinct options, from conservative to innovative, each with three specific pros and three specific cons, before recommending one. The recommendation is the simplest option that addresses the core of the problem, not the most impressive one.
 
-## When to reach for it
+## When to use it
 
-You invoke this by typing `/s4-solutions`, and the agent won't reach for it on its own.
+Only you can start it, by typing `/s4-solutions`; the agent never runs it unasked.
 
-Reach for this when the problem is defined and more than one way to solve it is plausible, especially when the first idea that came to mind is already pulling everyone toward it. If the problem and its success criteria are not written down yet, use [s3-define](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s3-define.md) first; without criteria, options cannot be compared.
+Use it when the problem is defined and more than one way to solve it is plausible, especially when the first idea that came to mind is already pulling everyone toward it. If the problem and its success criteria are not written down yet, use [s3-define](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s3-define.md) first; without criteria, options cannot be compared.
 
 ## Three routes, one recommendation
 

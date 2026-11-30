@@ -8,6 +8,11 @@
     "url": "https://github.com/evanscastonguay/skills"
   },
   "license": "MIT",
+  "config": {
+    "promotedGroups": [
+      "problem-solving"
+    ]
+  },
   "scripts": {
     "changeset": "changeset",
     "version": "changeset version && node scripts/sync-plugin-version.mjs",

@@ -6,10 +6,10 @@ import { makeRepo, runCheck } from "./repo.mjs";
 
 test("fails when a promoted skill has no docs page", (t) => {
   const { root } = makeRepo(t);
-  rmSync(join(root, "docs/problem-solving/tdd.md"));
+  rmSync(join(root, "docs/problem-solving/sample.md"));
   const result = runCheck(root);
   assert.equal(result.status, 1);
-  assert.match(result.stderr, /docs pages: missing problem-solving\/tdd/);
+  assert.match(result.stderr, /docs pages: missing problem-solving\/sample/);
 });
 
 test("fails when a docs page has no matching skill", (t) => {

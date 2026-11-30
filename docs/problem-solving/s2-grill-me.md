@@ -6,11 +6,11 @@
 
 Every question comes with the agent's recommended answer and its reason, so you accept, adjust or reject a concrete proposal instead of answering from a blank page. When the answer is in the codebase or the supplied material, the agent looks it up and tells you what it found instead of asking.
 
-## When to reach for it
+## When to use it
 
-You invoke this by typing `/s2-grill-me`, and the agent won't reach for it on its own.
+Only you can start it, by typing `/s2-grill-me`; the agent never runs it unasked.
 
-Reach for this when a plan has many decisions that depend on each other and you want them all settled before anyone builds: a migration, an architecture change, a process redesign. For a request with only a few unclear points, use [s2-clarify](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s2-clarify.md) instead; a full grilling on a small request costs more than it saves.
+Use it when a plan has many decisions that depend on each other and you want them all settled before anyone builds: a migration, an architecture change, a process redesign. For a request with only a few unclear points, use [s2-clarify](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s2-clarify.md) instead; a full grilling on a small request costs more than it saves.
 
 ## Decisions in dependency order
 
@@ -39,4 +39,4 @@ Since 0.2.0 `s2-grill-me` is user-invoked, in both Claude Code and Codex, like e
 
 ## Where it fits
 
-`s2-grill-me` is a **step variant**: the heavier alternative for step 2 of the **chain** `s1-explore → s2-clarify → s3-define → s4-solutions → s5-plan → s6-implement`. Its neighbours are [s2-clarify](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s2-clarify.md), because it covers the same step for smaller requests, and [s3-define](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s3-define.md), because the settled decisions are what the problem statement is written from. For the whole collection, see [the README reference](https://github.com/evanscastonguay/skills#reference).
+`s2-grill-me` is a **step variant**: the heavier alternative to the step-2 **Chain step**, in `s1-explore → s2-clarify → s3-define → s4-solutions → s5-plan → s6-implement`. Its neighbours are [s2-clarify](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s2-clarify.md), because it covers the same step for smaller requests, and [s3-define](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s3-define.md), because the settled decisions are what the problem statement is written from. For the whole collection, see [the README reference](https://github.com/evanscastonguay/skills#reference).

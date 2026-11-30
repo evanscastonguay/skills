@@ -4,7 +4,7 @@ description: "Step 6 of 6: small change, test, self-review and pull request loop
 disable-model-invocation: true
 ---
 
-# Step 6 — Implement
+# Step 6: Implement
 
 Use when: a small, isolated change where speed matters. First principle: reduce uncertainty with small changes and fast feedback. Review effort should scale with change risk.
 
@@ -27,7 +27,7 @@ Act only through tools you actually have. When a step's capability is missing (e
 ## Inline self-review (mandatory, ~30 seconds)
 
 - re-read the diff: does it touch only the files you meant? Any debug prints, commented-out code, or stray edits?
-- confirm the test run actually happened and was green — never commit on a red/yellow suite
+- confirm the test run actually happened and was green; never commit on a red or yellow suite
 - if a spec/plan exists, confirm the change matches its scope and decisions; if it diverges, update the doc or stop and ask
 - if success criteria were defined, verify each one with evidence before claiming done
 - branch/staging sanity: correct feature branch, no accidental staging of config or secrets
@@ -41,7 +41,7 @@ For a load-bearing change, before opening the PR, spawn one adversarial reviewer
 
 If you cannot spawn a reviewer, keep the inline self-review and report that the deeper review did not run.
 
-On requested changes: apply, re-push, stop — do not auto-loop.
+On requested changes: apply them, push once, then stop rather than looping on your own.
 
 ## Non-code work
 
@@ -56,6 +56,6 @@ For research, writing, strategy, or decisions, keep the same small-step loop wit
 
 - test first: each test fails before its change and passes after
 - full test suite green before pushing
-- never amend after push — new fix commits only
+- never amend after a push; add new fix commits instead
 - feature branch from the latest default branch
 - if success criteria exist: verify each with evidence before claiming done

@@ -4,14 +4,16 @@
 // non-promoted skills appear in none of them; each skill's invocation is
 // declared the same way for Claude Code and Codex; CLAUDE.md links to AGENTS.md.
 import { existsSync, lstatSync, readFileSync, readdirSync, realpathSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { basename, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 
 // Usage: node scripts/check-sync.mjs [root]. The root defaults to this repo;
 // tests pass a throwaway tree.
 const root = process.argv[2] ? resolve(process.argv[2]) : fileURLToPath(new URL("..", import.meta.url));
-const PROMOTED = ["problem-solving"];
+// The promoted groups live in package.json ("config.promotedGroups"), so this
+// script and its tests read one list.
+const PROMOTED = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).config.promotedGroups;
 const failures = [];
 const read = (path) => readFileSync(join(root, path), "utf8");
 
@@ -110,22 +112,36 @@ function parseYaml(text, message) {
   return undefined;
 }
 
-// Frontmatter: valid YAML (the parser the skills CLI uses, so a skill it would
-// skip fails here first) with a non-empty name and description.
+// Frontmatter of every SKILL.md under skills/, at any depth: valid YAML (the
+// parser the skills CLI uses, so a skill it would skip fails here first) with a
+// non-empty name and description. Maps each path to its parsed frontmatter.
+const frontmatter = new Map();
+const failuresBeforeFrontmatter = failures.length;
+for (const file of readdirSync(join(root, "skills"), { recursive: true })) {
+  const path = `skills/${file.split(sep).join("/")}`;
+  if (basename(path) !== "SKILL.md") continue;
+  const frontText = read(path).match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1];
+  if (frontText === undefined) {
+    failures.push(`${path}: missing frontmatter`);
+    continue;
+  }
+  const front = parseYaml(frontText, `${path}: frontmatter is not valid YAML`);
+  frontmatter.set(path, front);
+  for (const key of ["name", "description"]) {
+    if (front !== undefined && (typeof front[key] !== "string" || front[key].trim() === "")) {
+      failures.push(`${path}: missing \`${key}\` in frontmatter`);
+    }
+  }
+}
+if (failures.length > failuresBeforeFrontmatter) {
+  failures.push('Hint: quote any frontmatter value that contains ": " or starts with a YAML indicator character.');
+}
+
 // Invocation: the Claude Code flag and the Codex policy come as a pair.
 for (const skill of skills) {
   const dir = `skills/${skill}`;
-  const frontText = read(`${dir}/SKILL.md`).match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1];
-  if (frontText === undefined) {
-    failures.push(`${dir}/SKILL.md: missing frontmatter`);
-    continue;
-  }
-  const front = parseYaml(frontText, `${dir}/SKILL.md: frontmatter is not valid YAML`);
-  for (const key of ["name", "description"]) {
-    if (front !== undefined && (typeof front[key] !== "string" || front[key].trim() === "")) {
-      failures.push(`${dir}/SKILL.md: missing \`${key}\` in frontmatter`);
-    }
-  }
+  if (!frontmatter.has(`${dir}/SKILL.md`)) continue; // no frontmatter: reported above
+  const front = frontmatter.get(`${dir}/SKILL.md`);
   if (!existsSync(join(root, dir, "agents/openai.yaml"))) {
     failures.push(`${dir}: missing agents/openai.yaml`);
     continue;

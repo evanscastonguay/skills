@@ -6,7 +6,7 @@ Each skill is one folder with a `SKILL.md` and the files it needs. The six steps
 
 ## Installation
 
-A plugin is a read-only bundle you update with one command. The [skills CLI](https://github.com/vercel-labs/skills) copies editable files into your project, and you update them by hand. Pick one per agent, because installing both gives you every skill twice.
+Choose one route per agent, never both, or every skill shows up twice. The plugin is a bundle you cannot edit, refreshed with a single command. The [skills CLI](https://github.com/vercel-labs/skills) instead places copies in your project that you are free to change and must refresh yourself.
 
 <details>
 <summary><strong>Claude Code</strong></summary>
@@ -33,13 +33,13 @@ To update, run `codex plugin marketplace upgrade evanscastonguay`.
 </details>
 
 <details>
-<summary><strong>Any other agent, or editable files</strong> (manual updates)</summary>
+<summary><strong>Other agents, or copies you can edit</strong> (you refresh them yourself)</summary>
 
 ```bash
 npx skills@latest add evanscastonguay/skills -a <agent>  # cursor, codex, claude-code; omit -a to choose
 ```
 
-To update, run `npx skills@latest update`, and re-run `add` to pick up new skills. An update overwrites local edits, so commit them first.
+Updating with `npx skills@latest update` replaces your copies, so commit any local edits beforehand; skills added to this repo later arrive only when you run `add` again.
 
 </details>
 

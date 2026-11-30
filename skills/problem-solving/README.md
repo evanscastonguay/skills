@@ -4,7 +4,7 @@ The six-step method, one skill per step, plus a grilling variant of step 2.
 
 ## User-invoked
 
-Reachable only when you type them (Claude Code: `disable-model-invocation: true`; Codex: `policy.allow_implicit_invocation: false` in `agents/openai.yaml`).
+These run only when you type their name. Each sets `disable-model-invocation: true` in `SKILL.md` for Claude Code and `policy.allow_implicit_invocation: false` in `agents/openai.yaml` for Codex.
 
 - **[s1-explore](./s1-explore/SKILL.md)**: Step 1 of 6. Understand a codebase or subject before changing anything.
 - **[s2-clarify](./s2-clarify/SKILL.md)**: Step 2 of 6. Ask targeted multiple-choice questions until the request is clear.
