@@ -23,7 +23,7 @@ One directory for ChatGPT (web, desktop, mobile) and Codex ([ADR 0004](./adr/000
 - **Listing**: read from `extensions["com.openai"].interface` in `plugins/problem-solving/plugin.json`: display name and short description at most 30 characters, long description at most 4,000, up to 3 starter prompts of 128 characters, logo at least 48 px square. `npm run check` enforces these limits.
 - **Privacy and support**: a skills-only plugin needs no listing URLs per the submission page, but the [guidelines](https://developers.openai.com/plugins/plugin-guidelines) ask for both; the listing gives [PRIVACY.md](../PRIVACY.md) and GitHub Issues.
 - **Updates**: every change to skills or listing needs a new zip and a new review.
-- **Open**: whether the scan flags `disable-model-invocation` as a Claude-only setting, and whether ChatGPT honours `allow_implicit_invocation: false`. Settled by the account tests (`scripts/account-tests.sh`).
+- **Open**: whether the scan flags `disable-model-invocation` as a Claude-only setting, and whether ChatGPT honours `allow_implicit_invocation: false`. Settled by the account tests ([account-tests.md](./account-tests.md)).
 
 ## Other plugin catalogs
 
@@ -50,7 +50,7 @@ Use the same words everywhere, so a search hits the same phrases.
 
 ## Order
 
-1. Run the account tests (`scripts/account-tests.sh`) on the released version and record the results as **Verification records**; fix anything they find first.
+1. Run the account tests ([account-tests.md](./account-tests.md)) on the released version and record the results as **Verification records**; fix anything they find first.
 2. Anthropic directory: "Validate only" in the portal, then submit.
 3. OpenAI directory: upload the release zip, then submit.
 4. Cursor marketplace, then the awesome-copilot and Devin marketplace pull requests.

@@ -35,7 +35,7 @@ Installed from the default GitHub marketplace (`main` at `f54ce50`, tag v0.6.0),
 - **Claude Code 2.1.332 and 2.1.333**: `claude plugin install problem-solving --marketplace evanscastonguay/skills` installed 0.6.0 with the 7 skills and no package files. All 7 installed descriptions contain "Load only when the user names".
 - **skills CLI** (`npx skills@latest add evanscastonguay/skills --list`, telemetry off): exactly the 7 skills.
 
-Not yet run: the Claude apps, Cursor editor, VS Code Copilot, ChatGPT and other chat apps, which need the maintainer's accounts (`scripts/account-tests.sh`). The README marks those routes with `†` until they pass.
+Not yet run: the Claude apps, Cursor editor, VS Code Copilot, ChatGPT and other chat apps, which need the maintainer's accounts ([account-tests.md](../account-tests.md)). The README marks those routes with `†` until they pass.
 
 ## Verification record: GitHub Copilot CLI and Gemini CLI, 2026-11-30
 
