@@ -14,7 +14,7 @@ Use it when you know what to change and want it built, tested and proposed as a 
 
 ## Prerequisites
 
-The scope of the change. None of these is required: if you supply a spec, ticket, plan or other source (a file, a link, or text pasted into the chat), the agent reads it first; otherwise it looks for one at the repo root, and asks only for context the change depends on. For code work it also needs a Git repository and a way to run the tests; without them it reports what it could not do.
+You need to know the scope of the change. For code work the agent also needs a Git repository and a way to run the tests; without them it reports what it could not do. A spec, ticket, plan or other source is optional: if you supply one (a file, a link, or text pasted into the chat), the agent reads it first; otherwise it looks for one at the repo root, and asks only for context the change depends on.
 
 ## Small change, fast feedback
 

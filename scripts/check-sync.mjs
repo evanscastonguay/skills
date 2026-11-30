@@ -6,7 +6,7 @@
 // outside this collection and avoid other collections' trigger words;
 // CLAUDE.md links to AGENTS.md.
 import { existsSync, lstatSync, readFileSync, readdirSync, realpathSync } from "node:fs";
-import { basename, join, resolve, sep } from "node:path";
+import { basename, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 
@@ -18,6 +18,8 @@ const root = process.argv[2] ? resolve(process.argv[2]) : fileURLToPath(new URL(
 const PROMOTED = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).config.promotedGroups;
 const failures = [];
 const read = (path) => readFileSync(join(root, path), "utf8");
+// The repo-relative POSIX path of an absolute path under root.
+const repoPath = (absolute) => relative(root, absolute).split(sep).join("/");
 
 // Every skill on disk, as "<group>/<name>".
 const skills = readdirSync(join(root, "skills"), { withFileTypes: true })
@@ -120,7 +122,7 @@ function parseYaml(text, message) {
 const frontmatter = new Map();
 const failuresBeforeFrontmatter = failures.length;
 for (const file of readdirSync(join(root, "skills"), { recursive: true })) {
-  const path = `skills/${file.split(sep).join("/")}`;
+  const path = repoPath(join(root, "skills", file));
   if (basename(path) !== "SKILL.md") continue;
   const frontText = read(path).match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1];
   if (frontText === undefined) {
@@ -165,23 +167,36 @@ for (const skill of skills) {
 // skills in this collection, by /slash reference or a Skill tool call, and
 // avoids the trigger words of other collections' model-invoked skills.
 const FOREIGN_TRIGGERS = ["grill"];
-const names = new Set([...promoted].map((s) => s.split("/")[1]));
+const collectionSkillNames = new Set([...promoted].map((s) => s.split("/")[1]));
+// Names compare lowercased: /TDD names the same skill as /tdd.
 const ownSkill = (ref) => {
-  const [plugin, name] = ref.includes(":") ? ref.split(":") : [manifest.name, ref];
-  return plugin === manifest.name && names.has(name);
+  const lower = ref.toLowerCase();
+  const [plugin, name] = lower.includes(":") ? lower.split(":") : [manifest.name, lower];
+  return plugin === manifest.name && collectionSkillNames.has(name);
 };
-// A slash reference starts a word (not a path or and/or) and ends it.
-const SLASH_REF = /(?<=^|[\s`("'])\/([a-z][a-z0-9-]*(?::[a-z0-9][a-z0-9-]*)?)(?![\w/:-]|\.\w)/gm;
-const SKILL_TOOL_CALL = /Skill tool[^\n]*?["`]([^"`\s]+)["`]/g;
+// A slash reference starts a word (after space, a quote, a bracket or markdown
+// emphasis; not inside a path, a URL or and/or) and ends it. A bare one-word
+// root path like /tmp cannot be told apart from a command, so it is reported;
+// /tmp/x is a path and passes.
+const SLASH_REF = /(?<=^|[\s`("'*_[])\/([a-z][a-z0-9-]*(?::[a-z0-9][a-z0-9-]*)?)(?![a-z0-9/:-]|_\w|\.\w)/gim;
+// Skill tool calls: every quoted name after "skill tool" on a line, and the
+// function form Skill("name").
+const SKILL_TOOL_LINE = /skill tool([^\n]*)/gi;
+const QUOTED_NAME = /["`]([^"`\s]+)["`]/g;
+const SKILL_FUNCTION_CALL = /\bSkill\(\s*["'`]([^"'`\s]+)["'`]/gi;
 for (const skill of promoted) {
   for (const file of readdirSync(join(root, "skills", skill), { recursive: true, withFileTypes: true })) {
     if (!file.isFile()) continue;
-    const path = join(file.parentPath, file.name).slice(root.length).split(sep).filter(Boolean).join("/");
+    const path = repoPath(join(file.parentPath, file.name));
     const text = read(path);
     for (const [, ref] of text.matchAll(SLASH_REF)) {
       if (!ownSkill(ref)) failures.push(`${path}: names /${ref}, which is not a skill in this collection`);
     }
-    for (const [, ref] of text.matchAll(SKILL_TOOL_CALL)) {
+    const called = new Set([
+      ...[...text.matchAll(SKILL_TOOL_LINE)].flatMap(([, rest]) => [...rest.matchAll(QUOTED_NAME)].map((m) => m[1])),
+      ...[...text.matchAll(SKILL_FUNCTION_CALL)].map((m) => m[1]),
+    ]);
+    for (const ref of called) {
       if (!ownSkill(ref)) failures.push(`${path}: calls the Skill tool with ${ref}, which is not a skill in this collection`);
     }
     for (const word of FOREIGN_TRIGGERS) {

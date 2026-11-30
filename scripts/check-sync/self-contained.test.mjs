@@ -59,3 +59,58 @@ test("skills outside promoted groups are not scanned", (t) => {
   const result = runCheck(root);
   assert.equal(result.status, 0, result.stderr);
 });
+
+for (const body of ["Run **/tdd** next.", "Run [/tdd](x) next.", "Run _/tdd_ next."]) {
+  test(`fails on a slash reference after markdown punctuation: ${body}`, (t) => {
+    const { root, write } = makeRepo(t);
+    withBody(write, body);
+    const result = runCheck(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /names \/tdd, which is not a skill in this collection/);
+  });
+}
+
+test("fails on an uppercase slash reference to a skill outside this collection", (t) => {
+  const { root, write } = makeRepo(t);
+  withBody(write, "Then run /TDD.");
+  const result = runCheck(root);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /names \/TDD, which is not a skill in this collection/);
+});
+
+for (const body of ['Call the skill tool with "tdd".', 'Call Skill("tdd").']) {
+  test(`fails on a Skill tool call in any form: ${body}`, (t) => {
+    const { root, write } = makeRepo(t);
+    withBody(write, body);
+    const result = runCheck(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /calls the Skill tool with tdd, which is not a skill in this collection/);
+  });
+}
+
+test("checks every quoted name in a Skill tool call", (t) => {
+  const { root, write } = makeRepo(t);
+  withBody(write, 'Call the Skill tool with "sample" then "tdd".');
+  const result = runCheck(root);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /calls the Skill tool with tdd, which is not a skill in this collection/);
+  assert.doesNotMatch(result.stderr, /calls the Skill tool with sample/);
+});
+
+test("a namespaced slash reference to this plugin passes", (t) => {
+  const { root, write } = makeRepo(t);
+  withBody(write, "Run /fixture:sample again.");
+  const result = runCheck(root);
+  assert.equal(result.status, 0, result.stderr);
+});
+
+test("a bare one-word root path is reported, a deeper root path is not", (t) => {
+  const { root, write } = makeRepo(t);
+  withBody(write, "Write to /tmp/x.");
+  assert.equal(runCheck(root).status, 0);
+  // /tmp alone cannot be told apart from a command, so it is reported.
+  withBody(write, "Write to /tmp.");
+  const result = runCheck(root);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /names \/tmp, which is not a skill in this collection/);
+});

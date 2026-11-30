@@ -14,7 +14,7 @@ Use it when a plan has many decisions that depend on each other and you want the
 
 ## Decisions in dependency order
 
-The leading idea is a **sustained interview**: one that does not stop at the first plausible answer. The agent keeps a list of open decisions, ordered so that no decision is settled against an assumption a later answer would overturn. When an answer reopens an earlier decision or raises new ones, they go back on the list, and the agent says so.
+The leading idea is to **settle each decision before anything that depends on it**, one decision per turn. The agent keeps a list of open decisions, ordered so that no decision is settled against an assumption a later answer would overturn. When an answer reopens an earlier decision or raises new ones, they go back on the list, and the agent says so.
 
 | Habit | Why |
 | --- | --- |
@@ -26,13 +26,13 @@ Where a needed fact sits in a source the agent cannot reach, it says so, and ask
 
 ## Common questions
 
-**Where did `s2-grill-me` go?**
-
-It is this skill, renamed in 0.3.0. The old name shared its trigger word with skills in other collections that an agent may start on its own, so typing it could load a second, conflicting interview. Type `/s2-interview` instead.
-
 **Why doesn't the agent start it on its own?**
 
 `s2-interview` is user-invoked, in both Claude Code and Codex, like every step of the six-step method. It is a long interview, so it runs only when you type `/s2-interview`.
+
+**Where did `s2-grill-me` go?**
+
+It is this skill, renamed in 0.3.0. The old name shared its trigger word with skills in other collections that an agent may start on its own, so typing it could load a second, conflicting interview. Type `/s2-interview` instead.
 
 ## It's working if
 

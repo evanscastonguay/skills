@@ -10,7 +10,7 @@ The collection must also sit beside other skill collections without conflict ([A
 
 - No issue-tracker workflow: no skill writes specs, splits tickets, triages issues or needs per-repo setup. A step reads a spec, ticket or plan only as a **Source** the person supplies, and works without one.
 - A shipped skill names, by `/name` or a Skill tool call, only skills in this collection.
-- A shipped skill avoids the trigger words of other collections' model-invoked skills (today "grill"), so starting a step never loads a second, conflicting skill.
+- A shipped skill avoids the trigger words of other collections' model-invoked skills (listed in `FOREIGN_TRIGGERS` in `scripts/check-sync.mjs`), so starting a step never loads a second, conflicting skill.
 
 ## Layout
 
