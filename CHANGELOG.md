@@ -1,5 +1,21 @@
 # evanscastonguay-skills
 
+## 0.4.0
+
+### Minor Changes
+
+- [#41](https://github.com/evanscastonguay/skills/pull/41) [`548715a`](https://github.com/evanscastonguay/skills/commit/548715a1fc9f1e373c0923065f6405030ffbb465) Thanks [@evanscastonguay](https://github.com/evanscastonguay)! - The plan file now carries the method from step 5 to the end.
+
+  - `s5-plan` opens the plan file with the problem statement and success criteria from step 3 and the solution chosen in step 4, and sizes each phase for one session.
+  - `s6-implement` ticks off each finished phase in the plan file and names the next one, shows the failing and passing test in the pull request summary, and falls back to the tightest pass or fail check when no test can reach a behaviour.
+  - `s6-implement` starts its adversarial reviewer with a fresh context, and its repeated "Key rules" list is gone.
+
+- [#41](https://github.com/evanscastonguay/skills/pull/41) [`f55c812`](https://github.com/evanscastonguay/skills/commit/f55c81280936b522aecc7b11437be4b0823f6367) Thanks [@evanscastonguay](https://github.com/evanscastonguay)! - `s1-explore` first checks that its source is current (a branch behind its remote, work in flight), keeps five bullets instead of eleven, and ends on the questions whose answers would change the next step.
+
+- [#41](https://github.com/evanscastonguay/skills/pull/41) [`84b94d7`](https://github.com/evanscastonguay/skills/commit/84b94d70e395d011f0498f97694ef6a8f920c1bb) Thanks [@evanscastonguay](https://github.com/evanscastonguay)! - `s2-clarify` asks one numbered batch of questions, each with a recommended answer that "yes" accepts, and restates the agreed scope with what is out of it. `s2-interview` does not act on the plan until you confirm its summary. Each says when to use the other.
+
+- [#41](https://github.com/evanscastonguay/skills/pull/41) [`5db5678`](https://github.com/evanscastonguay/skills/commit/5db5678926f1dcd79c674648ecc0ee240eca980f) Thanks [@evanscastonguay](https://github.com/evanscastonguay)! - Every step now ends on a "Done when" line that names the next step. `s4-solutions` compares its three options against the success criteria from step 3 instead of a fixed list of pros and cons, states what its recommendation gives up, and waits for you to confirm the choice.
+
 ## 0.3.0
 
 ### Minor Changes
