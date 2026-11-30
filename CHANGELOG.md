@@ -1,5 +1,11 @@
 # problem-solving
 
+## 0.6.2
+
+### Patch Changes
+
+- [#62](https://github.com/evanscastonguay/skills/pull/62) [`375f8bd`](https://github.com/evanscastonguay/skills/commit/375f8bd9e5ff3192311e9e3c30c5c81b91569d48) Thanks [@evanscastonguay](https://github.com/evanscastonguay)! - The README gives the start command each app documents for plugin steps: `/problem-solving:s1-explore` in VS Code Copilot and the Claude apps (chosen from the `/` menu), `@` then the step in ChatGPT, and `/s1-explore` in Factory Droid.
+
 ## 0.6.1
 
 ### Patch Changes
