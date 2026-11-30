@@ -2,9 +2,9 @@
 
 ## What it does
 
-`s2-clarify` turns a vague request into a clear one by asking targeted questions until the scope is agreed. It focuses on the parts of the request most likely to be misunderstood, and confirms understanding and scope before anything else happens.
+`s2-clarify` turns a vague request into a clear one in a single round: one numbered batch of multiple-choice questions, then a restatement of the agreed scope, including what is out of scope. It aims the questions at the parts of the request most likely to be misunderstood, and every question carries the agent's recommended answer, worded so that "yes" accepts it.
 
-Its questions are multiple-choice. The agent has to name the ambiguity and lay out the readings it sees, and you pick one. That is faster to answer than an open question, and it exposes the agent's interpretation before it acts on it.
+The agent looks facts up itself and asks you only for decisions. You answer the whole batch at once, often with a few letters or a "yes", and confirm the restated scope before anything else happens.
 
 ## When to use it
 
@@ -20,9 +20,11 @@ Use it when the request is short, ambiguous or open to more than one reading, an
 
 ## Name the ambiguity, then pick
 
-The leading idea is **multiple-choice clarification**. An open question ("what do you mean by faster?") hands the work back to you. A multiple-choice question ("faster page load, faster build, or faster checkout flow?") shows you what the agent thinks the options are. A wrong or missing option is itself a finding: it tells you where the agent's picture of the request is off.
+The leading idea is **multiple-choice clarification**. An open question ("what do you mean by faster?") hands the work back to you. A multiple-choice question ("faster page load, faster build, or faster checkout flow?") shows you what the agent thinks the options are. A wrong or missing option is itself a finding: it tells you where the agent's picture of the request is off. The recommended answer goes one step further: where the agent's guess is right, you confirm it with a word.
 
-The step is short on purpose. It stops at the questions that matter for the work ahead, not at every detail that could be asked.
+## The restated scope
+
+The step ends on the **agreed scope**, not on the answers. Naming what is out of scope is what stops the work from growing later: a reader sees at once what the agent will leave alone. The step is short on purpose. One batch covers the questions that matter for the work ahead, not every detail that could be asked.
 
 ## Common questions
 
@@ -32,10 +34,10 @@ Since 0.2.0 every step of the six-step method is user-invoked, in both Claude Co
 
 ## It's working if
 
-- Each question offers concrete options you can answer with a letter or a word.
-- The questions target the parts you would have expected to be misread, not trivia.
-- It ends by restating the request and its scope, and waits for your confirmation.
-- No work on the change starts before that confirmation.
+- You get one numbered batch of questions, each with concrete options and a recommended answer you can accept with "yes".
+- Questions you could answer by reading the repo never reach you; the agent read it.
+- It ends by restating the scope with an explicit out-of-scope list, and waits for your confirmation.
+- No work on the change starts before that confirmation, and the agent points you to `/s3-define` next.
 
 ## Where it fits
 

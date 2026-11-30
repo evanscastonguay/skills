@@ -2,7 +2,7 @@
 
 ## What it does
 
-`s2-interview` questions a plan or design one decision at a time until every decision in it is settled. It orders the decisions so that each one is settled before the decisions that depend on it, and it ends with a summary of every choice made.
+`s2-interview` questions a plan or design one decision at a time until every decision in it is settled. It orders the decisions so that each one is settled before the decisions that depend on it, and it ends with a summary of every choice made. It does not act on the plan until you confirm you share an understanding of it, so an interview never slides into implementation.
 
 Every question comes with the agent's recommended answer and its reason, so you accept, adjust or reject a concrete proposal instead of answering from a blank page. When the answer is in the codebase or the supplied material, the agent looks it up and tells you what it found instead of asking.
 
@@ -40,6 +40,7 @@ It is this skill, renamed in 0.3.0. The old name shared its trigger word with sk
 - Questions you could answer by reading the repo never reach you; the agent read it.
 - Later questions build on your earlier answers rather than reopening them without saying so.
 - It ends with a summary that lists every decision and the choice made on it.
+- Nothing in the plan is acted on until you confirm the summary, and the agent then points you to `/s3-define`.
 
 ## Where it fits
 
