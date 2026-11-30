@@ -41,7 +41,7 @@ This repository's own catalog of its plugin, which a person adds by name to thei
 _Avoid_: Store, plugin directory
 
 **Plugin directory**:
-Anthropic's curated catalog of plugins, searchable from inside Claude Code. A plugin enters it only by submission and review.
+A vendor's curated catalog of plugins, searchable from inside its agents. A plugin enters it only by submission and review. Two matter here: the **Anthropic directory** (Claude Code and the Claude apps) and the **OpenAI directory** (ChatGPT and Codex share one).
 _Avoid_: Marketplace, store
 
 **Skill index**:
