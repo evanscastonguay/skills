@@ -25,7 +25,7 @@ The leading idea is **small change, fast feedback**: reduce uncertainty one step
 | Any change | The mandatory inline self-review: the diff touches only the intended files, the test run happened and was green, the change matches the spec, each success criterion has evidence |
 | Load-bearing change | Also one adversarial reviewer, before the pull request, looking for broken edge cases, untested behaviour and scope creep |
 
-Test-first work is one failing test, the smallest change that passes it, then the next behaviour, so red and green are observed test results rather than claims. When a `tdd` skill is installed (for example from [mattpocock/skills](https://github.com/mattpocock/skills)), this skill calls it for the testing standards; without one, it runs the same loop on its own. After a review asks for changes, it applies them, pushes once, and stops instead of looping on its own.
+Test-first work is one failing test, the smallest change that passes it, a tidy-up while the tests stay green, then the next behaviour, so red and green are observed test results rather than claims. The skill runs this loop itself and needs no other skill installed. After a review asks for changes, it applies them, pushes once, and stops instead of looping on its own.
 
 ## Common questions
 

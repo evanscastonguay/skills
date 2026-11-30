@@ -8,7 +8,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const script = fileURLToPath(new URL("../check-sync.mjs", import.meta.url));
-const PROMOTED = ["problem-solving", "engineering"];
+const PROMOTED = ["problem-solving"];
 
 // Path of the real repository root.
 export const repoRoot = fileURLToPath(new URL("../..", import.meta.url));
@@ -20,7 +20,7 @@ export const openaiYaml = (name, { userInvoked = false } = {}) =>
   `interface:\n  display_name: "${name}"\n${userInvoked ? "policy:\n  allow_implicit_invocation: false\n" : ""}`;
 
 // Builds, in a temp dir removed after test t, a minimal repo tree that passes
-// the sync check: one promoted skill (engineering/tdd) and CLAUDE.md linking to
+// the sync check: one promoted skill (problem-solving/tdd) and CLAUDE.md linking to
 // AGENTS.md. Returns the root path, a write(path, content) helper and
 // addSkill(group, name, { userInvoked }). addSkill writes a valid skill and, for
 // a promoted group, rewrites plugin.json, the README Reference section, the
@@ -59,7 +59,7 @@ export function makeRepo(t, { prefix = "check-sync-" } = {}) {
   };
   write("AGENTS.md", "Rules.\n");
   symlinkSync("AGENTS.md", join(root, "CLAUDE.md"));
-  addSkill("engineering", "tdd");
+  addSkill("problem-solving", "tdd");
   return { root, write, addSkill };
 }
 

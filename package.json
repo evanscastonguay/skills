@@ -11,10 +11,8 @@
   "scripts": {
     "changeset": "changeset",
     "version": "changeset version && node scripts/sync-plugin-version.mjs",
-    "check-plugin-version": "node scripts/sync-plugin-version.mjs --check",
-    "check-frontmatter": "node scripts/check-frontmatter.mjs",
-    "check-sync": "node scripts/check-sync.mjs",
-    "test-sync": "node --test 'scripts/check-sync/*.test.mjs'"
+    "check": "node scripts/check-sync.mjs && node scripts/sync-plugin-version.mjs --check",
+    "test": "node --test 'scripts/check-sync/*.test.mjs'"
   },
   "devDependencies": {
     "@changesets/changelog-github": "^0.7.0",

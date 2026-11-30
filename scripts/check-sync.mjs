@@ -1,5 +1,6 @@
-// Enforces the sync rules in AGENTS.md: every promoted skill is listed in the
-// plugin manifest, the top-level README, its group README and has a docs page;
+// Enforces the rules in AGENTS.md: every SKILL.md has valid frontmatter with a
+// name and a description; every promoted skill is listed in the plugin
+// manifest, the top-level README and its group README, and has a docs page;
 // non-promoted skills appear in none of them; each skill's invocation is
 // declared the same way for Claude Code and Codex; CLAUDE.md links to AGENTS.md.
 import { existsSync, lstatSync, readFileSync, readdirSync, realpathSync } from "node:fs";
@@ -10,7 +11,7 @@ import { parse } from "yaml";
 // Usage: node scripts/check-sync.mjs [root]. The root defaults to this repo;
 // tests pass a throwaway tree.
 const root = process.argv[2] ? resolve(process.argv[2]) : fileURLToPath(new URL("..", import.meta.url));
-const PROMOTED = ["problem-solving", "engineering"];
+const PROMOTED = ["problem-solving"];
 const failures = [];
 const read = (path) => readFileSync(join(root, path), "utf8");
 
@@ -82,9 +83,7 @@ for (const group of PROMOTED) {
   for (const s of listed) if (!inGroup.has(s)) failures.push(`${path}: lists ${s}, which is not in this group`);
 }
 
-// Docs pages: docs/<group>/<name>.md for promoted skills only. A page with no
-// matching skill is allowed when it opens, after the H1, with "> **Archived.**".
-const archived = (path) => /^# [^\n]*\n+> \*\*Archived\.\*\*/.test(read(path).replace(/\r\n/g, "\n"));
+// Docs pages: docs/<group>/<name>.md for promoted skills, and nothing else.
 expectPromotedSet(
   "docs pages",
   new Set(
@@ -93,7 +92,6 @@ expectPromotedSet(
         ? readdirSync(join(root, "docs", group))
             .filter((f) => f.endsWith(".md"))
             .map((f) => `${group}/${f.slice(0, -3)}`)
-            .filter((s) => promoted.has(s) || !archived(`docs/${s}.md`))
         : [],
     ),
   ),
@@ -112,6 +110,8 @@ function parseYaml(text, message) {
   return undefined;
 }
 
+// Frontmatter: valid YAML (the parser the skills CLI uses, so a skill it would
+// skip fails here first) with a non-empty name and description.
 // Invocation: the Claude Code flag and the Codex policy come as a pair.
 for (const skill of skills) {
   const dir = `skills/${skill}`;
@@ -121,6 +121,11 @@ for (const skill of skills) {
     continue;
   }
   const front = parseYaml(frontText, `${dir}/SKILL.md: frontmatter is not valid YAML`);
+  for (const key of ["name", "description"]) {
+    if (front !== undefined && (typeof front[key] !== "string" || front[key].trim() === "")) {
+      failures.push(`${dir}/SKILL.md: missing \`${key}\` in frontmatter`);
+    }
+  }
   if (!existsSync(join(root, dir, "agents/openai.yaml"))) {
     failures.push(`${dir}: missing agents/openai.yaml`);
     continue;

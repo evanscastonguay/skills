@@ -63,7 +63,7 @@ Installing adds skills only; it never edits your global instructions. Each relea
 
 **The Problem**: A large change with no feedback fails in ways nobody can trace.
 
-**The Fix**: [`/s6-implement`](./skills/problem-solving/s6-implement/SKILL.md) makes small changes with fast feedback, test-first, where red and green are observed test results. It uses a `tdd` skill when you have one installed.
+**The Fix**: [`/s6-implement`](./skills/problem-solving/s6-implement/SKILL.md) makes small changes with fast feedback, test-first, where red and green are observed test results.
 
 ## Reference
 
@@ -71,13 +71,13 @@ Every skill here is **user-invoked**: it runs only when you type it (e.g. `/s3-d
 
 ### Problem solving
 
-The six-step method, one skill per step, plus a grilling interview for step 2.
+The six-step method, one skill per step, plus a grilling variant of step 2.
 
 **User-invoked**
 
 - **[s1-explore](./skills/problem-solving/s1-explore/SKILL.md)**: Step 1 of 6. Understand a codebase or subject before changing anything.
 - **[s2-clarify](./skills/problem-solving/s2-clarify/SKILL.md)**: Step 2 of 6. Ask targeted multiple-choice questions until the request is clear.
-- **[s2-grill-me](./skills/problem-solving/s2-grill-me/SKILL.md)**: A relentless interview about a plan or design until every branch of the decision is settled.
+- **[s2-grill-me](./skills/problem-solving/s2-grill-me/SKILL.md)**: Step 2 variant. Question a plan one decision at a time until every decision in it is settled.
 - **[s3-define](./skills/problem-solving/s3-define/SKILL.md)**: Step 3 of 6. Write the problem statement, constraints and success criteria.
 - **[s4-solutions](./skills/problem-solving/s4-solutions/SKILL.md)**: Step 4 of 6. Compare three distinct solutions and recommend the simplest effective one.
 - **[s5-plan](./skills/problem-solving/s5-plan/SKILL.md)**: Step 5 of 6. Write a phased plan with scope, risks, tests, checkpoints and a first action.
@@ -89,4 +89,4 @@ The talk, training guides and French presentation that teach this method live in
 
 ## License
 
-MIT, see [LICENSE](./LICENSE). `s2-grill-me` is adapted from [mattpocock/skills](https://github.com/mattpocock/skills); see [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
+MIT, see [LICENSE](./LICENSE).

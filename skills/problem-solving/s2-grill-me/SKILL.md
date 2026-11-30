@@ -1,15 +1,23 @@
 ---
 name: s2-grill-me
-description: A relentless interview about a plan or design until every branch of the decision is settled.
+description: "Step 2 variant: question a plan one decision at a time until every decision in it is settled."
 disable-model-invocation: true
 ---
 
-Interview me relentlessly about every aspect of this plan until we reach a shared understanding. Walk down each branch of the design tree, resolving dependencies between decisions one-by-one. For each question, provide your recommended answer.
+# Step 2 (variant) — Grill me
 
-Ask the questions one at a time.
+Use instead of s2-clarify when a plan or design holds many decisions that depend on each other. First principle: settle each decision before anything that depends on it.
 
-If a question can be answered by exploring the codebase, explore the codebase instead.
+## Process
 
-For subjects beyond code, look facts up in the supplied material and other sources you can reach before asking. If a needed fact sits in a source you cannot access, say so, and ask only when the decision depends on it.
+- list the open decisions in the plan, ordered so that each one comes before the decisions that depend on it
+- take one decision per turn: ask a single question, and give your recommended answer with the reason for it
+- before asking, look for the answer yourself: in the codebase for code work, in the supplied material and the sources you can reach otherwise. State what you found instead of asking. If a fact sits in a source you cannot access, say so, and ask only when the decision depends on it
+- when the options are known, offer them as a short multiple-choice list
+- when an answer reopens an earlier decision or raises new ones, add them to the list and say so
+- keep going until no decision is open; do not stop at the first plausible answer
 
-Use multiple-choice questions whenever possible — they are more efficient to answer.
+## Finish
+
+- summarize every decision and the choice made on it
+- name any decision left open on purpose, and what it waits on

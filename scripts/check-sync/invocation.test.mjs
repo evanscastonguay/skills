@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { makeRepo, openaiYaml, runCheck, skillMd } from "./repo.mjs";
 
-const DIR = "skills/engineering/tdd";
+const DIR = "skills/problem-solving/tdd";
 
 test("fails when a skill has no agents/openai.yaml", (t) => {
   const { root } = makeRepo(t);
@@ -32,14 +32,14 @@ test("fails when only openai.yaml sets policy.allow_implicit_invocation: false",
 
 test("a user-invoked skill with both flags passes", (t) => {
   const { root, addSkill } = makeRepo(t);
-  addSkill("engineering", "grill", { userInvoked: true });
+  addSkill("problem-solving", "grill", { userInvoked: true });
   const result = runCheck(root);
   assert.equal(result.status, 0, result.stderr);
 });
 
 test("a model-invoked skill with neither flag passes", (t) => {
   const { root, addSkill } = makeRepo(t);
-  addSkill("engineering", "grill");
+  addSkill("problem-solving", "grill");
   const result = runCheck(root);
   assert.equal(result.status, 0, result.stderr);
 });
@@ -67,3 +67,13 @@ test("fails with a named error when agents/openai.yaml is not valid YAML", (t) =
   assert.equal(result.status, 1);
   assert.match(result.stderr, new RegExp(`${DIR}/agents/openai\\.yaml: not valid YAML`));
 });
+
+for (const key of ["name", "description"]) {
+  test(`fails when SKILL.md frontmatter has no ${key}`, (t) => {
+    const { root, write } = makeRepo(t);
+    write(`${DIR}/SKILL.md`, skillMd("tdd").replace(new RegExp(`^${key}: .*\\n`, "m"), ""));
+    const result = runCheck(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, new RegExp(`${DIR}/SKILL\\.md: missing \`${key}\` in frontmatter`));
+  });
+}

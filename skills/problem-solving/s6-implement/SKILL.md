@@ -16,7 +16,7 @@ Code changes follow the process below; research, writing, strategy, or decision 
 - clarify the goal and constraints
 - inspect current behavior (read the code before changing it)
 - create a feature branch from the default branch
-- TDD: if a "tdd" skill is available, call the Skill tool with "tdd"; either way, write a failing test, make the smallest change, test passes, and repeat one behaviour at a time
+- test first: write one failing test for the next behaviour, make the smallest change that passes it, tidy the code while the tests stay green, then repeat one behaviour at a time
 - run the full test suite to catch regressions
 - do the inline self-review (below)
 - commit and push
@@ -54,7 +54,7 @@ For research, writing, strategy, or decisions, keep the same small-step loop wit
 
 ## Key rules
 
-- TDD: tests fail before implementation, pass after
+- test first: each test fails before its change and passes after
 - full test suite green before pushing
 - never amend after push — new fix commits only
 - feature branch from the latest default branch
