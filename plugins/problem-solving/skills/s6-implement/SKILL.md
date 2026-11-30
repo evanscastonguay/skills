@@ -1,6 +1,6 @@
 ---
 name: s6-implement
-description: "Step 6 of 6: small change, test, self-review and pull request loop."
+description: "Step 6 of 6: small change, test, self-review and pull request loop. Load only when the user names s6-implement; never pick it from the task alone."
 disable-model-invocation: true
 ---
 

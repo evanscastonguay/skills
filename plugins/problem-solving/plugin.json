@@ -1,0 +1,49 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "problem-solving",
+  "version": "0.5.0",
+  "description": "A six-step problem-solving method for coding agents: explore, clarify, define, compare solutions, plan and implement. Works for code, research, writing, strategy and decisions.",
+  "author": {
+    "name": "Evans Castonguay",
+    "url": "https://github.com/evanscastonguay"
+  },
+  "homepage": "https://github.com/evanscastonguay/skills#readme",
+  "repository": "https://github.com/evanscastonguay/skills",
+  "license": "MIT",
+  "keywords": [
+    "problem-solving",
+    "planning",
+    "interview",
+    "requirements",
+    "implementation",
+    "skills"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Problem Solving",
+        "shortDescription": "Six steps from problem to fix",
+        "longDescription": "A six-step method that makes the assistant understand a problem before it changes anything. Each step is its own skill, and you start it by name: s1-explore reads what exists, s2-clarify (or s2-interview, for a plan with many decisions) settles the request, s3-define writes the problem statement and success criteria, s4-solutions compares three distinct options and recommends the simplest, s5-plan writes a phased plan to a file, and s6-implement makes small test-first changes. The steps work for research, writing, strategy and decisions as well as code. Use them in order, or reach for one step on its own. The skills are instructions only: no scripts, no network access, no data collected. Steps 5 and 6 work best where the assistant can read and write files in a project.",
+        "developerName": "Evans Castonguay",
+        "category": "Productivity",
+        "capabilities": [
+          "Explore a codebase or subject before changing it",
+          "Clarify a request with targeted questions",
+          "Define the problem and its success criteria",
+          "Compare three solutions and recommend one",
+          "Write a phased plan to a file",
+          "Implement in small test-first changes"
+        ],
+        "websiteURL": "https://github.com/evanscastonguay/skills#readme",
+        "privacyPolicyURL": "https://github.com/evanscastonguay/skills/blob/main/PRIVACY.md",
+        "defaultPrompt": [
+          "Use s1-explore to understand this project before I change anything",
+          "Use s3-define to write down the real problem behind this bug",
+          "Use s4-solutions to compare ways to solve this, then recommend one"
+        ],
+        "brandColor": "#14213D",
+        "logo": "./.claude-plugin/icon.png"
+      }
+    }
+  }
+}

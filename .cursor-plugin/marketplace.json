@@ -1,0 +1,16 @@
+{
+  "name": "evanscastonguay",
+  "owner": {
+    "name": "Evans Castonguay"
+  },
+  "metadata": {
+    "description": "Evans Castonguay's plugins for coding agents, home of problem-solving: a six-step method from exploring a problem to shipping a tested change."
+  },
+  "plugins": [
+    {
+      "name": "problem-solving",
+      "source": "./plugins/problem-solving",
+      "description": "A six-step problem-solving method for coding agents: explore, clarify, define, compare solutions, plan and implement. Works for code, research, writing, strategy and decisions."
+    }
+  ]
+}

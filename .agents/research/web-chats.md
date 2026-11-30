@@ -1,6 +1,6 @@
 # Agent Skills in web, desktop and mobile chat apps: how users install problem-solving
 
-Verified on 2026-11-30 from official docs, help centers, official blogs and official GitHub. Blogs and search summaries were used only to find primary pages; where a claim rests on a secondary source it says so. Nothing here was tested with a real account. ChatGPT is covered in [../chatgpt-skills.md](../chatgpt-skills.md); this pass found nothing new for it (see the ChatGPT section).
+Verified on 2026-11-30 from official docs, help centers, official blogs and official GitHub. Blogs and search summaries were used only to find primary pages; where a claim rests on a secondary source it says so. Nothing here was tested with a real account. ChatGPT is covered in [../chatgpt.md](../chatgpt.md); this pass found nothing new for it (see the ChatGPT section).
 
 ## Summary table
 
@@ -21,7 +21,7 @@ Verified on 2026-11-30 from official docs, help centers, official blogs and offi
 | Kimi | Yes | Share a GitHub skill URL in chat to install; Kimi Work desktop uploads .zip/.md | GitHub URL or .zip/.md | Not stated | `/`; automatic | GitHub URL | [Kimi Skills](https://www.kimi.ai/features/skills) |
 | Mistral Le Chat (Vibe Work) | Partial: SKILL.md skills, created in an editor | Work tab > Context > Skills > New Skill (paste SKILL.md) | Copy-paste; no file upload documented | Not stated | `/{skill-name}`; admins can force-enable | Workspace skills | [Vibe Work skills](https://docs.mistral.ai/vibe/work/skills), [Quickstart](https://docs.mistral.ai/getting-started/quickstarts/vibe-work/create-first-skill) |
 | Grok (grok.com, iOS, Android) | Yes, format details not documented | "Describe it in conversation, upload a file, or write one from scratch" | Not documented officially | Not stated officially | Not documented | Not documented | [xAI post](https://grok.com/news/grok-skills) |
-| ChatGPT | Yes | See chatgpt-skills.md | Plugin ZIP or per-skill upload | Conflicting | `@`; flag documented for Codex only | Workspace publish | [../chatgpt-skills.md](../chatgpt-skills.md) |
+| ChatGPT | Yes | See chatgpt.md | Plugin ZIP or per-skill upload | Conflicting | `@`; flag documented for Codex only | Workspace publish | [../chatgpt.md](../chatgpt.md) |
 | Slack (Slackbot skills) | No, a different format (canvas or Markdown via API) | n/a | n/a | n/a | n/a | n/a | [Slack Help](https://slack.com/help/articles/51448833927187-Browse-share-and-create-Slackbot-skills), [Slack dev docs](https://docs.slack.dev/ai/slackbot-skills/) |
 | DeepSeek chat, Qwen Chat, Poe, Meta AI | No official support found | n/a | n/a | n/a | n/a | n/a | see "Not supported" below |
 
@@ -123,7 +123,7 @@ Verified on 2026-11-30 from official docs, help centers, official blogs and offi
 
 - xAI: skills "live now on Grok 4.3 across grok.com, iOS, and Android"; create by conversation, "upload a file", or from scratch ([xAI post](https://grok.com/news/grok-skills)). File format, plans and invocation are not documented officially. Grok Build (CLI) reads Claude Code marketplaces and plugins ([xAI docs](https://docs.x.ai/build/features/skills-plugins-marketplaces), per search summary), which is a coding tool.
 
-### ChatGPT (additions to chatgpt-skills.md)
+### ChatGPT (additions to chatgpt.md)
 
 - Nothing new found. No OpenAI page says whether ChatGPT honors `policy.allow_implicit_invocation: false`, and the plan conflict between the Help Center and the pricing page remains ([Build skills](https://learn.chatgpt.com/docs/build-skills)).
 

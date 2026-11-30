@@ -1,6 +1,6 @@
 ---
 name: s2-interview
-description: "Step 2 variant: question a plan one decision at a time until every decision in it is settled."
+description: "Step 2 variant: question a plan one decision at a time until every decision in it is settled. Load only when the user names s2-interview; never pick it from the task alone."
 disable-model-invocation: true
 ---
 
@@ -23,4 +23,4 @@ Use instead of s2-clarify when a plan or design holds many decisions that depend
 - name any decision left open on purpose, and what it waits on
 - do not act on the plan until the user confirms you share an understanding of it
 
-Done when every decision is settled or left open on purpose, and the user confirms the summary. Next: `/s3-define`.
+Done when every decision is settled or left open on purpose, and the user confirms the summary. Next: `s3-define`.

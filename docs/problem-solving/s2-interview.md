@@ -8,7 +8,7 @@ Every question comes with the agent's recommended answer and its reason, so you 
 
 ## When to use it
 
-Only you can start it, by typing `/s2-interview`; the agent never runs it unasked.
+Only you start it, by typing its name (`/s2-interview` in Claude Code); the agent is told never to run it unasked.
 
 Use it when a plan has many decisions that depend on each other and you want them all settled before anyone builds: a migration, an architecture change, a process redesign. For a request with only a few unclear points, use [s2-clarify](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s2-clarify.md) instead; a full interview on a small request costs more than it saves.
 

@@ -1,6 +1,6 @@
 ---
 name: s1-explore
-description: "Step 1 of 6: understand a codebase or subject before changing anything."
+description: "Step 1 of 6: understand a codebase or subject before changing anything. Load only when the user names s1-explore; never pick it from the task alone."
 disable-model-invocation: true
 ---
 
@@ -18,4 +18,4 @@ Start from the source the user supplied, then existing project instructions and 
 
 For research, writing, strategy, or decisions without a codebase, apply the same method to the supplied material: map purpose, audience, evidence, key concepts and how they relate, constraints, and open questions; then summarize as above.
 
-Done when the summary is given and the user has answered the questions whose answers would change the next step. Next: `/s2-clarify`, or `/s2-interview` for a plan with many dependent decisions.
+Done when the summary is given and the user has answered the questions whose answers would change the next step. Next: `s2-clarify`, or `s2-interview` for a plan with many dependent decisions.

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdirSync, rmSync, symlinkSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { ICON, MANIFEST, PLUGIN, makeRepo, pngHeader, runCheck } from "./repo.mjs";
+import { ICON, MANIFEST, PLUGIN, PORTABLE, makeRepo, pngHeader, portableManifest, runCheck } from "./repo.mjs";
 
 // Each file the plugin directory rejects or holds, and the failure it gives.
 const REJECTED = {
@@ -76,6 +76,9 @@ test("reads the icon from the icon field of plugin.json", (t) => {
   rmSync(join(root, ICON));
   write(`${PLUGIN}/assets/logo.png`, pngHeader(512, 512));
   write(MANIFEST, JSON.stringify({ name: "problem-solving", icon: "./assets/logo.png", skills: ["./skills/sample"] }));
+  const portable = portableManifest("problem-solving");
+  portable.extensions["com.openai"].interface.logo = "./assets/logo.png";
+  write(PORTABLE, JSON.stringify(portable));
   const result = runCheck(root);
   assert.equal(result.status, 0, result.stderr);
 });

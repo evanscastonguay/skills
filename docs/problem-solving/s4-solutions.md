@@ -8,7 +8,7 @@ It always gives three genuinely distinct options, from conservative to innovativ
 
 ## When to use it
 
-Only you can start it, by typing `/s4-solutions`; the agent never runs it unasked.
+Only you start it, by typing its name (`/s4-solutions` in Claude Code); the agent is told never to run it unasked.
 
 Use it when the problem is defined and more than one way to solve it is plausible, especially when the first idea that came to mind is already pulling everyone toward it. If the problem and its success criteria are not written down yet, use [s3-define](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s3-define.md) first; without criteria, options cannot be compared.
 

@@ -1,11 +1,14 @@
 // Enforces the rules in AGENTS.md: every SKILL.md has valid frontmatter with a
 // name and a description; each promoted group ships as a plugin folder that the
-// marketplace points at and that holds only what users need; every promoted
-// skill is listed in its plugin manifest, the top-level README and its plugin
-// README, and has a docs page; non-promoted skills appear in none of them; each
-// skill's invocation is declared the same way for Claude Code and Codex;
-// promoted skills name no skill outside this collection and avoid other
-// collections' trigger words; CLAUDE.md links to AGENTS.md.
+// Claude and Cursor marketplaces point at and that holds only what users need,
+// with a portable Agent Plugins manifest carrying a valid OpenAI listing; every
+// promoted skill is listed in its plugin manifest, the top-level README and its
+// plugin README, and has a docs page; non-promoted skills appear in none of
+// them and mark themselves internal; each skill's invocation is declared the
+// same way for Claude Code and Codex, and a user-invoked skill's description
+// says it loads only when named; promoted skills name sibling skills bare,
+// name no skill outside this collection and avoid other collections' trigger
+// words; CLAUDE.md links to AGENTS.md.
 import { existsSync, lstatSync, readFileSync, readdirSync, realpathSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -78,11 +81,12 @@ for (const group of PROMOTED) {
   expectSet(`${path} skills`, listed, inGroup(group), "which is not a skill in this plugin");
 }
 
-// Marketplace: one entry per plugin folder, under the plugin's own name, and
-// no entry pointing anywhere else.
-const marketplacePath = ".claude-plugin/marketplace.json";
+// Marketplaces: the Claude one (also read by Codex, Copilot, Droid and the
+// skills CLI) and the Cursor one (ADR 0004) each hold one entry per plugin
+// folder, under the plugin's own name, and no entry pointing anywhere else.
+const MARKETPLACES = [".claude-plugin/marketplace.json", ".cursor-plugin/marketplace.json"];
 const normalizeSource = (source) => (typeof source === "string" ? source.replace(/^\.\//, "").replace(/\/$/, "") : source);
-if (manifests.size > 0) {
+for (const marketplacePath of manifests.size > 0 ? MARKETPLACES : []) {
   const entries = exists(marketplacePath) ? (JSON.parse(read(marketplacePath)).plugins ?? []) : [];
   if (!exists(marketplacePath)) failures.push(`${marketplacePath}: missing`);
   for (const [group, manifest] of manifests) {
@@ -97,6 +101,43 @@ if (manifests.size > 0) {
     if (![...manifests.keys()].some((g) => source === `plugins/${g}`)) {
       failures.push(`${marketplacePath}: lists source ${JSON.stringify(e.source)}, which is not a promoted plugin folder`);
     }
+  }
+}
+
+// The portable manifest (ADR 0004): plugins/<group>/plugin.json in the Agent
+// Plugins format, whose schema is closed, carrying the OpenAI directory
+// listing under extensions["com.openai"].interface within that directory's
+// limits. scripts/sync-manifests.mjs --check covers its identity fields.
+const AGENT_PLUGINS_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json";
+const AGENT_PLUGINS_FIELDS = new Set(["$schema", "name", "version", "description", "author", "homepage", "repository", "license", "keywords", "extensions"]);
+const OPENAI_TEXT_LIMITS = { displayName: 30, shortDescription: 30, longDescription: 4000, developerName: 80 };
+for (const [group, manifest] of manifests) {
+  const path = `plugins/${group}/plugin.json`;
+  if (!exists(path)) {
+    failures.push(`${path}: missing; run node scripts/sync-manifests.mjs`);
+    continue;
+  }
+  const portable = JSON.parse(read(path));
+  if (portable.$schema !== AGENT_PLUGINS_SCHEMA) failures.push(`${path}: $schema must be ${AGENT_PLUGINS_SCHEMA}`);
+  if (portable.name !== manifest.name) failures.push(`${path}: name ${portable.name} differs from .claude-plugin/plugin.json (${manifest.name})`);
+  for (const key of Object.keys(portable)) {
+    if (!AGENT_PLUGINS_FIELDS.has(key)) failures.push(`${path}: ${key} is not an Agent Plugins field; the schema is closed`);
+  }
+  const listing = portable.extensions?.["com.openai"]?.interface;
+  if (listing === undefined) {
+    failures.push(`${path}: missing extensions["com.openai"].interface, the OpenAI directory listing`);
+    continue;
+  }
+  for (const [field, max] of Object.entries(OPENAI_TEXT_LIMITS)) {
+    if (typeof listing[field] !== "string" || listing[field].trim() === "") failures.push(`${path}: the OpenAI listing needs ${field}`);
+    else if (listing[field].length > max) failures.push(`${path}: the OpenAI listing ${field} is ${listing[field].length} characters, over ${max}`);
+  }
+  const prompts = listing.defaultPrompt ?? [];
+  if (prompts.length > 3 || prompts.some((p) => p.length > 128)) failures.push(`${path}: the OpenAI listing allows up to 3 defaultPrompt entries of 128 characters`);
+  const capabilities = listing.capabilities ?? [];
+  if (capabilities.length > 20 || capabilities.some((c) => c.length > 120)) failures.push(`${path}: the OpenAI listing allows up to 20 capabilities of 120 characters`);
+  if (typeof listing.logo !== "string" || !exists(`plugins/${group}/${listing.logo.replace(/^\.\//, "")}`)) {
+    failures.push(`${path}: the OpenAI listing logo must point at a file in the plugin`);
   }
 }
 
@@ -171,6 +212,20 @@ expectSet("README.md ## Reference", new Set(readmeLinks(reference).map((l) => l.
 for (const { target, id, dir } of readmeLinks(readme)) {
   if (!promoted.has(id)) failures.push(`README.md: links ${id}, which is not a promoted skill`);
   else if (skillDir.get(id) !== dir) failures.push(`README.md: links ${target}, but ${id} lives in ${skillDir.get(id)}`);
+}
+
+// The README's install wording is copied word for word from the install block
+// (.agents/install-block.md); each <copy-to-readme> block not marked optional
+// must appear in README.md as written.
+const INSTALL_BLOCK = ".agents/install-block.md";
+if (exists(INSTALL_BLOCK)) {
+  for (const [, attributes, body] of read(INSTALL_BLOCK).matchAll(/<copy-to-readme([^>]*)>\r?\n([\s\S]*?)<\/copy-to-readme>/g)) {
+    if (/\boptional\b/.test(attributes)) continue;
+    if (!readme.includes(body.trim())) {
+      const id = attributes.match(/id="([^"]+)"/)?.[1] ?? "unnamed";
+      failures.push(`README.md: the "${id}" install block differs from ${INSTALL_BLOCK}; copy it again word for word`);
+    }
+  }
 }
 
 // Plugin READMEs: links of the form ./skills/<name>/SKILL.md, in each promoted
@@ -249,6 +304,17 @@ for (const dir of skillDir.values()) {
   if (front === undefined || codex === undefined) continue;
   const userInvoked = front["disable-model-invocation"] === true;
   const implicitOff = codex.policy?.allow_implicit_invocation === false;
+  // Many agents read neither flag, so a user-invoked skill also says so in its
+  // description, which every agent reads (ADR 0004).
+  const name = dir.split("/").at(-1);
+  if (userInvoked && !String(front.description).includes(`Load only when the user names ${name}`)) {
+    failures.push(`${dir}/SKILL.md: a user-invoked skill's description must end with "Load only when the user names ${name}; never pick it from the task alone."`);
+  }
+  // The skills CLI also walks the root skills/ folder, so a skill that ships in
+  // no plugin hides itself from it.
+  if (dir.startsWith("skills/") && front.metadata?.internal !== true) {
+    failures.push(`${dir}/SKILL.md: a skill outside a plugin needs metadata: { internal: true }, or the skills CLI offers it to users`);
+  }
   if (userInvoked !== implicitOff) {
     failures.push(
       userInvoked
@@ -285,6 +351,9 @@ for (const skill of promoted) {
     const text = read(path);
     for (const [, ref] of text.matchAll(SLASH_REF)) {
       if (!ownSkill(ref)) failures.push(`${path}: names /${ref}, which is not a skill in this collection`);
+      // Each agent starts a skill its own way (/name, $name, @name), so a
+      // shipped skill names its siblings bare (ADR 0004).
+      else failures.push(`${path}: write ${ref.split(":").at(-1)} without the slash; agents start skills with /, $ or @`);
     }
     const called = new Set([
       ...[...text.matchAll(SKILL_TOOL_LINE)].flatMap(([, rest]) => [...rest.matchAll(QUOTED_NAME)].map((m) => m[1])),

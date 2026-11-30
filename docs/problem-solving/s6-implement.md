@@ -8,7 +8,7 @@ It never claims a step it did not perform. When a capability is missing (editing
 
 ## When to use it
 
-Only you can start it, by typing `/s6-implement`; the agent never runs it unasked.
+Only you start it, by typing its name (`/s6-implement` in Claude Code); the agent is told never to run it unasked.
 
 Use it when you know what to change and want it built, tested and proposed as a pull request. It suits a small, isolated change directly, and a larger one when a plan breaks it into phases. For research, writing, strategy or decision work it runs the same loop with evidence suited to the deliverable (sources opened, acceptance checks, your confirmation) in place of Git and tests. If the work spans several sessions and has no plan yet, run [s5-plan](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s5-plan.md) first.
 

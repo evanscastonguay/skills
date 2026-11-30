@@ -1,22 +1,19 @@
-# skills
+# problem-solving
 
-My conversation skills for coding agents: a six-step problem-solving method.
+A six-step problem-solving method for AI agents: explore, clarify, define, compare solutions, plan and implement. One skill per step, each a folder with a `SKILL.md`. The steps work for research, writing, strategy and decisions as well as code. Use them in order, or reach for one step on its own.
 
-Each skill is one folder with a `SKILL.md` and the files it needs. The six steps work for research, writing, strategy and decisions as well as code. Use them in order, or reach for one step on its own.
-
-## Installation
-
-Choose one route per agent, never both, or every skill shows up twice. The plugin is a bundle you cannot edit, refreshed with a single command. The [skills CLI](https://github.com/vercel-labs/skills) instead places copies in your project that you are free to change and must refresh yourself.
-
-<details>
-<summary><strong>Claude Code</strong></summary>
+## Install
 
 ```bash
-claude plugin marketplace add evanscastonguay/skills
-claude plugin install problem-solving@evanscastonguay
+claude plugin install problem-solving --marketplace evanscastonguay/skills
 ```
 
-To update, run `claude plugin marketplace update evanscastonguay`, then `claude plugin update problem-solving@evanscastonguay`, or turn on auto-update for the marketplace in `/plugin`.
+Start a step with `/s1-explore`. To update: `claude plugin marketplace update evanscastonguay`, then `claude plugin update problem-solving@evanscastonguay`, or turn on auto-update for the marketplace in `/plugin`.
+
+<details>
+<summary><strong>Claude apps</strong>: claude.ai, desktop, Cowork †</summary>
+
+Customize > Plugins > Add > Add marketplace, enter `evanscastonguay/skills`, then install `problem-solving`. Start a step with `/s1-explore`.
 
 </details>
 
@@ -28,26 +25,73 @@ codex plugin marketplace add evanscastonguay/skills
 codex plugin add problem-solving@evanscastonguay
 ```
 
-To update, run `codex plugin marketplace upgrade evanscastonguay`.
+Start a step with `$s1-explore`. To update: `codex plugin marketplace upgrade evanscastonguay`.
 
 </details>
 
 <details>
-<summary><strong>Other agents, or copies you can edit</strong> (you refresh them yourself)</summary>
+<summary><strong>Cursor</strong> †</summary>
 
-```bash
-npx skills@latest add evanscastonguay/skills -a <agent>  # cursor, codex, claude-code; omit -a to choose
-```
-
-Updating with `npx skills@latest update` replaces your copies, so commit any local edits beforehand; skills added to this repo later arrive only when you run `add` again.
+Customize > Plugins > From GitHub Repository, enter `evanscastonguay/skills`. Start a step with `/s1-explore`.
 
 </details>
 
+<details>
+<summary><strong>GitHub Copilot</strong>: CLI and VS Code †</summary>
+
+```bash
+copilot plugin install evanscastonguay/skills:plugins/problem-solving
+```
+
+In VS Code, run **Chat: Install Plugin from Source** and enter `evanscastonguay/skills`. Start a step with `/s1-explore`.
+
+</details>
+
+<details>
+<summary><strong>Factory Droid</strong></summary>
+
+```bash
+droid plugin marketplace add https://github.com/evanscastonguay/skills
+droid plugin install problem-solving@skills
+```
+
+Droid names the marketplace after the repository, hence `@skills`.
+
+</details>
+
+<details>
+<summary><strong>Any other agent</strong>: OpenCode, Goose, Gemini CLI, Kiro, Amp and more</summary>
+
+```bash
+npx skills@latest add evanscastonguay/skills -a <agent>   # omit -a to choose
+```
+
+This copies the skills into your project, where you may edit them. `npx skills@latest update` replaces the copies, so commit local edits first; skills added here later arrive only with another `add`. Some of these agents ignore the "only when asked" setting and may start a step on their own; turn automatic use off per skill where the agent allows it.
+
+</details>
+
+<details>
+<summary><strong>ChatGPT and other chat apps</strong>: upload a zip †</summary>
+
+Download from the [latest release](https://github.com/evanscastonguay/skills/releases/latest):
+
+- **ChatGPT**: `problem-solving-<version>.zip`, uploaded under Plugins. Start a step with `@s1-explore`.
+- **claude.ai skills, Gemini**: one `<skill>.zip` per step, for example `s1-explore.zip`.
+- **Microsoft Copilot, Perplexity**: one `<skill>-root.zip` per step.
+
+Uploaded copies do not update; download the new zips after a release.
+
+</details>
+
+† Follows the vendor's documentation; not yet run against this repository.
+
+Pick one route per agent: a plugin plus a skills CLI copy shows every step twice. If you installed an earlier copy (in `~/.claude/skills`, `~/.agents/skills`, `~/.codex/skills` or `~/.cursor/skills`), delete it.
+
 Installing adds skills only; it never edits your global instructions. Each release's changes are in [CHANGELOG.md](./CHANGELOG.md).
 
-## Quick Start
+## Quick start
 
-Install the plugin, then type each step in one session. Here, the request is "CSV exports time out for large accounts":
+Type each step in one session (Claude Code syntax shown). Here, the request is "CSV exports time out for large accounts":
 
 ```text
 /s1-explore     the export endpoint and its job queue
@@ -60,37 +104,31 @@ Install the plugin, then type each step in one session. Here, the request is "CS
 /s6-implement   -> one small test-first change per phase, ticked off in the plan file
 ```
 
-You can clear the context after `/s5-plan` and resume from the plan file, or start there if you already have a spec.
+You can clear the context after `s5-plan` and resume from the **plan file**, or start there if you already have a spec.
 
-## Why These Skills Exist
+## Why these skills exist
 
-### #1: The Agent Starts Before It Understands
+### #1: The agent starts before it understands
 
-**The Problem**: Asked to fix something, an agent changes code it has not read, for a request it has not understood. The bigger the change, the more it costs to find out later.
+**The problem**: Asked to fix something, an agent changes code it has not read, for a request it has not understood. The bigger the change, the more it costs to find out later.
 
-**The Fix** is to put understanding before changing, one step at a time: explore what exists ([`/s1-explore`](./plugins/problem-solving/skills/s1-explore/SKILL.md)), clear up the request ([`/s2-clarify`](./plugins/problem-solving/skills/s2-clarify/SKILL.md), or [`/s2-interview`](./plugins/problem-solving/skills/s2-interview/SKILL.md) for a plan with many branches), and write the problem down with its success criteria ([`/s3-define`](./plugins/problem-solving/skills/s3-define/SKILL.md)).
+**The fix** is to put understanding before changing, one step at a time: explore what exists ([`s1-explore`](./plugins/problem-solving/skills/s1-explore/SKILL.md)), clear up the request ([`s2-clarify`](./plugins/problem-solving/skills/s2-clarify/SKILL.md), or [`s2-interview`](./plugins/problem-solving/skills/s2-interview/SKILL.md) for a plan with many branches), and write the problem down with its success criteria ([`s3-define`](./plugins/problem-solving/skills/s3-define/SKILL.md)).
 
-### #2: The First Idea Wins
+### #2: The first idea wins
 
-**The Problem**: The first workable solution gets built, whether or not it was the simplest.
+**The problem**: The first workable solution gets built, whether or not it was the simplest.
 
-**The Fix**: [`/s4-solutions`](./plugins/problem-solving/skills/s4-solutions/SKILL.md) compares three genuinely distinct options and recommends the simplest effective one. [`/s5-plan`](./plugins/problem-solving/skills/s5-plan/SKILL.md) turns it into a phased plan in a **plan file** you and the agent can resume from across sessions.
+**The fix**: [`s4-solutions`](./plugins/problem-solving/skills/s4-solutions/SKILL.md) compares three genuinely distinct options and recommends the simplest effective one. [`s5-plan`](./plugins/problem-solving/skills/s5-plan/SKILL.md) turns it into a phased plan in a plan file you and the agent can resume from across sessions.
 
-### #3: The Change Doesn't Work
+### #3: The change doesn't work
 
-**The Problem**: A large change with no feedback fails in ways nobody can trace.
+**The problem**: A large change with no feedback fails in ways nobody can trace.
 
-**The Fix**: [`/s6-implement`](./plugins/problem-solving/skills/s6-implement/SKILL.md) makes small changes with fast feedback, test-first, where red and green are observed test results.
+**The fix**: [`s6-implement`](./plugins/problem-solving/skills/s6-implement/SKILL.md) makes small changes with fast feedback, test-first, where red and green are observed test results.
 
 ## Reference
 
-Every skill here is **user-invoked**: it runs only when you type it (e.g. `/s3-define`), so the agent never starts a branch, a commit or a long interview you did not ask for.
-
-### Problem solving
-
-The six-step method, one skill per step, plus an interview variant of step 2.
-
-Run the steps in order in one session; either step 2 skill works. `s5-plan` writes a **plan file** with everything decided so far, so you can clear the context after step 5, resume from the file, or start at step 5 if you already have a spec.
+Every skill here is **user-invoked**: it runs only when you type its name, so the agent never starts a branch, a commit or a long interview you did not ask for. Each skill's description also tells the agent so, for agents that ignore the setting.
 
 **User-invoked**
 
@@ -102,10 +140,8 @@ Run the steps in order in one session; either step 2 skill works. `s5-plan` writ
 - **[s5-plan](./plugins/problem-solving/skills/s5-plan/SKILL.md)**: Step 5 of 6. Write a phased plan with scope, risks, tests, checkpoints and a first action.
 - **[s6-implement](./plugins/problem-solving/skills/s6-implement/SKILL.md)**: Step 6 of 6. Small change, test, self-review and pull request loop.
 
-## Talks
+Each step has a docs page in [docs/problem-solving](./docs/problem-solving). The talk and training guides that teach the method live in [evanscastonguay/talks](https://github.com/evanscastonguay/talks).
 
-The talk, training guides and French presentation that teach this method live in [evanscastonguay/talks](https://github.com/evanscastonguay/talks).
+## Contributing and license
 
-## License
-
-MIT, see [LICENSE](./LICENSE).
+Bugs and ideas go to [GitHub Issues](https://github.com/evanscastonguay/skills/issues); see [CONTRIBUTING.md](./CONTRIBUTING.md). The skills collect no data ([PRIVACY.md](./PRIVACY.md)). MIT, see [LICENSE](./LICENSE).

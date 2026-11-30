@@ -1,6 +1,6 @@
 ---
 name: s3-define
-description: "Step 3 of 6: write the problem statement, constraints and success criteria."
+description: "Step 3 of 6: write the problem statement, constraints and success criteria. Load only when the user names s3-define; never pick it from the task alone."
 disable-model-invocation: true
 ---
 
@@ -12,4 +12,4 @@ disable-model-invocation: true
 - define success criteria (how we know it's done)
 - list assumptions and unknowns
 
-Done when every success criterion is something you could observe or check. Next: `/s4-solutions`.
+Done when every success criterion is something you could observe or check. Next: `s4-solutions`.
