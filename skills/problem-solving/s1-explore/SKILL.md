@@ -8,18 +8,14 @@ disable-model-invocation: true
 
 First principle: understand what the system DOES, how it WORKS, and why it EXISTS, before changing anything.
 
-Start from the source the user supplied, then existing project instructions and conventions; ask only for a necessary source that is missing. Report what you inspected and keep observed facts apart from assumptions: a source you could not open is a stated limit, not evidence.
+Start from the source the user supplied, then existing project instructions and conventions; ask only for a necessary source that is missing.
 
-- read README and docs for purpose, features, and architecture
-- identify the project type and locate primary files (entry points, scripts, modules)
-- read entry-point code to understand the main execution flow
-- trace the primary call flow through key functions and modules
-- identify core features by analyzing structure and logic
-- map data flow and transformations through the system
-- read key modules to understand component responsibilities
-- note external dependencies, databases, APIs, and integrations
-- identify patterns, conventions, and architectural decisions
-- summarize: purpose, features, architecture, call flows, key components
-- confirm understanding with the user before proceeding
+- check that the source is current: for code, the branch against its remote and any work in flight (open branches, pull requests); for documents, the latest version
+- trace the main flow from the entry point through the key modules
+- map data flow, external dependencies and integrations
+- note conventions, patterns, and anything that duplicates or conflicts
+- report what you inspected and keep observed facts apart from assumptions (a source you could not open is a stated limit, not evidence); then summarize purpose, features, architecture, key components and call flows
 
-For research, writing, strategy, or decisions without a codebase, apply the same method to the supplied material: map purpose, audience, evidence, key concepts and how they relate, constraints, and open questions; then summarize and confirm understanding as above.
+For research, writing, strategy, or decisions without a codebase, apply the same method to the supplied material: map purpose, audience, evidence, key concepts and how they relate, constraints, and open questions; then summarize as above.
+
+Done when the summary is given and the user has answered the questions whose answers would change the next step. Next: `/s2-clarify`, or `/s2-interview` for a plan with many dependent decisions.

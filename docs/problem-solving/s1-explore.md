@@ -2,9 +2,9 @@
 
 ## What it does
 
-`s1-explore` builds an understanding of a codebase or a subject: what it does, how it works, and why it exists. It reads the purpose, traces the main flows, notes the dependencies and conventions, and hands you a summary of what it found.
+`s1-explore` builds an understanding of a codebase or a subject: what it does, how it works, and why it exists. It first checks that what it reads is current, then traces the main flows, notes the dependencies and conventions, and hands you a summary of what it found.
 
-It changes nothing. The step ends when you confirm the agent's understanding is right, and only then does any change begin. Along the way it keeps what it observed apart from what it assumed, and a source it could not open is reported as a limit, never as evidence.
+It changes nothing. The step ends when you have answered the questions whose answers would change the next step, and only then does any change begin. Along the way it keeps what it observed apart from what it assumed, and a source it could not open is reported as a limit, never as evidence.
 
 ## When to use it
 
@@ -16,15 +16,18 @@ Use it when you are about to change something you (or the agent) have not read y
 
 The leading idea is **scouting**. A good player does not sprint into unknown terrain; they reveal the map first. An agent that edits code it has not read is sprinting: it fills the gaps with guesses, and every guess costs more to unwind the further the change travels.
 
+Scouting starts by checking the map is current. A branch behind its remote, or work already in flight on other branches, can make what the agent reads out of date, and every later step would build on it.
+
 The output is a short map you can check:
 
+- whether the source is current, and what is in flight
 - purpose and core features
 - architecture and the main call flow
 - data flow, key components and external dependencies
-- the patterns and conventions the change will have to respect
+- the patterns and conventions the change will have to respect, and anything that duplicates or conflicts
 - what was inspected, and what could not be
 
-The confirmation at the end is the point of the step. If the summary is wrong, it is cheap to correct now and expensive to discover in a pull request.
+The questions at the end are the point of the step: not "did I get it right?" but the ones whose answers would change what happens next. If the summary is wrong, it is cheap to correct now and expensive to discover in a pull request.
 
 ## Common questions
 
@@ -37,7 +40,8 @@ Since 0.2.0 every step of the six-step method is user-invoked, in both Claude Co
 - No file has changed by the end of the step.
 - The summary names the files and sources it actually read, and says which ones it could not open.
 - Facts and guesses are labelled differently ("the README says", "I assume").
-- It stops and asks you to confirm its understanding before proposing anything.
+- It says whether the branch is behind its remote or has work in flight.
+- It ends with the questions whose answers would change the next step, and proposes nothing before you answer.
 - The summary contains something you did not already know, or corrects something you assumed.
 
 ## Where it fits

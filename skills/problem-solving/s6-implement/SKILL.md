@@ -6,21 +6,22 @@ disable-model-invocation: true
 
 # Step 6: Implement
 
-Use when: a small, isolated change where speed matters. First principle: reduce uncertainty with small changes and fast feedback. Review effort should scale with change risk.
+First principle: reduce uncertainty with small changes and fast feedback. Review effort should scale with change risk.
 
 Code changes follow the process below; research, writing, strategy, or decision work follows [Non-code work](#non-code-work).
 
 ## Process
 
-- if the user supplied a spec, ticket, plan or other source (a file, a link, or text pasted into the chat), read it for scope before starting; otherwise follow project instructions and conventions, and read a spec or plan file at the repo root if one exists. Ask only for missing context the change depends on
+- if the user supplied a plan file, spec, ticket or other source (a file, a link, or text pasted into the chat), read it for scope before starting; otherwise follow project instructions and conventions, and read the plan file where s5-plan wrote it (the supplied destination, the project's plans location, then the repo root) if one exists, and work on its first unticked phase. Ask only for missing context the change depends on
 - clarify the goal and constraints
 - inspect current behavior (read the code before changing it)
-- create a feature branch from the default branch
-- test first: write one failing test for the next behaviour, make the smallest change that passes it, tidy the code while the tests stay green, then repeat one behaviour at a time
+- create a feature branch from the latest default branch
+- test first: write one failing test for the next behaviour and see it fail, make the smallest change that passes it, tidy the code while the tests stay green, then repeat one behaviour at a time. Where no test can reach the behaviour, build the tightest pass or fail check you can (a script, or a command run on a fixture) and see it fail first
 - run the full test suite to catch regressions
 - do the inline self-review (below)
-- commit and push
-- open a pull request; summarize the change and the test results
+- in the plan file, tick off the finished phase and name the next one, or "done", so the commit carries it
+- commit and push; never amend after a push, add new fix commits instead
+- open a pull request; summarize the change with its evidence: the test seen failing, then passing, and the full-suite result
 
 Act only through tools you actually have. When a step's capability is missing (editing, running tests, branching, pushing, opening the PR), complete every step you can, then provide a patch or exact instructions for the rest. Report each unperformed step by name, including in any proposed commit or PR text; a proposed command or expected result is not evidence that it ran. A missing PR tool leaves completed local work and test results standing. If files cannot be written, give the change in chat labelled **Unsaved**.
 
@@ -28,16 +29,16 @@ Act only through tools you actually have. When a step's capability is missing (e
 
 - re-read the diff: does it touch only the files you meant? Any debug prints, commented-out code, or stray edits?
 - confirm the test run actually happened and was green; never commit on a red or yellow suite
-- if a spec/plan exists, confirm the change matches its scope and decisions; if it diverges, update the doc or stop and ask
-- if success criteria were defined, verify each one with evidence before claiming done
+- if a plan file or spec exists, confirm the change matches its scope and decisions; if it diverges, update the doc or stop and ask
+- verify each success criterion with evidence before claiming done
 - branch/staging sanity: correct feature branch, no accidental staging of config or secrets
 
 ## Optional deeper review
 
-For a load-bearing change, before opening the PR, spawn one adversarial reviewer covering:
+For a load-bearing change, before opening the PR, spawn one adversarial reviewer with a fresh context. Give it the diff command and the plan file path, not a summary of the work. It covers:
 - correctness and edge cases (try to break it; cite file:line)
 - test-coverage gaps (behaviors the diff introduces but tests do not exercise)
-- spec alignment (flag scope creep or missing items)
+- plan alignment (flag scope creep or missing items)
 
 If you cannot spawn a reviewer, keep the inline self-review and report that the deeper review did not run.
 
@@ -50,12 +51,6 @@ For research, writing, strategy, or decisions, keep the same small-step loop wit
 - carry out the agreed plan in small increments
 - after each increment, check it against the scope and success criteria with evidence: sources cited and opened, acceptance checks run, the user's confirmation
 - self-review for completeness, accuracy, and unresolved assumptions; name any source you could not consult
-- save outputs at the supplied or established destination; otherwise give them in chat labelled **Unsaved**
+- save outputs at the supplied or established destination, and in the plan file tick off progress and name the next phase, or "done"; otherwise give them in chat labelled **Unsaved**
 
-## Key rules
-
-- test first: each test fails before its change and passes after
-- full test suite green before pushing
-- never amend after a push; add new fix commits instead
-- feature branch from the latest default branch
-- if success criteria exist: verify each with evidence before claiming done
+Done when every success criterion has evidence and the plan file names the next phase, or "done".

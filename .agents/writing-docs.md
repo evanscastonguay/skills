@@ -42,7 +42,7 @@ Optional. What must already exist: a file it writes into or reads (`s6-implement
 
 ## <the skill's leading idea>
 
-One to three short sections that explain how the skill thinks, each headed with a term the skill itself uses: its cycle, its output, or the error it guards against. Name the **leading word** the reader will think with (_save point_, _small change, fast feedback_).
+One to three short sections that explain how the skill thinks, each headed with a term the skill itself uses: its cycle, its output, or the error it guards against. Name the **leading word** the reader will think with (_plan file_, _small change, fast feedback_).
 
 ## Common questions
 

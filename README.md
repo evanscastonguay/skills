@@ -57,7 +57,7 @@ Installing adds skills only; it never edits your global instructions. Each relea
 
 **The Problem**: The first workable solution gets built, whether or not it was the simplest.
 
-**The Fix**: [`/s4-solutions`](./skills/problem-solving/s4-solutions/SKILL.md) compares three genuinely distinct options and recommends the simplest effective one. [`/s5-plan`](./skills/problem-solving/s5-plan/SKILL.md) turns it into a phased plan: a save point you and the agent can resume from across sessions.
+**The Fix**: [`/s4-solutions`](./skills/problem-solving/s4-solutions/SKILL.md) compares three genuinely distinct options and recommends the simplest effective one. [`/s5-plan`](./skills/problem-solving/s5-plan/SKILL.md) turns it into a phased plan in a **plan file** you and the agent can resume from across sessions.
 
 ### #3: The Change Doesn't Work
 
@@ -72,6 +72,8 @@ Every skill here is **user-invoked**: it runs only when you type it (e.g. `/s3-d
 ### Problem solving
 
 The six-step method, one skill per step, plus an interview variant of step 2.
+
+Run the steps in order in one session; either step 2 skill works. `s5-plan` writes a **plan file** with everything decided so far, so you can clear the context after step 5, resume from the file, or start at step 5 if you already have a spec.
 
 **User-invoked**
 

@@ -6,7 +6,10 @@ disable-model-invocation: true
 
 # Step 2: Clarify
 
-- ask targeted multiple-choice questions to surface ambiguity
-- prefer multiple-choice so the model names the ambiguity and you just pick
-- confirm understanding and scope before proceeding
-- focus on the areas most likely to be misunderstood
+For a request with a few unclear points. For a plan with many decisions that depend on each other, use `/s2-interview` instead.
+
+- ask one numbered batch of multiple-choice questions on the points most likely to be misunderstood, each with your recommended answer, worded so that "yes" accepts it
+- look facts up yourself; ask the user only for decisions
+- restate the agreed scope, including what is out of scope
+
+Done when no ambiguity in scope is left open and the user confirms the restated scope. Next: `/s3-define`.
