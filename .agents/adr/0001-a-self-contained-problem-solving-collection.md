@@ -1,6 +1,6 @@
 # A self-contained problem-solving collection
 
-This repository ships one thing: the six-step problem-solving method (`s1-explore` to `s6-implement`) and its step variants (today `s2-grill-me`). Every shipped skill is written here and works on its own. No skill names another collection, calls a skill this repository does not ship, or assumes one is installed, and no file is copied from another repository.
+This repository ships one thing: the six-step problem-solving method (`s1-explore` to `s6-implement`) and its step variants (today `s2-interview`). Every shipped skill is written here and works on its own. No skill names another collection, calls a skill this repository does not ship, or assumes one is installed, and no file is copied from another repository.
 
 ## Context
 

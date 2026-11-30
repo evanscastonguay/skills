@@ -6,23 +6,23 @@ const SAMPLE = "- [sample](./skills/problem-solving/sample/SKILL.md): a sample s
 
 test("fails when a promoted skill is missing from the Reference section", (t) => {
   const { root, write, addSkill } = makeRepo(t);
-  addSkill("problem-solving", "grill");
+  addSkill("problem-solving", "extra");
   write("README.md", `## Reference\n\n${SAMPLE}`);
   const result = runCheck(root);
   assert.equal(result.status, 1);
-  assert.match(result.stderr, /README\.md ## Reference: missing problem-solving\/grill/);
+  assert.match(result.stderr, /README\.md ## Reference: missing problem-solving\/extra/);
 });
 
 test("a promoted link only in prose outside Reference does not satisfy the rule", (t) => {
   const { root, write, addSkill } = makeRepo(t);
-  addSkill("problem-solving", "grill");
+  addSkill("problem-solving", "extra");
   write(
     "README.md",
-    `## Why These Skills Exist\n\nUse [grill](./skills/problem-solving/grill/SKILL.md).\n\n## Reference\n\n${SAMPLE}`,
+    `## Why These Skills Exist\n\nUse [extra](./skills/problem-solving/extra/SKILL.md).\n\n## Reference\n\n${SAMPLE}`,
   );
   const result = runCheck(root);
   assert.equal(result.status, 1);
-  assert.match(result.stderr, /README\.md ## Reference: missing problem-solving\/grill/);
+  assert.match(result.stderr, /README\.md ## Reference: missing problem-solving\/extra/);
 });
 
 test("promoted links in prose outside Reference are allowed", (t) => {

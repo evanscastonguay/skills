@@ -12,7 +12,7 @@ Code changes follow the process below; research, writing, strategy, or decision 
 
 ## Process
 
-- read the spec, ticket, or plan the user supplied for scope before starting; otherwise follow project instructions and conventions, and read a spec or plan file at the repo root if one exists. Ask only for missing context the change depends on
+- if the user supplied a spec, ticket, plan or other source (a file, a link, or text pasted into the chat), read it for scope before starting; otherwise follow project instructions and conventions, and read a spec or plan file at the repo root if one exists. Ask only for missing context the change depends on
 - clarify the goal and constraints
 - inspect current behavior (read the code before changing it)
 - create a feature branch from the default branch

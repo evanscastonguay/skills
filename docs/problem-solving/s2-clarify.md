@@ -15,7 +15,7 @@ Use it when the request is short, ambiguous or open to more than one reading, an
 | If you are here | Run |
 | --- | --- |
 | A request with a few unclear points | `s2-clarify` |
-| A plan or design with many branching decisions that depend on each other | [s2-grill-me](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s2-grill-me.md) |
+| A plan or design with many branching decisions that depend on each other | [s2-interview](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s2-interview.md) |
 | You do not yet understand the code or material the request is about | [s1-explore](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s1-explore.md) first |
 
 ## Name the ambiguity, then pick
@@ -39,4 +39,4 @@ Since 0.2.0 every step of the six-step method is user-invoked, in both Claude Co
 
 ## Where it fits
 
-`s2-clarify` is the second **chain step**: `s1-explore → s2-clarify → s3-define → s4-solutions → s5-plan → s6-implement`. [s2-grill-me](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s2-grill-me.md) is its heavier alternative for the same step, and [s3-define](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s3-define.md) comes next, because a clear request is what a problem statement is written from. For the whole collection, see [the README reference](https://github.com/evanscastonguay/skills#reference).
+`s2-clarify` is the second **chain step**: `s1-explore → s2-clarify → s3-define → s4-solutions → s5-plan → s6-implement`. [s2-interview](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s2-interview.md) is its heavier alternative for the same step, and [s3-define](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s3-define.md) comes next, because a clear request is what a problem statement is written from. For the whole collection, see [the README reference](https://github.com/evanscastonguay/skills#reference).

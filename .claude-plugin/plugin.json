@@ -12,14 +12,14 @@
   "keywords": [
     "problem-solving",
     "skills",
-    "grilling",
+    "interview",
     "planning",
     "implementation"
   ],
   "skills": [
     "./skills/problem-solving/s1-explore",
     "./skills/problem-solving/s2-clarify",
-    "./skills/problem-solving/s2-grill-me",
+    "./skills/problem-solving/s2-interview",
     "./skills/problem-solving/s3-define",
     "./skills/problem-solving/s4-solutions",
     "./skills/problem-solving/s5-plan",

@@ -14,7 +14,7 @@ Use it when the work will take more than one sitting, more than one session, or 
 
 ## Prerequisites
 
-A place to write the plan. The agent uses the destination you give it, then your project's established plans location, then a markdown file at the repo root, proposing a path if none is given. It reads a spec, ticket or plan you supply (or one at the repo root) as its primary input, so supply the decisions you have already made.
+A place to write the plan. The agent uses the destination you give it, then your project's established plans location, then a markdown file at the repo root, proposing a path if none is given. If you supply a spec, ticket, plan or other source (a file, a link, or text pasted into the chat), it reads that first, otherwise one at the repo root, and treats its decisions as the primary input. None is required, but supplying the decisions you have already made saves questions.
 
 ## A save point you can reload
 

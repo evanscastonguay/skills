@@ -51,7 +51,7 @@ Installing adds skills only; it never edits your global instructions. Each relea
 
 **The Problem**: Asked to fix something, an agent changes code it has not read, for a request it has not understood. The bigger the change, the more it costs to find out later.
 
-**The Fix** is to put understanding before changing, one step at a time: explore what exists ([`/s1-explore`](./skills/problem-solving/s1-explore/SKILL.md)), clear up the request ([`/s2-clarify`](./skills/problem-solving/s2-clarify/SKILL.md), or [`/s2-grill-me`](./skills/problem-solving/s2-grill-me/SKILL.md) for a plan with many branches), and write the problem down with its success criteria ([`/s3-define`](./skills/problem-solving/s3-define/SKILL.md)).
+**The Fix** is to put understanding before changing, one step at a time: explore what exists ([`/s1-explore`](./skills/problem-solving/s1-explore/SKILL.md)), clear up the request ([`/s2-clarify`](./skills/problem-solving/s2-clarify/SKILL.md), or [`/s2-interview`](./skills/problem-solving/s2-interview/SKILL.md) for a plan with many branches), and write the problem down with its success criteria ([`/s3-define`](./skills/problem-solving/s3-define/SKILL.md)).
 
 ### #2: The First Idea Wins
 
@@ -71,13 +71,13 @@ Every skill here is **user-invoked**: it runs only when you type it (e.g. `/s3-d
 
 ### Problem solving
 
-The six-step method, one skill per step, plus a grilling variant of step 2.
+The six-step method, one skill per step, plus an interview variant of step 2.
 
 **User-invoked**
 
 - **[s1-explore](./skills/problem-solving/s1-explore/SKILL.md)**: Step 1 of 6. Understand a codebase or subject before changing anything.
 - **[s2-clarify](./skills/problem-solving/s2-clarify/SKILL.md)**: Step 2 of 6. Ask targeted multiple-choice questions until the request is clear.
-- **[s2-grill-me](./skills/problem-solving/s2-grill-me/SKILL.md)**: Step 2 variant. Question a plan one decision at a time until every decision in it is settled.
+- **[s2-interview](./skills/problem-solving/s2-interview/SKILL.md)**: Step 2 variant. Question a plan one decision at a time until every decision in it is settled.
 - **[s3-define](./skills/problem-solving/s3-define/SKILL.md)**: Step 3 of 6. Write the problem statement, constraints and success criteria.
 - **[s4-solutions](./skills/problem-solving/s4-solutions/SKILL.md)**: Step 4 of 6. Compare three distinct solutions and recommend the simplest effective one.
 - **[s5-plan](./skills/problem-solving/s5-plan/SKILL.md)**: Step 5 of 6. Write a phased plan with scope, risks, tests, checkpoints and a first action.

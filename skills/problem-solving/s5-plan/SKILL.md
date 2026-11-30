@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 First principle: a written plan is a persistent save point the agent (and you) can resume from across sessions.
 
-- read the source the user supplied (spec, ticket, plan, or document) first; otherwise follow project instructions and conventions, and read a spec or plan file at the repo root if one exists, and treat its decisions as the primary input. Ask only for missing context the plan depends on, and name any source you could not check
+- if the user supplied a spec, ticket, plan or other source (a file, a link, or text pasted into the chat), read it first; otherwise follow project instructions and conventions, and read a spec or plan file at the repo root if one exists. Treat its decisions as the primary input. Ask only for missing context the plan depends on, and name any source you could not check
 - read the relevant code to understand what needs to change (for non-code work: the relevant evidence and current drafts)
 - define scope and deliverables (including explicit out-of-scope)
 - lay out phased, testable steps (each phase proves something works)
