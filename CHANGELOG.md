@@ -1,4 +1,4 @@
-# evanscastonguay-skills
+# problem-solving
 
 ## 0.6.0
 

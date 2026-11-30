@@ -8,7 +8,7 @@ It changes nothing. The step ends when you have answered the questions whose ans
 
 ## When to use it
 
-Only you start it, by typing its name (`/s1-explore` in Claude Code); the agent is told never to run it unasked.
+Only you start it, by typing its name: `/s1-explore` in Claude Code, `$problem-solving:s1-explore` in Codex; the agent is told never to run it unasked.
 
 Use it when you are about to change something you (or the agent) have not read yet: an unfamiliar repo, an inherited module, a document set you are about to rewrite. It works the same way without a codebase: point it at research notes, a strategy draft or a decision memo, and it maps purpose, audience, evidence and open questions instead of entry points and call flows. When you already understand the material and the doubt is about what you are being asked to do, use [s2-clarify](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s2-clarify.md) instead.
 
@@ -33,7 +33,7 @@ The questions at the end are the point of the step: not "did I get it right?" bu
 
 **Why doesn't the agent start it on its own any more?**
 
-Since 0.2.0 every step of the six-step method is user-invoked, in both Claude Code and Codex. The steps change what the agent does next (a long read, an interview, a branch), so they run only when you type them. Type `/s1-explore` to start it.
+Since 0.2.0 every step of the six-step method is user-invoked, in both Claude Code and Codex. The steps change what the agent does next (a long read, an interview, a branch), so they run only when you type them.
 
 ## It's working if
 

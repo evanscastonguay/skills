@@ -8,7 +8,7 @@ It never claims a step it did not perform. When a capability is missing (editing
 
 ## When to use it
 
-Only you start it, by typing its name (`/s6-implement` in Claude Code); the agent is told never to run it unasked.
+Only you start it, by typing its name: `/s6-implement` in Claude Code, `$problem-solving:s6-implement` in Codex; the agent is told never to run it unasked.
 
 Use it when you know what to change and want it built, tested and proposed as a pull request. It suits a small, isolated change directly, and a larger one when a plan breaks it into phases. For research, writing, strategy or decision work it runs the same loop with evidence suited to the deliverable (sources opened, acceptance checks, your confirmation) in place of Git and tests. If the work spans several sessions and has no plan yet, run [s5-plan](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s5-plan.md) first.
 
@@ -33,7 +33,7 @@ When a phase or increment is finished, in code or non-code work, the agent ticks
 
 **Why doesn't the agent start it on its own any more?**
 
-Since 0.2.0 every step of the six-step method is user-invoked, in both Claude Code and Codex. This step creates branches, commits and pull requests, so it runs only when you type `/s6-implement`. A "fix this" in passing no longer starts it.
+Since 0.2.0 every step of the six-step method is user-invoked, in both Claude Code and Codex. This step creates branches, commits and pull requests, so it runs only when you type its name. A "fix this" in passing no longer starts it.
 
 ## It's working if
 

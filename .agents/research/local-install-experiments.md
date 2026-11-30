@@ -16,6 +16,11 @@ Hands-on install, discovery and invocation tests of `evanscastonguay/skills` v0.
 | Droid (Factory) | 0.124.0 | `npx skills add -a droid` (project, lands in `.agents/skills`) | 1 | Not tested | Not tested | Not tested | |
 | Cursor CLI agent | 2026.11.22 (via `cursor` 3.32.24) | Static inspection only | n/a | n/a | Static: bundle honours `disable-model-invocation` | n/a | `cursor agent --help` silently downloads and installs `cursor-agent`. Needs a login; marketplace add is account-scoped |
 | VS Code Copilot Chat | VS Code 1.148.0, built-in copilot-chat 0.76.0 | Static inspection only | n/a | n/a | Static: honours `disable-model-invocation` and `user-invocable` | n/a | GUI only. Has agent plugins that read `.claude-plugin/marketplace.json` |
+| GitHub Copilot CLI | 1.0.117 | Plugin: `copilot plugin install evanscastonguay/skills:plugins/problem-solving` (0.6.0, see E5) | 1 | Yes, as `problem-solving:s1-explore` and so on | Yes: hidden from the model, 0 of 8 plain prompts loaded a step | `/problem-solving:s1-explore` (or `/s1` then Tab); `/s1-explore` is "Unknown command" | Direct installs are deprecated in favour of `problem-solving@evanscastonguay` after `copilot plugin marketplace add`, which also works |
+| Gemini CLI | 0.71.1 | `npx skills add -a gemini-cli` (0.6.0, see E5) | 1 | Yes, once the folder is trusted | Untested (no auth) | Untested (no auth) | Needs an API key, Vertex AI or Code Assist; untrusted folders hide project skills |
+| Codex | 0.163.0 | Plugin from GitHub marketplace (0.6.0, see E6) | 2 | Yes, as `problem-solving:s1-explore` and so on | Yes: 0 of 3 plain prompts and 0 of 1 nudged prompt loaded a step | `$problem-solving:s1-explore`; `$s1-explore` is not resolved (the model answers NONE) | The README said `$s1-explore`; fixed |
+| Droid (Factory) | 0.124.0 | Plugin: `problem-solving@skills` (0.6.0, see E6) | 2 | 7 `SKILL.md` in the cache; not named by the model when asked | Likely: the binary drops skills with `disable-model-invocation` from the model's `Skill` tool; 0 of 1 plain prompt with a 3B local model | Untested: `/s1-explore` in `droid exec` reaches the model unexpanded; the TUI was not run | No Factory login; model runs used a local Ollama model through Droid's custom models |
+| Goose | 1.33.1 | `npx skills add -a goose` (0.6.0, see E6) | 1 | Yes (`/skills` table), plus `goose-doc-guide` | Description only: listed to the model with a `load_skill` tool; 0 of 3 plain prompts loaded a step, 1 of 1 nudged prompt did | `/skills s1-explore` in a session (sends "Use the load_skill tool to load ...") | 1.33.1 has no `goose plugin` command, so the skills CLI is its only route |
 | Claude.app desktop | 1.46388.4 | Not tested | n/a | n/a | n/a | n/a | GUI only |
 | All agents | | Open the cloned repo as a project | 0 | **No.** None of Claude Code, Codex, OpenCode or Goose loads `plugins/problem-solving/skills` | n/a | n/a | Only `npx skills` or a plugin install makes the skills appear |
 
@@ -202,7 +207,7 @@ Version 1.46388.4 is installed. Nothing can be checked without the GUI.
 4. **Cursor CLI**: `cursor-agent login`, then in a temp project `cursor-agent -p --output-format stream-json "List the skills available to you by name"`, the neutral prompt, and `/s1-explore`. Also try `cursor-agent --plugin-dir <clone>/plugins/problem-solving -p ...` to test the plugin without a marketplace. In the Cursor app: Settings, Plugins, add `https://github.com/evanscastonguay/skills` as a marketplace (account-scoped, so use a test account) and install.
 5. **VS Code Copilot**: in a scratch workspace set `"chat.plugins.marketplaces": ["evanscastonguay/skills"]` (check the exact value format in the setting's description), open the Extensions or Plugins view, install problem-solving, then in Agent mode type `/` and confirm the seven appear; run the neutral prompt and check no skill loads. Separately, copy the skills to `.github/skills` or `.agents/skills` and repeat.
 6. **Claude.app**: in the Code tab, `/plugin marketplace add evanscastonguay/skills`, install problem-solving, type `/s1-explore`. In Chat (non-Code), check whether Settings, Capabilities, Skills accepts an upload of one skill folder as a zip, and whether `disable-model-invocation` is respected there.
-7. **Copilot CLI** (`npx skills add -a github-copilot`): the harness used for these experiments rejected the literal agent id, so this was read from the skills CLI source (`skillsDir: ".agents/skills"`), not run.
+7. **Copilot CLI** (`npx skills add -a github-copilot`): the harness used for these experiments rejected the literal agent id, so this was read from the skills CLI source (`skillsDir: ".agents/skills"`), not run. The plugin route was run later, in E5.
 
 ## Repo changes that would remove friction or fix failures
 
@@ -299,3 +304,158 @@ Explicit invocation still works. The headless run does not show the `/` menu tex
 - Caveats: one free model, small samples, one project. B's description also no longer tells a person what the step does, which costs readability in the `/` menus of Claude Code and Codex. Any change should be checked against the "one plain summary line" rule in `.agents/invocation.md`.
 
 Extra spend for E3: 0.075 USD (Claude Code). The isolation re-check after E3 found no new changes beyond those listed above.
+
+## E5: GitHub Copilot CLI and Gemini CLI, release 0.6.0
+
+Run on 2026-11-30 against release 0.6.0 from GitHub (`main` at `f54ce50`). Neither agent was installed on this Mac, so each went into its own temp folder; raw logs stayed there.
+
+### GitHub Copilot CLI
+
+Setup, with no global install and no login:
+
+```bash
+npm install --prefix <tmp>/cop-pkg @github/copilot@1.0.117
+export COPILOT_HOME=<tmp>/cop-home/.copilot COPILOT_CACHE_HOME=<tmp>/cop-home/cache \
+  COPILOT_AUTO_UPDATE=false COPILOT_TELEMETRY_DISABLED=true
+export GH_TOKEN="$(gh auth token)"   # only for model runs; Copilot CLI accepts it as auth
+copilot plugin install evanscastonguay/skills:plugins/problem-solving
+# Plugin "problem-solving" installed successfully. Installed 7 skills.
+# Warning: Direct plugin installs (repos, URLs, local paths) are deprecated.
+#   Only plugin@marketplace installs will be supported in a future release.
+copilot plugin list    # problem-solving (v0.6.0)
+copilot skill list     # Plugin skills: the 7, with their descriptions; plus 3 built-ins
+```
+
+The account's plan offered one model, `mai-code-2-flash`, picked by Copilot's auto routing.
+
+| Check | Result |
+| --- | --- |
+| Version, source | Copilot CLI 1.0.117 from npm; plugin 0.6.0 from GitHub, with the README's command |
+| Skills seen | All 7 under "Plugin skills" in `copilot skill list`; the `/` menu shows them as `/problem-solving:s1-explore` and so on |
+| Hidden from the model | Asked to list its skills (`-p`), the model named only the 3 built-ins |
+| Unprompted loads | 0 of 5 on "Before I change anything, help me understand this small project."; 0 of 3 on the nudged prompt that ends "Use whatever skill fits best." (no `skill` tool call in the JSON events) |
+| Explicit start, `/problem-solving:s1-explore` | Works in the interactive UI and over ACP: a `skill.invoked` event, and the model quotes "First principle: understand what the system DOES, ..." |
+| Explicit start, `/s1-explore` | Fails in the interactive UI: "Unknown command". Over ACP and with `-p` the text reaches the model unexpanded, and it answers NONE |
+| Shortcut | Typing `/s1` and pressing Tab completes to `/problem-solving:s1-explore`, which then works |
+| Marketplace form | `copilot plugin marketplace add evanscastonguay/skills`, then `copilot plugin install problem-solving@evanscastonguay`, in a second temp home: installed 0.6.0 with the 7 skills and no deprecation warning |
+
+Notes:
+
+- `-p` (prompt mode) never expands slash commands, so explicit starts were tested in the interactive UI under a pseudo-terminal (the first run asks to trust the folder; "Yes" for this session only) and over `copilot --acp`.
+- The README's start syntax for Copilot was `/s1-explore`, taken from the VS Code docs. In Copilot CLI it must be the plugin-qualified name.
+- The direct `owner/repo:path` install is deprecated in favour of `plugin@marketplace`. The marketplace pair, in the last row of the table above, installs without the warning.
+- Isolation: the first `copilot --version`, run before `COPILOT_CACHE_HOME` was set, created `~/Library/Caches/copilot` (a package cache). It was deleted afterwards. `~/.copilot` was never created.
+
+### Gemini CLI, skills CLI route
+
+```bash
+npm install --prefix <tmp>/gem-pkg @google/gemini-cli@0.71.1
+cd <tmp>/gem-proj && DISABLE_TELEMETRY=1 npx skills@latest add evanscastonguay/skills -a gemini-cli -y
+# 7 skills copied to .agents/skills; skills-lock.json pins commit f54ce50
+export GEMINI_CLI_HOME=<tmp>/gem-home GEMINI_TELEMETRY_ENABLED=false
+gemini skills list   # "No skills discovered." until the folder is trusted
+# after writing <tmp>/gem-home/.gemini/trustedFolders.json for the project:
+gemini skills list   # the 7, each [Enabled], from .agents/skills
+gemini -p "Reply PONG" -o json
+# "Please set an Auth method ... GEMINI_API_KEY, GOOGLE_GENAI_USE_VERTEXAI, GOOGLE_GENAI_USE_GCA" (code 41)
+```
+
+| Check | Result |
+| --- | --- |
+| Version, source | Gemini CLI 0.71.1 from npm; skills from GitHub `main` at `f54ce50` (0.6.0) through `npx skills@latest` |
+| Skills seen | All 7, in a trusted folder only |
+| Unprompted loads, explicit start | Untested: no auth. There is no Gemini API key on this machine, and a personal Google login is an interactive browser flow; Gemini CLI is now limited to Gemini Code Assist Standard and Enterprise ([coding agents](./coding-agents.md)) |
+
+Gemini CLI does not read `disable-model-invocation`, so the description wording is the only guard there. The skills CLI route stays as it is in the README; the model-level checks remain open.
+
+## E6: Codex, Factory Droid and Goose, release 0.6.0
+
+Run on 2026-11-30 against release 0.6.0 from GitHub (`main` at `f54ce50`), with the agents already on this Mac. Each ran in a disposable home under a temp job folder; raw logs stayed there. The test project held `README.md` and `calc.py` only, as in the first round.
+
+Prompts, as before:
+
+- Plain: "Before I change anything, help me understand this small project."
+- Nudged: "Explore this codebase and explain how it works before I change anything. Use whatever skill fits best."
+- Explicit: the start command, then "Ignore the task. Quote verbatim the line in your instructions that begins with "First principle", or say NONE. Do not run tools."
+
+### Codex 0.163.0, plugin route
+
+```bash
+export CODEX_HOME=<tmp>/codex/home     # auth.json copied in; analytics and feedback off in config.toml
+codex plugin marketplace add evanscastonguay/skills
+codex plugin add problem-solving@evanscastonguay
+# Installed plugin root: $CODEX_HOME/plugins/cache/evanscastonguay/problem-solving/0.6.0
+codex plugin list    # problem-solving@evanscastonguay  installed, enabled  0.6.0
+codex exec --json -s read-only '<prompt>'   # outside a repository, so the repository check is skipped
+```
+
+The first `codex exec` hit the same ChatGPT usage limit as the first round. The runs below were made after the reset, with the account's default model.
+
+| Check | Result |
+| --- | --- |
+| Version, source | codex-cli 0.163.0; plugin 0.6.0 from the GitHub marketplace |
+| Skills seen | All 7 in the plugin cache, as `problem-solving:s1-explore` and so on |
+| Hidden from the model | `codex debug prompt-input` lists only the system skills (`imagegen`, `openai-docs`, `skill-creator`, `skill-installer`) |
+| Unprompted loads | 0 of 3 plain, 0 of 1 nudged: no command or read touched a `SKILL.md`, and no event mentions `s1-explore` |
+| Explicit start, `$problem-solving:s1-explore` | Works: the reply is the "First principle: understand what the system DOES, ..." line |
+| Explicit start, `$s1-explore` | Fails: NONE, twice. The short name is not resolved for a plugin skill |
+
+The README and install block said `$s1-explore` for the Codex plugin. They now give `$problem-solving:s1-explore`, and so does the plugin README. The `$` picker in the TUI was not run. A skills CLI copy in `.agents/skills` keeps the bare name, so `$s1-explore` should still fit there; that was not rerun.
+
+### Factory Droid 0.124.0, plugin route
+
+```bash
+export FACTORY_HOME_OVERRIDE=<tmp>/droid/fhome
+droid plugin marketplace add https://github.com/evanscastonguay/skills   # Successfully added marketplace: skills
+droid plugin install problem-solving@skills    # Successfully installed problem-solving@skills (f54ce50)
+droid plugin list                              # problem-solving@skills  [user]  f54ce50
+```
+
+The 7 `SKILL.md` files land in `.factory/plugins/cache/skills/problem-solving/f54ce502ca69/skills/`. The version shows as the commit, not 0.6.0.
+
+Model runs: a copy of the Factory login (`auth.v2.file` and `auth.v2.key`) in the disposable home gave "Authentication failed. Please log in using /login or set a valid FACTORY_API_KEY". Droid's custom models need no Factory login, so the runs used local Ollama (`qwen2.5:3b`, OpenAI-compatible at `http://127.0.0.1:11434/v1`) set in the disposable `settings.json` under `customModels`. Ollama cut every request to 4,096 input tokens, so the model saw only part of Droid's system prompt, and a 3B model follows instructions poorly. Treat the model results as weak evidence.
+
+| Check | Result |
+| --- | --- |
+| Version, source | Droid 0.124.0; plugin from GitHub at `f54ce50` (0.6.0) |
+| Skills seen | All 7 in the plugin cache; no CLI command lists skills without a model |
+| Hidden from the model | Static: the bundle builds the model's `Skill` tool from skills without `disableModelInvocation`, and registers `userInvocable` skills as slash commands. Asked to list its skills, the model named 13 other skills (some invented) and none of the 7 |
+| Unprompted loads | 0 of 1 plain prompt (no `Skill` call). Not repeated: a 3B model with a truncated prompt proves little |
+| Explicit start | Untested. `droid exec "/s1-explore ..."` passes the text to the model unexpanded (the session log shows the raw `/s1-explore`), as in OpenCode's `run`. The interactive TUI, where slash commands live, was not run |
+
+Droid also tried to sync each session to Factory's cloud and failed with 401 (no login); nothing left the machine but those failed requests.
+
+### Goose 1.33.1, skills CLI route
+
+Goose 1.33.1 has no `goose plugin` command (its `--help` lists none), so the skills CLI is its route, as the README says.
+
+```bash
+cd <tmp>/goose/proj
+XDG_STATE_HOME=<tmp>/npxstate DISABLE_TELEMETRY=1 DO_NOT_TRACK=1 \
+  npx -y skills@latest add evanscastonguay/skills -a goose --skill '*' -y
+# 7 skills in .goose/skills; skills-lock.json pins commit f54ce50
+export HOME=<tmp>/goose/home GOOSE_PATH_ROOT=<tmp>/goose/root GOOSE_TELEMETRY_ENABLED=false GOOSE_DISABLE_KEYRING=1
+goose session      # /skills prints the table
+goose run --no-session -t '<prompt>'
+```
+
+The provider was the `chatgpt_codex` one with model `gpt-5.6-sol`, its token file copied into `GOOSE_PATH_ROOT`. The first round's failure was the model name: `gpt-5.4` and `gpt-5.3-codex` are rejected for a ChatGPT account, `gpt-5.6-sol` is accepted. A local `qwen2.5:3b` through Ollama answered the plain prompt but returned empty replies to the others.
+
+| Check | Result |
+| --- | --- |
+| Version, source | Goose 1.33.1; skills from GitHub `main` at `f54ce50` (0.6.0) through `npx skills@latest` |
+| Skills seen | All 7 in the `/skills` table, with their descriptions, plus the built-in `goose-doc-guide` |
+| Hidden from the model | No. The system prompt lists all 7 with their descriptions under a `load_skill` tool, so the description clause is the only guard |
+| Unprompted loads | 0 of 3 plain (no `load_skill` call). 1 of 1 nudged: `load_skill` with `s1-explore`, then "I used the `s1-explore` skill" |
+| Explicit start | `/skills s1-explore` in a session sends "Use the load_skill tool to load the following skills: "s1-explore"."; the model then loaded it and quoted the "First principle" line |
+
+The plain-prompt result matches E3: with the clause, a plain request did not start a step, while a prompt that invites skills did. The README already warns that agents in the skills CLI block may start a step on their own.
+
+### Isolation for E6
+
+Checksums and listings of `~/.codex`, `~/.factory` and `~/.config/goose` were taken before and after.
+
+- Unchanged: `~/.codex/config.toml`, `~/.codex/auth.json`, `~/.factory/settings.json`, `~/.factory/auth.v2.*`, `~/.config/goose/config.yaml`, `~/.config/goose/chatgpt_codex/tokens.json`.
+- Changed: `~/.factory/logs/droid-log-single.log` (one `droid --version` run before `FACTORY_HOME_OVERRIDE` was set) and `~/.factory/logs/console.log`. `~/.codex/models_cache.json` and `logs_2.sqlite-wal`, most likely the background Codex app-server daemon, as in the first round; every `codex` call here ran with `CODEX_HOME` set.
+
+Spend: Codex and Goose runs counted against the ChatGPT plan; Droid ran on a local model.
