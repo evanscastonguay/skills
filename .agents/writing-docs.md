@@ -1,22 +1,28 @@
 # Writing docs pages
 
-Every skill in a promoted group (today only `problem-solving/`) has a human-facing **docs page** at `docs/<group>/<skill-name>.md`. The docs tree mirrors those group folders under `skills/`. There is no website: the page is read on GitHub. The page is not the skill and not a copy of `SKILL.md`. Skills in `misc/`, `in-progress/` and `deprecated/` get no page.
+Each promoted skill has a page at `docs/<group>/<skill-name>.md`, read on GitHub. The page complements the skill rather than repeating `SKILL.md`: it helps a person remember the skill exists, recognise the moment to type it, and place it within the method. Every skill here is user-invoked, so the person, not the agent, has to remember to reach for it.
 
-Every skill here is **user-invoked**: the agent never fires them for you, so _you_ are the index that has to remember they exist and when to reach for them. That memory is **cognitive load**. A docs page relieves it: it orients one reader around one skill so they can hold it in their head, know when to reach for it, and see where it sits in the collection.
+## When to touch a page
 
-Act whenever a promoted skill is added, renamed, or has its behaviour changed: create or re-sync its docs page. A rename moves the file too (`docs/<group>/<old>.md` to `docs/<group>/<new>.md`), and a skill that moves between groups moves its page to the matching folder. A skill moving out of a promoted group loses its page; one moving in gains a page. A promoted skill that is removed outright keeps its page as an **archived** page: leave the body as it was and open it with a blockquote notice (`> **Archived.** ...`) naming the version it was removed in and any replacement, so links to it keep resolving. An archived page stays in its original folder even after its group is removed, so its link keeps working.
+| Change to the skill | Page |
+| --- | --- |
+| Added | Write it |
+| Behaviour changed | Re-sync it in the same change |
+| Renamed or moved to another group | Move the file to `docs/<group>/<new-name>.md` |
+| Removed, or moved out of a promoted group | Delete it |
 
-**Every link is absolute.** A link to another skill's page points at `https://github.com/evanscastonguay/skills/blob/main/docs/<group>/<name>.md`; a link into the repo points at its full `https://github.com/evanscastonguay/skills/...` URL. Pages are read on GitHub, in forks, and in installed plugin copies, and a relative path breaks in the last of these.
+## Rules for every page
 
-The page opens with an H1 naming the skill (`# s3-define`), because GitHub shows the file as is.
+- It opens with an H1 naming the skill (`# s3-define`).
+- **Links are absolute** (`https://github.com/evanscastonguay/skills/blob/main/docs/<group>/<name>.md`), because a relative path breaks in an installed plugin copy.
+- **No install commands.** The README holds them, copied from [the install block](./install-block.md); a second copy drifts.
+- Explain why the skill works the way it does; never restate its steps or templates.
+- Use the skill's own words and the terms in [`GLOSSARY.md`](../GLOSSARY.md). Name no author.
+- Put any choice between options in a table or a list, so the reader can find their row.
 
-## Page structure
+## Template
 
-Fill the template below, keeping its order. The **fixed frame** (`## What it does`, `## When to reach for it`, `## Where it fits`) appears on every page. `## Prerequisites`, the free-form middle, `## Common questions` and `## It's working if` carry only what this skill needs; delete the rest.
-
-`Common questions` and `It's working if` are where the page stops summarising the skill and starts answering the reader's own situation. Each has a bar to clear, below.
-
-**A page carries no install commands.** Install wording lives in the README, copied from [the install block](./install-block.md). A page that writes its own copy drifts from it.
+Keep this order. Delete an optional section rather than padding it.
 
 <page-template>
 
@@ -24,71 +30,37 @@ Fill the template below, keeping its order. The **fixed frame** (`## What it doe
 
 ## What it does
 
-One or two plain-language paragraphs. Lead with the skill's one-sentence job, then state the **defining constraint**: the single fact that makes this skill behave differently from the obvious default (for `s4-solutions`: it always gives three genuinely distinct options before recommending one). Write it as a plain declarative sentence, never a labelled aside like "The key thing:". This line is the most valuable on the page; never omit it.
+The skill's job in one sentence, then the **defining constraint**: the one thing it does differently from the obvious default (for `s4-solutions`: it always gives three genuinely distinct options before recommending one). Write it as a plain sentence. Never omit it.
 
-## When to reach for it
+## When to use it
 
-Two beats, both effectively always present:
-
-- **Invocation mode.** A user-invoked skill: "You invoke this by typing `/<name>`, and the agent won't reach for it on its own." A model-invoked skill: "Type `/<name>`, or the agent reaches for it automatically when a task fits."
-- **Trigger boundary.** "Reach for this when …". Where the skill is confusable with a sibling, add the other half: "for <X> instead, use [<sibling>](https://github.com/evanscastonguay/skills/blob/main/docs/<group>/<sibling>.md)."
+First say who can start it. User-invoked: "Only you can start it, by typing `/<name>`; the agent never runs it unasked." Model-invoked: "Type `/<name>`, or let the agent start it when a task calls for it." Then "Use it when …", and where a sibling could be confused with it, "for <X> instead, use [<sibling>](<absolute link>)."
 
 ## Prerequisites
 
-Optional: include only when the skill needs something in place to work, and omit the heading otherwise. Covers a **workspace it writes into** (`s5-plan` writes the plan file), **prior work** it reads (`s6-implement` reads a spec, ticket or plan), or **tooling** (`s6-implement` needs a Git repository and a way to run the tests). A stateless skill that runs anywhere has no prerequisites.
+Optional. What must already exist: a file it writes into or reads (`s6-implement` reads a spec, ticket or plan), or tooling (`s6-implement` needs a Git repository and a way to run the tests).
 
-## <free-form middle>
+## <the skill's leading idea>
 
-One to three short sections, in the skill's _own vocabulary_, that make it click: the loop it runs, the artifact it produces, the fork it makes, the one anti-pattern it kills. There is no prescribed heading.
-
-The single non-negotiable: **surface the skill's leading word** (_red-green_, _save point_, _small change, fast feedback_). The reader learns what the skill _is_, and the word they will later think with to _reach for_ it.
+One to three short sections that explain how the skill thinks, each headed with a term the skill itself uses: its cycle, its output, or the error it guards against. Name the **leading word** the reader will think with (_save point_, _small change, fast feedback_).
 
 ## Common questions
 
-The questions readers really ask about this skill, each in bold with the answer beneath it. No sub-headings.
-
-**Real questions only.** Hunt for them before you write any:
-
-- **This repo's issues.** `gh issue list --repo evanscastonguay/skills --search "<skill-name>" --state all`.
-- **`CHANGELOG.md`.** Anything renamed, moved, or behaviourally changed raises a "where did it go?" that the page has to answer.
-- **The talks.** [evanscastonguay/talks](https://github.com/evanscastonguay/talks) holds the talk and training guides where the method was taught; questions raised there count.
-
-Write only questions the hunt found. A skill nobody has asked about has no `## Common questions` section; a thin skill does not get padded to match a rich one. Order them by how often each comes up, sharpest first, and say the unflattering thing where it is true.
+Optional. Only questions people actually asked, found in this repo's issues (`gh issue list --repo evanscastonguay/skills --search "<name>" --state all`), in `CHANGELOG.md` (a rename or behaviour change raises "where did it go?"), or in the [talks](https://github.com/evanscastonguay/talks). Each question in bold, the answer below, most frequent first.
 
 ## It's working if
 
-A few bullets naming what the reader sees when the skill is doing its job, each checkable without opening `SKILL.md`: a signal in their own work or in the trace in front of them. Omit the heading where the tells stay vague.
+Optional. A few bullets the reader can check in their own session without opening `SKILL.md`.
 
 ## Where it fits
 
-Always present, in a sentence or two:
-
-- **Role.** A **chain step** (`s1-explore → s2-clarify → s3-define → s4-solutions → s5-plan → s6-implement`) or a **step variant** that stands in for one step (`s2-grill-me` for step 2).
-- **Neighbours.** The one or two siblings that matter, each with a because-clause, linked absolutely.
-- **The map.** Point to [the README reference](https://github.com/evanscastonguay/skills#reference), so this page stays a node and never redraws the whole collection.
+Its role, a **Chain step** in `s1-explore → s2-clarify → s3-define → s4-solutions → s5-plan → s6-implement` or a **Step variant** standing in for one step; the one or two neighbours that matter, each with a reason; and a link to [the README reference](https://github.com/evanscastonguay/skills#reference) for the whole method.
 
 </page-template>
 
-## Conventions
-
-- Explain the **why**, not the process. The page orients; it never reproduces the `SKILL.md` steps or templates.
-- **Never name the author.** State the substance as a plain claim about the skill. Quoting a _user_ stays fine and stays anonymous ("one user reported …").
-- Use the skill's **leading words** so the page and the skill speak one language, and use the terms in [`GLOSSARY.md`](../GLOSSARY.md) where one exists.
-- **Branches go in a table or a list, never in a paragraph.** Where the page presents a choice, the reader scans for the one row that matches their situation.
-- Keep the page itself low-load: no spare headings, no restated links.
-
 ## Done when
 
-- The page exists at `docs/<group>/<name>.md`, and no stale page survives a rename or group move.
-- The page writes no install command of its own.
-- `## What it does` states the defining constraint, as plain prose.
-- The page names no author and quotes no author.
-- `## When to reach for it` states invocation mode and the trigger boundary.
-- `## Where it fits` names the role and links to the README reference.
-- A prerequisite is stated where one exists, and the section is absent where none does.
-- The middle surfaces the leading word.
-- Every multi-way branch is a table or a list.
-- The hunt for real questions ran (issues, changelog, talks), and `## Common questions` holds only what it found, or is absent.
-- Every `## It's working if` bullet is checkable without opening `SKILL.md`.
-- The sections appear in the template's order.
-- Every link is absolute, and every one resolves.
+- The page is at the right path, and no stale page is left after a rename, move or removal.
+- `What it does` states the defining constraint, and `When to use it` states who can start it and when to use it.
+- The leading word appears, `Where it fits` links the README reference, and every link is absolute and resolves.
+- Optional sections are present only when they have real content.

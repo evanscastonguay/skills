@@ -6,13 +6,13 @@
 
 Its questions are multiple-choice. The agent has to name the ambiguity and lay out the readings it sees, and you pick one. That is faster to answer than an open question, and it exposes the agent's interpretation before it acts on it.
 
-## When to reach for it
+## When to use it
 
-You invoke this by typing `/s2-clarify`, and the agent won't reach for it on its own.
+Only you can start it, by typing `/s2-clarify`; the agent never runs it unasked.
 
-Reach for this when the request is short, ambiguous or open to more than one reading, and a wrong guess would waste the work that follows. Pick between the two step-2 skills by the size of what is unclear:
+Use it when the request is short, ambiguous or open to more than one reading, and a wrong guess would waste the work that follows. Pick between the two step-2 skills by the size of what is unclear:
 
-| Your situation | Where to go |
+| If you are here | Run |
 | --- | --- |
 | A request with a few unclear points | `s2-clarify` |
 | A plan or design with many branching decisions that depend on each other | [s2-grill-me](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s2-grill-me.md) |

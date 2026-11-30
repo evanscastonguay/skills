@@ -4,7 +4,7 @@ description: "Step 3 of 6: write the problem statement, constraints and success 
 disable-model-invocation: true
 ---
 
-# Step 3 — Define
+# Step 3: Define
 
 - state the problem in one sentence
 - explain why it matters (impact)

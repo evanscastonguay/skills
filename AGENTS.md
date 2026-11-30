@@ -1,53 +1,58 @@
-`CLAUDE.md` is a symlink to this file, so Claude Code and Codex read the same rules. Edit `AGENTS.md`; keep `CLAUDE.md` a symlink, because a regular `CLAUDE.md` at the plugin root fails strict validation ([ADR 0001](./.agents/adr/0001-the-reference-repository-is-the-structural-default.md)).
+# Maintaining this repository
 
-When a structural choice is unclear, do what [mattpocock/skills](https://github.com/mattpocock/skills) (the **Reference repository**) does. Copy its structure and patterns, never its skill content. ADR 0001 records why, and every place this repo departs from it.
+Edit this file only. `CLAUDE.md` is a symlink to it, so Claude Code and Codex share one set of rules, and it must stay a symlink: a plain `CLAUDE.md` at the plugin root fails `claude plugin validate --strict` ([ADR 0001](./.agents/adr/0001-a-self-contained-problem-solving-collection.md)).
 
-Skills are organized into group folders under `skills/`:
+## What belongs here
 
-- `problem-solving/`: the six-step method (s1 to s6) and s2-grill-me
-- `misc/`: kept around but rarely used, not promoted
-- `in-progress/`: public on purpose, feedback wanted, not shipped in the plugin
-- `deprecated/`: no longer used
+The six-step problem-solving method and its step variants, nothing else. Each shipped skill stands alone: it never names another collection and never needs another skill installed. A general-purpose skill goes in some other repository.
 
-Create `misc/`, `in-progress/` or `deprecated/` only when the first skill moves into it. A skill's helper files stay beside its `SKILL.md`.
+## Layout
 
-`problem-solving/` is the only **promoted** group: the plugin ships exactly its skills.
+| Folder under `skills/` | Holds | Ships in the plugin |
+| --- | --- | --- |
+| `problem-solving/` | the six steps (s1 to s6) and their step variants, such as s2-grill-me | yes, the only promoted group |
+| `misc/` | old skills, seldom used | no |
+| `in-progress/` | drafts published for feedback | no |
+| `deprecated/` | retired skills awaiting deletion | no |
 
-Each group folder, including `misc/` and `in-progress/`, has a `README.md` that lists every skill in the group with a one-line description, the skill name linked to its `SKILL.md`. Each skill entry in the top-level `README.md` also links the skill name to its `SKILL.md`. The promoted groups' `README.md`s and the top-level `README.md` group entries into **User-invoked** and **Model-invoked**; non-promoted group `README.md`s use a flat list.
+Make one of the last three folders only when a skill first needs it. Files a skill uses sit next to its `SKILL.md`.
 
-Promoted skills have a human-facing docs page at `docs/<group>/<skill-name>.md`. When you add, rename, or change the behaviour of a promoted skill, create or re-sync its docs page following [.agents/writing-docs.md](./.agents/writing-docs.md). Skills in `misc/`, `in-progress/` and `deprecated/` get **no** docs page.
+Every group folder carries a `README.md` with one line per skill, its name linked to the `SKILL.md`. The top-level `README.md` lists the promoted skills under `## Reference` in the same form. Lists of promoted skills are headed **User-invoked** and **Model-invoked**; other groups use a plain list.
 
-`npm run check-sync` enforces the rules below, and none of the rules above:
+## Docs pages
 
-- Promoted set: every promoted skill, and no other, is in the `## Reference` section of the top-level `README.md`, its group `README.md`, `.claude-plugin/plugin.json`'s `skills` array, and `docs/<group>/`. A page whose skill was removed outright stays if it opens, after its H1, with a `> **Archived.**` notice.
-- Non-promoted skills (`misc/`, `in-progress/`, `deprecated/`) are linked nowhere in the top-level `README.md` and are not in `plugin.json`.
-- Invocation pairing: every skill has `agents/openai.yaml`, and its invocation is declared the same way in both files (see below).
-- `CLAUDE.md` is a symlink to `AGENTS.md`.
+A promoted skill has a page at `docs/<group>/<skill-name>.md`, written to [.agents/writing-docs.md](./.agents/writing-docs.md). Update the page in the same change that adds, renames or alters the skill. Delete it with the skill.
 
-Every `SKILL.md` is either user-invoked (`disable-model-invocation: true` plus `policy.allow_implicit_invocation: false` in `agents/openai.yaml`, reachable only by the human) or model-invoked (model- or user-reachable). See [.agents/invocation.md](./.agents/invocation.md).
+## Invocation
 
-Install commands are copied verbatim from [.agents/install-block.md](./.agents/install-block.md). `.claude-plugin/marketplace.json` is the repo's own marketplace, and every plugin route installs from it. Run `claude plugin validate . --strict` after touching either manifest.
+A skill is user-invoked (only the person can start it) or model-invoked (the agent may start it too). User-invoked means two flags that always travel together: `disable-model-invocation: true` in `SKILL.md` and `policy.allow_implicit_invocation: false` in `agents/openai.yaml`. Details in [.agents/invocation.md](./.agents/invocation.md).
 
-To (re)link every skill outside `deprecated/` and `misc/` into the local harness skill directories (`~/.claude/skills`, `~/.agents/skills`), run `scripts/link-skills.sh`. Each entry is a symlink into this repo, so a `git pull` keeps installed skills current; re-run the script after adding, removing, or renaming a skill.
+## Checks
 
-No em-dashes in new prose (`SKILL.md` files, docs, `README.md`, ADRs, changesets, code comments). Where a sentence reaches for one, rewrite it with a comma, colon, period, parentheses, or a conjunction, whichever the sentence actually wants; never do a blind character substitution.
+`npm run check` verifies, and CI runs it on every push and PR:
 
-Every skill that dispatches a subagent says to start it with a fresh context window. Some harnesses (Codex, for one) fork the parent conversation by default, and a fork inherits the parent's context, which is what the subagent was meant to escape.
+- each `SKILL.md`, wherever it sits under `skills/`, parses as YAML frontmatter with a non-empty `name` and `description`;
+- the promoted skills, and only they, appear in `README.md`'s `## Reference`, their group `README.md`, the `skills` array of `.claude-plugin/plugin.json`, and `docs/<group>/`;
+- skills outside promoted groups are not linked from `README.md` and not in `plugin.json`;
+- each skill has `agents/openai.yaml`, with the same invocation as its `SKILL.md`;
+- `CLAUDE.md` links to `AGENTS.md`, and `plugin.json` carries the version in `package.json`.
 
-ADRs live in `.agents/adr/`, numbered in order. Record a new decision there; never start a second ADR folder. A **Verification record** names its install source, and only a **Managed install** from the GitHub marketplace counts as evidence of what users receive: a local-folder install copies uncommitted files.
+`npm test` runs the tests of the check itself; CI runs them too.
 
-This repo ships only the problem-solving method ([ADR 0003](./.agents/adr/0003-narrow-to-the-problem-solving-method.md)). A general-purpose skill does not belong here: use the Reference repository's plugin as a tool while working on this repo, and keep private skills outside it.
+## Releases and installs
 
-Public, MIT. Never commit employer or client identifiers, internal hosts, ticket keys, or third-party transcripts.
+Add a changeset (`npx changeset`) to any change a user would notice. The Release workflow collects pending changesets into a "chore: version skills" PR, and merging that PR tags the version.
 
-## Agent skills
+The install instructions in `README.md` come word for word from [.agents/install-block.md](./.agents/install-block.md). This repo is its own marketplace (`.claude-plugin/marketplace.json`) for every plugin install. After editing either manifest, run `claude plugin validate . --strict`.
 
-These pages configure the Reference repository's plugin (its issue and triage skills) for work on this repo. They were written by its `setup-matt-pocock-skills`.
+For local work, `scripts/link-skills.sh` symlinks every skill except those in `deprecated/` and `misc/` into `~/.claude/skills` and `~/.agents/skills`. Pulling the repo then updates them; run the script again whenever a skill is added, renamed or removed.
 
-### Issue tracker
+## Writing
 
-GitHub Issues in `evanscastonguay/skills`. See `docs/agents/issue-tracker.md`.
+- Do not use em-dashes in new prose: skills, docs, READMEs, ADRs, changesets and code comments. Restructure the sentence instead of swapping in another character.
+- A skill that starts a subagent tells it to begin with a fresh context, since some harnesses fork the whole conversation into it otherwise.
+- Record each new decision as the next numbered ADR in `.agents/adr/`. A **Verification record** names the client, version and install source checked; only an install from the GitHub marketplace proves what users get, because a local-folder install also copies uncommitted files.
 
-### Triage labels
+## Public repository
 
-Canonical names, unchanged. See `docs/agents/triage-labels.md`.
+MIT licensed. Never commit employer or client names, internal hosts, ticket keys or other people's transcripts. Issues go to GitHub Issues on `evanscastonguay/skills`.

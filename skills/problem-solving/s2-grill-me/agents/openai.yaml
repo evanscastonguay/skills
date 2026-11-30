@@ -1,5 +1,5 @@
 interface:
   display_name: "S2 Grill Me"
-  short_description: "Settle a plan through relentless interview"
+  short_description: "Settle a plan one decision at a time"
 policy:
   allow_implicit_invocation: false

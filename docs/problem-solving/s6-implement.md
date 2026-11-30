@@ -6,11 +6,11 @@
 
 It never claims a step it did not perform. When a capability is missing (editing, running tests, pushing, opening the pull request), it completes every step it can, then gives a patch or exact instructions for the rest and names each step that did not run. A proposed command or an expected result is not evidence that something ran.
 
-## When to reach for it
+## When to use it
 
-You invoke this by typing `/s6-implement`, and the agent won't reach for it on its own.
+Only you can start it, by typing `/s6-implement`; the agent never runs it unasked.
 
-Reach for this when you know what to change and want it built, tested and proposed as a pull request. It suits a small, isolated change directly, and a larger one when a plan breaks it into phases. For research, writing, strategy or decision work it runs the same loop with evidence suited to the deliverable (sources opened, acceptance checks, your confirmation) in place of Git and tests. If the work spans several sessions and has no plan yet, run [s5-plan](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s5-plan.md) first.
+Use it when you know what to change and want it built, tested and proposed as a pull request. It suits a small, isolated change directly, and a larger one when a plan breaks it into phases. For research, writing, strategy or decision work it runs the same loop with evidence suited to the deliverable (sources opened, acceptance checks, your confirmation) in place of Git and tests. If the work spans several sessions and has no plan yet, run [s5-plan](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s5-plan.md) first.
 
 ## Prerequisites
 
@@ -25,7 +25,7 @@ The leading idea is **small change, fast feedback**: reduce uncertainty one step
 | Any change | The mandatory inline self-review: the diff touches only the intended files, the test run happened and was green, the change matches the spec, each success criterion has evidence |
 | Load-bearing change | Also one adversarial reviewer, before the pull request, looking for broken edge cases, untested behaviour and scope creep |
 
-Test-first work is one failing test, the smallest change that passes it, then the next behaviour, so red and green are observed test results rather than claims. When a `tdd` skill is installed (for example from [mattpocock/skills](https://github.com/mattpocock/skills)), this skill calls it for the testing standards; without one, it runs the same loop on its own. After a review asks for changes, it applies them, pushes once, and stops instead of looping on its own.
+Test-first work is one failing test, the smallest change that passes it, a tidy-up while the tests stay green, then the next behaviour, so red and green are observed test results rather than claims. The skill runs this loop itself and needs no other skill installed. After a review asks for changes, it applies them, pushes once, and stops instead of looping on its own.
 
 ## Common questions
 

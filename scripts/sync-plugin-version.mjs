@@ -1,41 +1,29 @@
 #!/usr/bin/env node
-// Copies package.json's version into .claude-plugin/plugin.json.
-// Runs as part of `npm run version`, immediately after `changeset version`.
-// With --check it changes nothing and exits 1 if the two versions differ.
-
+// Installed plugins only update when .claude-plugin/plugin.json's version moves,
+// and Changesets only bumps package.json. `npm run version` calls this after
+// `changeset version` to carry the new version across.
+// With `--check` nothing is written; a mismatch exits with status 1.
 import { readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
 
-const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
-const pluginPath = join(repo, ".claude-plugin", "plugin.json");
+const pluginFile = new URL("../.claude-plugin/plugin.json", import.meta.url);
+const target = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
+const text = readFileSync(pluginFile, "utf8");
+const current = JSON.parse(text).version;
 
-const { version } = JSON.parse(readFileSync(join(repo, "package.json"), "utf8"));
-const source = readFileSync(pluginPath, "utf8");
-const plugin = JSON.parse(source);
-
-if (plugin.version === version) {
-  console.log(`plugin.json version is ${version} (already in sync)`);
-  process.exit(0);
-}
-
-if (process.argv.includes("--check")) {
+if (current === target) {
+  console.log(`plugin.json version is ${target} (already in sync)`);
+} else if (process.argv.includes("--check")) {
   console.error(
-    `plugin.json version is ${plugin.version}, package.json is ${version}. Run \`node scripts/sync-plugin-version.mjs\`.`,
+    `plugin.json says ${current} but package.json says ${target}; run \`node scripts/sync-plugin-version.mjs\`.`,
   );
-  process.exit(1);
+  process.exitCode = 1;
+} else {
+  // Swap only the version string, so the manifest's layout stays as written.
+  const updated = text.replace(/("version"\s*:\s*)"[^"]*"/, (_, key) => `${key}"${target}"`);
+  if (JSON.parse(updated).version !== target) {
+    console.error("plugin.json has no top-level version string to update.");
+    process.exit(1);
+  }
+  writeFileSync(pluginFile, updated);
+  console.log(`plugin.json version ${current} -> ${target}`);
 }
-
-// Rewrite only the version line, to keep the key order and the formatting.
-const updated = source.replace(
-  /("version"\s*:\s*")[^"]*(")/,
-  `$1${version}$2`,
-);
-
-if (JSON.parse(updated).version !== version) {
-  console.error(`Could not find a version field to replace in ${pluginPath}.`);
-  process.exit(1);
-}
-
-writeFileSync(pluginPath, updated);
-console.log(`plugin.json version ${plugin.version} -> ${version}`);

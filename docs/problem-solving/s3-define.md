@@ -6,11 +6,11 @@
 
 It describes the problem, not a solution. The statement says what is wrong and how you will know it is fixed; choosing how to fix it is left to the next step. The success criteria are the part everything after this step is measured against.
 
-## When to reach for it
+## When to use it
 
-You invoke this by typing `/s3-define`, and the agent won't reach for it on its own.
+Only you can start it, by typing `/s3-define`; the agent never runs it unasked.
 
-Reach for this when the request is clear but "done" is not: when two people could finish the work and disagree about whether it succeeded, or when the request arrived as a solution ("add caching") and the underlying problem has not been said out loud. If the request itself is still ambiguous, use [s2-clarify](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s2-clarify.md) first.
+Use it when the request is clear but "done" is not: when two people could finish the work and disagree about whether it succeeded, or when the request arrived as a solution ("add caching") and the underlying problem has not been said out loud. If the request itself is still ambiguous, use [s2-clarify](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s2-clarify.md) first.
 
 ## Define the win
 

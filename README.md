@@ -6,7 +6,7 @@ Each skill is one folder with a `SKILL.md` and the files it needs. The six steps
 
 ## Installation
 
-A plugin is a read-only bundle you update with one command. The [skills CLI](https://github.com/vercel-labs/skills) copies editable files into your project, and you update them by hand. Pick one per agent, because installing both gives you every skill twice.
+Choose one route per agent, never both, or every skill shows up twice. The plugin is a bundle you cannot edit, refreshed with a single command. The [skills CLI](https://github.com/vercel-labs/skills) instead places copies in your project that you are free to change and must refresh yourself.
 
 <details>
 <summary><strong>Claude Code</strong></summary>
@@ -33,13 +33,13 @@ To update, run `codex plugin marketplace upgrade evanscastonguay`.
 </details>
 
 <details>
-<summary><strong>Any other agent, or editable files</strong> (manual updates)</summary>
+<summary><strong>Other agents, or copies you can edit</strong> (you refresh them yourself)</summary>
 
 ```bash
 npx skills@latest add evanscastonguay/skills -a <agent>  # cursor, codex, claude-code; omit -a to choose
 ```
 
-To update, run `npx skills@latest update`, and re-run `add` to pick up new skills. An update overwrites local edits, so commit them first.
+Updating with `npx skills@latest update` replaces your copies, so commit any local edits beforehand; skills added to this repo later arrive only when you run `add` again.
 
 </details>
 
@@ -63,7 +63,7 @@ Installing adds skills only; it never edits your global instructions. Each relea
 
 **The Problem**: A large change with no feedback fails in ways nobody can trace.
 
-**The Fix**: [`/s6-implement`](./skills/problem-solving/s6-implement/SKILL.md) makes small changes with fast feedback, test-first, where red and green are observed test results. It uses a `tdd` skill when you have one installed.
+**The Fix**: [`/s6-implement`](./skills/problem-solving/s6-implement/SKILL.md) makes small changes with fast feedback, test-first, where red and green are observed test results.
 
 ## Reference
 
@@ -71,13 +71,13 @@ Every skill here is **user-invoked**: it runs only when you type it (e.g. `/s3-d
 
 ### Problem solving
 
-The six-step method, one skill per step, plus a grilling interview for step 2.
+The six-step method, one skill per step, plus a grilling variant of step 2.
 
 **User-invoked**
 
 - **[s1-explore](./skills/problem-solving/s1-explore/SKILL.md)**: Step 1 of 6. Understand a codebase or subject before changing anything.
 - **[s2-clarify](./skills/problem-solving/s2-clarify/SKILL.md)**: Step 2 of 6. Ask targeted multiple-choice questions until the request is clear.
-- **[s2-grill-me](./skills/problem-solving/s2-grill-me/SKILL.md)**: A relentless interview about a plan or design until every branch of the decision is settled.
+- **[s2-grill-me](./skills/problem-solving/s2-grill-me/SKILL.md)**: Step 2 variant. Question a plan one decision at a time until every decision in it is settled.
 - **[s3-define](./skills/problem-solving/s3-define/SKILL.md)**: Step 3 of 6. Write the problem statement, constraints and success criteria.
 - **[s4-solutions](./skills/problem-solving/s4-solutions/SKILL.md)**: Step 4 of 6. Compare three distinct solutions and recommend the simplest effective one.
 - **[s5-plan](./skills/problem-solving/s5-plan/SKILL.md)**: Step 5 of 6. Write a phased plan with scope, risks, tests, checkpoints and a first action.
@@ -89,4 +89,4 @@ The talk, training guides and French presentation that teach this method live in
 
 ## License
 
-MIT, see [LICENSE](./LICENSE). `s2-grill-me` is adapted from [mattpocock/skills](https://github.com/mattpocock/skills); see [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
+MIT, see [LICENSE](./LICENSE).

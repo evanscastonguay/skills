@@ -4,9 +4,9 @@ description: "Step 1 of 6: understand a codebase or subject before changing anyt
 disable-model-invocation: true
 ---
 
-# Step 1 — Explore
+# Step 1: Explore
 
-First principle: understand what the system DOES, how it WORKS, and why it EXISTS — before changing anything.
+First principle: understand what the system DOES, how it WORKS, and why it EXISTS, before changing anything.
 
 Start from the source the user supplied, then existing project instructions and conventions; ask only for a necessary source that is missing. Report what you inspected and keep observed facts apart from assumptions: a source you could not open is a stated limit, not evidence.
 

@@ -6,11 +6,11 @@
 
 It changes nothing. The step ends when you confirm the agent's understanding is right, and only then does any change begin. Along the way it keeps what it observed apart from what it assumed, and a source it could not open is reported as a limit, never as evidence.
 
-## When to reach for it
+## When to use it
 
-You invoke this by typing `/s1-explore`, and the agent won't reach for it on its own.
+Only you can start it, by typing `/s1-explore`; the agent never runs it unasked.
 
-Reach for this when you are about to change something you (or the agent) have not read yet: an unfamiliar repo, an inherited module, a document set you are about to rewrite. It works the same way without a codebase: point it at research notes, a strategy draft or a decision memo, and it maps purpose, audience, evidence and open questions instead of entry points and call flows. When you already understand the material and the doubt is about what you are being asked to do, use [s2-clarify](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s2-clarify.md) instead.
+Use it when you are about to change something you (or the agent) have not read yet: an unfamiliar repo, an inherited module, a document set you are about to rewrite. It works the same way without a codebase: point it at research notes, a strategy draft or a decision memo, and it maps purpose, audience, evidence and open questions instead of entry points and call flows. When you already understand the material and the doubt is about what you are being asked to do, use [s2-clarify](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s2-clarify.md) instead.
 
 ## Scout before you move
 

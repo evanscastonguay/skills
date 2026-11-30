@@ -23,7 +23,7 @@ for (const folder of NON_PROMOTED) {
     const { root, write } = repoWithSkillIn(t, folder);
     write(
       ".claude-plugin/plugin.json",
-      JSON.stringify({ name: "fixture", skills: ["./skills/engineering/tdd", `./skills/${folder}/draft`] }, null, 2),
+      JSON.stringify({ name: "fixture", skills: ["./skills/problem-solving/sample", `./skills/${folder}/draft`] }, null, 2),
     );
     const result = runCheck(root);
     assert.equal(result.status, 1);
