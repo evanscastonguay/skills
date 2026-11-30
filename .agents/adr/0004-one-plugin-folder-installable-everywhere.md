@@ -26,4 +26,13 @@ Installed from the GitHub marketplace at branch `install-everywhere` (commit `da
 - **One-command install**: `claude plugin install problem-solving --marketplace evanscastonguay/skills` installed the 7 skills from `main` on Claude Code 2.1.332 (E1 in [experiments](../research/local-install-experiments.md)).
 - **Description wording**: OpenCode 1.18.9 with `opencode/big-pickle`, E3 in [experiments](../research/local-install-experiments.md): an instruction-only rewrite gave 0 of 5 unprompted loads on a plain prompt, against 5 of 5 before. The final wording (summary line plus the clause) was not measured: the maintainer waived that test on 2026-11-30, since OpenCode is not a target agent. It is an assumption, not a verified result.
 
+## Verification record: the 0.6.0 release, 2026-11-30
+
+Installed from the default GitHub marketplace (`main` at `f54ce50`, tag v0.6.0), each in a disposable config.
+
+- **GitHub release v0.6.0**: 15 zips attached by the Release workflow (the plugin zip and two per step). The downloaded `s1-explore.zip` holds `s1-explore/SKILL.md` with only `name` and `description` in its frontmatter; the plugin zip has 18 entries.
+- **Claude Code 2.1.332**: `claude plugin install problem-solving --marketplace evanscastonguay/skills` installed 0.6.0 with the 7 skills and no package files.
+- **codex-cli 0.163.0** (`codex plugin marketplace add evanscastonguay/skills`): one `problem-solving@evanscastonguay` row; 0.6.0 installed with the 7 skills.
+- **skills CLI** (`npx skills@latest add evanscastonguay/skills --list`, telemetry off): exactly the 7 skills.
+
 Not yet run: the Claude apps, Cursor editor, VS Code Copilot, ChatGPT and other chat apps, which need the maintainer's accounts (`scripts/account-tests.sh`). The README marks those routes with `†` until they pass.
