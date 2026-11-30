@@ -37,13 +37,13 @@ Customize > Plugins > From GitHub Repository, enter `evanscastonguay/skills`. St
 </details>
 
 <details>
-<summary><strong>GitHub Copilot</strong>: CLI and VS Code †</summary>
+<summary><strong>GitHub Copilot</strong>: CLI and VS Code</summary>
 
 ```bash
 copilot plugin install evanscastonguay/skills:plugins/problem-solving
 ```
 
-In VS Code, run **Chat: Install Plugin from Source** and enter `evanscastonguay/skills`. Start a step with `/s1-explore`.
+In the CLI, start a step with `/problem-solving:s1-explore`, or type `/s1` and press Tab. In VS Code †, run **Chat: Install Plugin from Source**, enter `evanscastonguay/skills`, then start a step with `/s1-explore`.
 
 </details>
 

@@ -36,3 +36,10 @@ Installed from the default GitHub marketplace (`main` at `f54ce50`, tag v0.6.0),
 - **skills CLI** (`npx skills@latest add evanscastonguay/skills --list`, telemetry off): exactly the 7 skills.
 
 Not yet run: the Claude apps, Cursor editor, VS Code Copilot, ChatGPT and other chat apps, which need the maintainer's accounts (`scripts/account-tests.sh`). The README marks those routes with `†` until they pass.
+
+## Verification record: GitHub Copilot CLI and Gemini CLI, 2026-11-30
+
+Release 0.6.0 from GitHub (`main` at `f54ce50`), each agent installed from npm into a temp folder with a disposable config (E4 in [experiments](../research/local-install-experiments.md)).
+
+- **GitHub Copilot CLI 1.0.117**, the README command `copilot plugin install evanscastonguay/skills:plugins/problem-solving`: 0.6.0 installed with the 7 skills, listed under "Plugin skills" and hidden from the model. No step loaded on 8 plain prompts. A step starts with `/problem-solving:s1-explore` (or `/s1` and Tab); `/s1-explore` is an unknown command there, so the README now gives the qualified name for the CLI and keeps `†` on the VS Code part only. The CLI warns that direct installs are deprecated; the marketplace pair (`copilot plugin marketplace add evanscastonguay/skills`, then `copilot plugin install problem-solving@evanscastonguay`) also installed 0.6.0 with the 7 skills.
+- **Gemini CLI 0.71.1**, skills CLI route (`npx skills@latest add evanscastonguay/skills -a gemini-cli`): `gemini skills list` shows the 7 once the folder is trusted. Model runs untested: Gemini CLI needs an API key, Vertex AI or Gemini Code Assist, and none was available without an interactive login.

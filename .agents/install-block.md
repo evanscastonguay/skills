@@ -18,8 +18,9 @@ A plugin reinstalls only when `version` in its manifests changes. `npm run versi
 | Claude Code, one command | 2.1.332, GitHub marketplace, 2026-11-30 (E1 in [experiments](./research/local-install-experiments.md)) | Not by default: auto-update is off for third-party marketplaces until turned on in `/plugin` |
 | Codex plugin | 0.163.0, GitHub marketplace, 2026-11-30 | Not tested: `codex plugin marketplace upgrade evanscastonguay` moved 0.1.0 to 0.1.1 |
 | Factory Droid plugin | 0.124.0, GitHub marketplace, 2026-11-30 (marketplace is named `skills`) | Not tested |
+| Copilot CLI plugin | 1.0.117, the README command, 2026-11-30 (E4 in [experiments](./research/local-install-experiments.md)); start with `/problem-solving:s1-explore` | Not tested |
 | Skills CLI | OpenCode 1.18.9, Goose 1.33.1, Claude Code, Cursor (2026-11-28) | No. `npx skills@latest update` refreshes copies; new skills need another `add` |
-| Claude apps, Cursor editor, Copilot, ChatGPT, upload zips | Not yet: vendor docs only ([web chats](./research/web-chats.md), [coding agents](./research/coding-agents.md)) | Plugins from a marketplace: per the vendor. Zips: no |
+| Claude apps, Cursor editor, VS Code Copilot, ChatGPT, upload zips | Not yet: vendor docs only ([web chats](./research/web-chats.md), [coding agents](./research/coding-agents.md)) | Plugins from a marketplace: per the vendor. Zips: no |
 
 ## Claude Code
 
@@ -64,13 +65,13 @@ Customize > Plugins > From GitHub Repository, enter `evanscastonguay/skills`. St
 </details>
 
 <details>
-<summary><strong>GitHub Copilot</strong>: CLI and VS Code †</summary>
+<summary><strong>GitHub Copilot</strong>: CLI and VS Code</summary>
 
 ```bash
 copilot plugin install evanscastonguay/skills:plugins/problem-solving
 ```
 
-In VS Code, run **Chat: Install Plugin from Source** and enter `evanscastonguay/skills`. Start a step with `/s1-explore`.
+In the CLI, start a step with `/problem-solving:s1-explore`, or type `/s1` and press Tab. In VS Code †, run **Chat: Install Plugin from Source**, enter `evanscastonguay/skills`, then start a step with `/s1-explore`.
 
 </details>
 
