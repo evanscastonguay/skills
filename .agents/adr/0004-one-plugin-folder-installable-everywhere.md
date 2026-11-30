@@ -1,0 +1,29 @@
+# One plugin folder, installable everywhere
+
+From 0.6.0 the same `plugins/problem-solving/` folder serves every agent and chat app we can reach, with Claude Code first. Research and experiments are in [research/](../research/).
+
+- **Two manifests in one folder.** `.claude-plugin/plugin.json` stays the one Claude Code reads and the one we edit. Beside it, a portable `plugin.json` in the Agent Plugins 1.0 format, which Codex prefers and Cursor, VS Code Copilot, Kiro, Devin and Goose read. `scripts/sync-manifests.mjs` copies the identity fields across; only its `extensions` are written by hand. The OpenAI directory listing lives there, under `extensions["com.openai"].interface`, so it is versioned with the plugin rather than typed into a portal on each upload.
+- **Two marketplaces at the root.** `.claude-plugin/marketplace.json` (Claude Code, Codex, Copilot, Droid, Junie, the skills CLI) and `.cursor-plugin/marketplace.json` (the Cursor editor), same entry, checked by `npm run check`.
+- **Invocation in words as well as flags.** About half the agents, and ChatGPT, read neither `disable-model-invocation` nor `allow_implicit_invocation`. Each user-invoked description therefore ends "Load only when the user names <name>; never pick it from the task alone." The flags stay for the agents that honour them.
+- **Bare sibling names.** Skill text says `s2-clarify`, not `/s2-clarify`: Claude Code starts skills with `/`, Codex with `$`, ChatGPT with `@`. OpenAI's submission guide also asks for provider-neutral wording.
+- **Upload zips on every release.** Apps without a marketplace route install by upload, in two layouts: Claude and Gemini want the skill folder inside the zip, Microsoft Copilot and Perplexity want `SKILL.md` at the root. claude.ai rejects any frontmatter key outside the Agent Skills spec, so single-skill zips carry only spec fields. `npm run assets` builds them; the Release workflow attaches them.
+- **Droid keeps its own name.** Droid names a marketplace after the repository, so its install is `problem-solving@skills`. Renaming our marketplace to fit would break every Claude Code install; the README gives Droid its own line.
+
+## Considered options
+
+- **Let OpenAI's portal convert the Claude manifest and type the listing there.** Rejected once the experiments showed the portable manifest is safe: it would keep the listing outside version control and need retyping on each upload.
+- **A `.codex-plugin/plugin.json` overlay instead of the portable manifest.** Rejected: it serves only OpenAI, while the portable file also opens Cursor, VS Code, Kiro and Goose.
+- **Strip `disable-model-invocation` from the plugin.** Rejected: Claude Code, Cursor, Copilot and Qwen honour it. Only the single-skill zips drop it.
+- **Rewrite descriptions as instructions only** ("Load only when..." with no summary). Rejected: it blocked unprompted loads equally in OpenCode but loses the line people read in the `/` menu.
+
+## Verification record: the branch install, 2026-11-30
+
+Installed from the GitHub marketplace at branch `install-everywhere` (commit `daec3be`, version 0.5.0 before the release PR), each in a disposable config.
+
+- **Claude Code 2.1.332** (`claude plugin marketplace add evanscastonguay/skills@install-everywhere`, then install): 7 skills with the new descriptions; the portable `plugin.json` installs alongside without effect. `claude plugin validate plugins/problem-solving --profile directory --strict` and `claude plugin validate . --strict` report nothing.
+- **codex-cli 0.163.0** (`--ref install-everywhere`): one `problem-solving@evanscastonguay` row despite two marketplace files; 7 skills installed.
+- **skills CLI** (`npx skills@latest add <branch URL> --list`, telemetry off): exactly the 7 skills.
+- **One-command install**: `claude plugin install problem-solving --marketplace evanscastonguay/skills` installed the 7 skills from `main` on Claude Code 2.1.332 (E1 in [experiments](../research/local-install-experiments.md)).
+- **Description wording**: OpenCode 1.18.9 with `opencode/big-pickle`, E3 in [experiments](../research/local-install-experiments.md): an instruction-only rewrite gave 0 of 5 unprompted loads on a plain prompt, against 5 of 5 before. The final wording (summary line plus the clause) was not measured: the maintainer waived that test on 2026-11-30, since OpenCode is not a target agent. It is an assumption, not a verified result.
+
+Not yet run: the Claude apps, Cursor editor, VS Code Copilot, ChatGPT and other chat apps, which need the maintainer's accounts (`scripts/account-tests.sh`). The README marks those routes with `†` until they pass.

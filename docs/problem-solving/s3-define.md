@@ -8,7 +8,7 @@ It describes the problem, not a solution. The statement says what is wrong and h
 
 ## When to use it
 
-Only you can start it, by typing `/s3-define`; the agent never runs it unasked.
+Only you start it, by typing its name (`/s3-define` in Claude Code); the agent is told never to run it unasked.
 
 Use it when the request is clear but "done" is not: when two people could finish the work and disagree about whether it succeeded, or when the request arrived as a solution ("add caching") and the underlying problem has not been said out loud. If the request itself is still ambiguous, use [s2-clarify](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s2-clarify.md) first.
 

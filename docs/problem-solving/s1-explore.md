@@ -8,7 +8,7 @@ It changes nothing. The step ends when you have answered the questions whose ans
 
 ## When to use it
 
-Only you can start it, by typing `/s1-explore`; the agent never runs it unasked.
+Only you start it, by typing its name (`/s1-explore` in Claude Code); the agent is told never to run it unasked.
 
 Use it when you are about to change something you (or the agent) have not read yet: an unfamiliar repo, an inherited module, a document set you are about to rewrite. It works the same way without a codebase: point it at research notes, a strategy draft or a decision memo, and it maps purpose, audience, evidence and open questions instead of entry points and call flows. When you already understand the material and the doubt is about what you are being asked to do, use [s2-clarify](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s2-clarify.md) instead.
 

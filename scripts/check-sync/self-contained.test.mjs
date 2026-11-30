@@ -5,12 +5,21 @@ import { makeRepo, runCheck, skillMd } from "./repo.mjs";
 // Writes body into the sample skill's SKILL.md, keeping its frontmatter valid.
 const withBody = (write, body) => write("plugins/problem-solving/skills/sample/SKILL.md", skillMd("sample").replace("Body.", body));
 
-test("a slash reference to a skill in this collection passes", (t) => {
+test("a bare reference to a skill in this collection passes", (t) => {
   const { root, write, addSkill } = makeRepo(t);
   addSkill("problem-solving", "other");
-  withBody(write, "Run `/other` next, or /sample again.");
+  withBody(write, "Next: `other`, or sample again.");
   const result = runCheck(root);
   assert.equal(result.status, 0, result.stderr);
+});
+
+test("fails on a slash reference to a skill in this collection, asking for the bare name", (t) => {
+  const { root, write, addSkill } = makeRepo(t);
+  addSkill("problem-solving", "other");
+  withBody(write, "Next: `/other`.");
+  const result = runCheck(root);
+  assert.equal(result.status, 1);
+  assert.ok(result.stderr.includes("write other without the slash"), result.stderr);
 });
 
 test("fails on a slash reference to a skill outside this collection", (t) => {
@@ -55,7 +64,7 @@ test("paths, anchors and and/or are not slash references", (t) => {
 test("skills outside promoted groups are not scanned", (t) => {
   const { root, write, addSkill } = makeRepo(t);
   addSkill("in-progress", "draft");
-  write("skills/in-progress/draft/SKILL.md", skillMd("draft").replace("Body.", "Run /to-spec first."));
+  write("skills/in-progress/draft/SKILL.md", skillMd("draft", { internal: true }).replace("Body.", "Run /to-spec first."));
   const result = runCheck(root);
   assert.equal(result.status, 0, result.stderr);
 });
@@ -97,11 +106,12 @@ test("checks every quoted name in a Skill tool call", (t) => {
   assert.doesNotMatch(result.stderr, /calls the Skill tool with sample/);
 });
 
-test("a namespaced slash reference to this plugin passes", (t) => {
+test("fails on a namespaced slash reference to this plugin, asking for the bare name", (t) => {
   const { root, write } = makeRepo(t);
   withBody(write, "Run /problem-solving:sample again.");
   const result = runCheck(root);
-  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.status, 1);
+  assert.ok(result.stderr.includes("write sample without the slash"), result.stderr);
 });
 
 test("a bare one-word root path is reported, a deeper root path is not", (t) => {

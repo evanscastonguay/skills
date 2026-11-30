@@ -8,7 +8,7 @@ Its questions come in one numbered batch, multiple-choice, each with the agent's
 
 ## When to use it
 
-Only you can start it, by typing `/s2-clarify`; the agent never runs it unasked.
+Only you start it, by typing its name (`/s2-clarify` in Claude Code); the agent is told never to run it unasked.
 
 Use it when the request is short, ambiguous or open to more than one reading, and a wrong guess would waste the work that follows. Pick between the two step-2 skills by the size of what is unclear:
 

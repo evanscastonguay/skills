@@ -14,8 +14,12 @@ const PROMOTED = JSON.parse(readFileSync(new URL("../../package.json", import.me
 export const repoRoot = fileURLToPath(new URL("../..", import.meta.url));
 
 // The SKILL.md and agents/openai.yaml of a skill that passes the invocation rule.
-export const skillMd = (name, { userInvoked = false } = {}) =>
-  `---\nname: ${name}\ndescription: ${name}.\n${userInvoked ? "disable-model-invocation: true\n" : ""}---\n\nBody.\n`;
+// A user-invoked skill's description carries the "Load only when" clause; an
+// internal one (any skill outside a plugin) hides itself from the skills CLI.
+export const skillMd = (name, { userInvoked = false, internal = false } = {}) =>
+  `---\nname: ${name}\ndescription: "${name}.${userInvoked ? ` Load only when the user names ${name}; never pick it from the task alone.` : ""}"\n${
+    userInvoked ? "disable-model-invocation: true\n" : ""
+  }${internal ? "metadata:\n  internal: true\n" : ""}---\n\nBody.\n`;
 export const openaiYaml = (name, { userInvoked = false } = {}) =>
   `interface:\n  display_name: "${name}"\n${userInvoked ? "policy:\n  allow_implicit_invocation: false\n" : ""}`;
 
@@ -39,11 +43,30 @@ export const pngHeader = (width, height) => {
 export const PLUGIN = "plugins/problem-solving";
 export const MANIFEST = `${PLUGIN}/.claude-plugin/plugin.json`;
 export const ICON = `${PLUGIN}/.claude-plugin/icon.png`;
+export const PORTABLE = `${PLUGIN}/plugin.json`;
+export const MARKETPLACES = [".claude-plugin/marketplace.json", ".cursor-plugin/marketplace.json"];
+
+// A portable Agent Plugins manifest with a minimal valid OpenAI listing.
+export const portableManifest = (name) => ({
+  $schema: "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  name,
+  extensions: {
+    "com.openai": {
+      interface: {
+        displayName: "Fixture",
+        shortDescription: "A fixture plugin",
+        longDescription: "A fixture plugin for the sync check.",
+        developerName: "Fixture",
+        logo: "./.claude-plugin/icon.png",
+      },
+    },
+  },
+});
 
 // Builds, in a temp dir removed after test t, a minimal repo tree that passes
 // the sync check: one promoted skill (problem-solving/sample) in the plugin
-// folder plugins/problem-solving, with its manifest, icon and README, a root
-// marketplace pointing at it, and CLAUDE.md linking to AGENTS.md. Returns the
+// folder plugins/problem-solving, with its two manifests, icon and README, the
+// Claude and Cursor marketplaces pointing at it, and CLAUDE.md linking to AGENTS.md. Returns the
 // root path, a write(path, content) helper and addSkill(group, name,
 // { userInvoked }). addSkill writes a valid skill and, for a promoted group,
 // rewrites plugin.json, the marketplace, the README Reference section, the
@@ -60,7 +83,7 @@ export function makeRepo(t, { prefix = "check-sync-" } = {}) {
   const promoted = [];
   const addSkill = (group, name, options = {}) => {
     const dir = skillPath(group, name);
-    write(`${dir}/SKILL.md`, skillMd(name, options));
+    write(`${dir}/SKILL.md`, skillMd(name, { internal: !PROMOTED.includes(group), ...options }));
     write(`${dir}/agents/openai.yaml`, openaiYaml(name, options));
     if (!PROMOTED.includes(group)) return;
     promoted.push([group, name]);
@@ -72,12 +95,12 @@ export function makeRepo(t, { prefix = "check-sync-" } = {}) {
         JSON.stringify({ name: g, skills: names.map((n) => `./skills/${n}`) }, null, 2),
       );
       write(`plugins/${g}/.claude-plugin/icon.png`, pngHeader(1024, 1024));
+      write(`plugins/${g}/plugin.json`, JSON.stringify(portableManifest(g), null, 2));
       write(`plugins/${g}/README.md`, names.map((n) => `- [${n}](./skills/${n}/SKILL.md): ${n}.\n`).join(""));
     }
-    write(
-      ".claude-plugin/marketplace.json",
-      JSON.stringify({ name: "fixture", plugins: groups.map((g) => ({ name: g, source: `./plugins/${g}` })) }, null, 2),
-    );
+    for (const marketplace of MARKETPLACES) {
+      write(marketplace, JSON.stringify({ name: "fixture", plugins: groups.map((g) => ({ name: g, source: `./plugins/${g}` })) }, null, 2));
+    }
     write(
       "README.md",
       `## Reference\n\n${promoted.map(([g, n]) => `- [${n}](./${skillPath(g, n)}/SKILL.md): ${n}.\n`).join("")}`,

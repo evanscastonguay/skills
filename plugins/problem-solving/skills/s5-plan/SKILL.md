@@ -1,6 +1,6 @@
 ---
 name: s5-plan
-description: "Step 5 of 6: write a phased plan with scope, risks, tests, checkpoints and a first action."
+description: "Step 5 of 6: write a phased plan with scope, risks, tests, checkpoints and a first action. Load only when the user names s5-plan; never pick it from the task alone."
 disable-model-invocation: true
 ---
 
@@ -19,4 +19,4 @@ First principle: the plan file is the one file the method writes, so a later ses
 - state the first concrete action
 - write the plan file to the supplied destination or the project's established plans location; otherwise to a markdown file at the repo root (propose a path if none is given), and give its path. Without file writing, give the complete plan in chat labelled **Unsaved**: it becomes a plan file only once someone stores it
 
-Done when the plan file holds the problem statement, success criteria, the chosen solution and phases sized for one session. Next: `/s6-implement`, one phase at a time.
+Done when the plan file holds the problem statement, success criteria, the chosen solution and phases sized for one session. Next: `s6-implement`, one phase at a time.

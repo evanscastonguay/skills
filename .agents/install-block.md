@@ -1,67 +1,124 @@
 # The install block
 
-The README's install section is copied from the blocks below, word for word, and so is any install line in a changeset. Change the wording here first, then copy it out.
+The README's install section is copied from the blocks below, word for word, and so is any install line in a changeset. Change the wording here first, then copy it out; `npm run check` fails until the README matches. A block marked `optional` is for other texts and need not appear in the README.
 
-How the routes are presented:
+How the routes are presented ([ADR 0004](./adr/0004-one-plugin-folder-installable-everywhere.md)):
 
-- Plugins first: Claude Code and Codex install from this repo's own marketplace (`.claude-plugin/marketplace.json`). The collection is not in any official marketplace.
-- The skills CLI comes last, marked as refreshed by hand, for other agents and for people who want copies they can change.
+- Claude Code first, as one command, open; every other route folded in a `<details>` block so the section stays short.
+- A plugin route wherever the agent has one; the skills CLI for every other agent and for people who want copies they can edit; release zips for apps that install by upload.
+- Each block says how to start a step there, since agents differ (`/`, `$`, `@`).
+- A route not yet run against this repo carries `†`, explained once under the list. Remove the mark when a **Verification record** exists for it.
 - Say how each route updates, only as tested. Never promise "instant".
-- The two routes are exclusive: a plugin is a read-only bundle, the skills CLI writes files you own, and installing both gives every skill twice. Always say "pick one".
+- One route per agent: a plugin and a skills CLI copy together give every skill twice. Always say "pick one".
 
-A plugin reinstalls only when `version` in `plugin.json` changes. `npm run version` copies it from `package.json` in the "chore: version skills" PR, so users get a release when that PR merges.
+A plugin reinstalls only when `version` in its manifests changes. `npm run version` copies it from `package.json` in the "chore: version skills" PR, so users get a release when that PR merges.
 
-| Agent | Route | Updates itself? |
+| Route | Verified | Updates itself? |
 | --- | --- | --- |
-| Claude Code | `@evanscastonguay` marketplace | Not by default: auto-update is off for third-party marketplaces until you turn it on in `/plugin` |
-| Codex | `@evanscastonguay` marketplace | Not tested: `codex plugin marketplace upgrade evanscastonguay` moved 0.1.0 to 0.1.1 |
-| Everyone else | skills CLI | No. `npx skills@latest update` refreshes your copies; new skills need another `add` |
-
-Sources: the lifecycle test of 2026-11-28 (recorded in [ADR 0001](./adr/0001-a-self-contained-problem-solving-collection.md)); [Claude Code docs, Install plugins](https://code.claude.com/docs/en/plugins/install.md) for the auto-update default. Copilot, VS Code and Gemini CLI have not been run against this repo, so they stay on the skills CLI.
+| Claude Code, one command | 2.1.332, GitHub marketplace, 2026-11-30 (E1 in [experiments](./research/local-install-experiments.md)) | Not by default: auto-update is off for third-party marketplaces until turned on in `/plugin` |
+| Codex plugin | 0.163.0, GitHub marketplace, 2026-11-30 | Not tested: `codex plugin marketplace upgrade evanscastonguay` moved 0.1.0 to 0.1.1 |
+| Factory Droid plugin | 0.124.0, GitHub marketplace, 2026-11-30 (marketplace is named `skills`) | Not tested |
+| Skills CLI | OpenCode 1.18.9, Goose 1.33.1, Claude Code, Cursor (2026-11-28) | No. `npx skills@latest update` refreshes copies; new skills need another `add` |
+| Claude apps, Cursor editor, Copilot, ChatGPT, upload zips | Not yet: vendor docs only ([web chats](./research/web-chats.md), [coding agents](./research/coding-agents.md)) | Plugins from a marketplace: per the vendor. Zips: no |
 
 ## Claude Code
 
 <copy-to-readme id="claude-code">
 
 ```bash
-claude plugin marketplace add evanscastonguay/skills
-claude plugin install problem-solving@evanscastonguay
+claude plugin install problem-solving --marketplace evanscastonguay/skills
 ```
 
-To update, run `claude plugin marketplace update evanscastonguay`, then `claude plugin update problem-solving@evanscastonguay`, or turn on auto-update for the marketplace in `/plugin`.
+Start a step with `/s1-explore`. To update: `claude plugin marketplace update evanscastonguay`, then `claude plugin update problem-solving@evanscastonguay`, or turn on auto-update for the marketplace in `/plugin`.
 
 </copy-to-readme>
 
-## Codex
+## Other routes
 
-<copy-to-readme id="codex">
+<copy-to-readme id="other-routes">
+
+<details>
+<summary><strong>Claude apps</strong>: claude.ai, desktop, Cowork †</summary>
+
+Customize > Plugins > Add > Add marketplace, enter `evanscastonguay/skills`, then install `problem-solving`. Start a step with `/s1-explore`.
+
+</details>
+
+<details>
+<summary><strong>Codex</strong></summary>
 
 ```bash
 codex plugin marketplace add evanscastonguay/skills
 codex plugin add problem-solving@evanscastonguay
 ```
 
-To update, run `codex plugin marketplace upgrade evanscastonguay`.
+Start a step with `$s1-explore`. To update: `codex plugin marketplace upgrade evanscastonguay`.
 
-</copy-to-readme>
+</details>
 
-## Other agents, or copies you can edit (skills CLI)
+<details>
+<summary><strong>Cursor</strong> †</summary>
 
-`-a` preselects the agent. Cursor (`-a cursor`) was run on 2026-11-28. The CLI copies each skill folder flat into the project, so the group folders do not matter to it.
+Customize > Plugins > From GitHub Repository, enter `evanscastonguay/skills`. Start a step with `/s1-explore`.
 
-<copy-to-readme id="other-agents">
+</details>
+
+<details>
+<summary><strong>GitHub Copilot</strong>: CLI and VS Code †</summary>
 
 ```bash
-npx skills@latest add evanscastonguay/skills -a <agent>  # cursor, codex, claude-code; omit -a to choose
+copilot plugin install evanscastonguay/skills:plugins/problem-solving
 ```
 
-Updating with `npx skills@latest update` replaces your copies, so commit any local edits beforehand; skills added to this repo later arrive only when you run `add` again.
+In VS Code, run **Chat: Install Plugin from Source** and enter `evanscastonguay/skills`. Start a step with `/s1-explore`.
+
+</details>
+
+<details>
+<summary><strong>Factory Droid</strong></summary>
+
+```bash
+droid plugin marketplace add https://github.com/evanscastonguay/skills
+droid plugin install problem-solving@skills
+```
+
+Droid names the marketplace after the repository, hence `@skills`.
+
+</details>
+
+<details>
+<summary><strong>Any other agent</strong>: OpenCode, Goose, Gemini CLI, Kiro, Amp and more</summary>
+
+```bash
+npx skills@latest add evanscastonguay/skills -a <agent>   # omit -a to choose
+```
+
+This copies the skills into your project, where you may edit them. `npx skills@latest update` replaces the copies, so commit local edits first; skills added here later arrive only with another `add`. Some of these agents ignore the "only when asked" setting and may start a step on their own; turn automatic use off per skill where the agent allows it.
+
+</details>
+
+<details>
+<summary><strong>ChatGPT and other chat apps</strong>: upload a zip †</summary>
+
+Download from the [latest release](https://github.com/evanscastonguay/skills/releases/latest):
+
+- **ChatGPT**: `problem-solving-<version>.zip`, uploaded under Plugins. Start a step with `@s1-explore`.
+- **claude.ai skills, Gemini**: one `<skill>.zip` per step, for example `s1-explore.zip`.
+- **Microsoft Copilot, Perplexity**: one `<skill>-root.zip` per step.
+
+Uploaded copies do not update; download the new zips after a release.
+
+</details>
+
+† Follows the vendor's documentation; not yet run against this repository.
+
+Pick one route per agent: a plugin plus a skills CLI copy shows every step twice. If you installed an earlier copy (in `~/.claude/skills`, `~/.agents/skills`, `~/.codex/skills` or `~/.cursor/skills`), delete it.
 
 </copy-to-readme>
 
 Where a text names just one skill, give the commands for that skill alone:
 
-<copy-to-readme id="skills-cli-one-skill">
+<copy-to-readme id="skills-cli-one-skill" optional>
 
 ```bash
 npx skills@latest add evanscastonguay/skills --skill=<name>

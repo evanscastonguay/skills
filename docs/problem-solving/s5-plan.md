@@ -8,7 +8,7 @@ The plan is written to a **plan file**, the one file the method writes. A plan t
 
 ## When to use it
 
-Only you can start it, by typing `/s5-plan`; the agent never runs it unasked.
+Only you start it, by typing its name (`/s5-plan` in Claude Code); the agent is told never to run it unasked.
 
 Use it when the work will take more than one sitting, more than one session, or more than one person, and you need a shared route to follow. For a small, isolated change you can make in one go, go straight to [s6-implement](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s6-implement.md) instead.
 

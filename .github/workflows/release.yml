@@ -17,9 +17,9 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -27,6 +27,7 @@ jobs:
       - run: npm ci
 
       - uses: changesets/action@v1
+        id: changesets
         with:
           title: "chore: version skills"
           commit: "chore: version skills"
@@ -34,3 +35,13 @@ jobs:
           publish: npx changeset tag
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Apps that install by upload (claude.ai, ChatGPT, Gemini, Microsoft
+      # Copilot) take the zips attached to each release (ADR 0004).
+      - name: Attach the upload zips to the release
+        if: steps.changesets.outputs.published == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          npm run assets
+          gh release upload "v$(node -p "require('./package.json').version")" dist/*.zip --clobber

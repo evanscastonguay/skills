@@ -9,7 +9,7 @@ The six-step problem-solving method and its step variants, nothing else. Each sh
 The collection must also sit beside other skill collections without conflict ([ADR 0002](./.agents/adr/0002-coexist-with-other-skill-collections.md)):
 
 - No issue-tracker workflow: no skill writes specs, splits tickets, triages issues or needs per-repo setup. A step reads a spec, ticket or plan only as a **Source** the person supplies, and works without one.
-- A shipped skill names, by `/name` or a Skill tool call, only skills in this collection.
+- A shipped skill names only skills in this collection, by bare name (`s2-clarify`, never `/s2-clarify`, since agents start skills with `/`, `$` or `@`) or a Skill tool call.
 - A shipped skill avoids the trigger words of other collections' model-invoked skills (listed in `FOREIGN_TRIGGERS` in `scripts/check-sync.mjs`), so starting a step never loads a second, conflicting skill.
 
 ## Layout
@@ -18,12 +18,14 @@ A promoted group ships as its own plugin folder; every other group stays under t
 
 | Folder | Holds | Ships |
 | --- | --- | --- |
-| `plugins/problem-solving/` | the plugin: `.claude-plugin/plugin.json`, `.claude-plugin/icon.png`, `README.md` and `skills/<name>/` for the six steps (s1 to s6) and their step variants, such as s2-interview | yes, the only promoted group |
+| `plugins/problem-solving/` | the plugin: `.claude-plugin/plugin.json`, `.claude-plugin/icon.png`, the portable `plugin.json` (Agent Plugins, with the OpenAI listing), `README.md` and `skills/<name>/` for the six steps (s1 to s6) and their step variants, such as s2-interview | yes, the only promoted group |
 | `skills/misc/` | old skills, seldom used | no |
 | `skills/in-progress/` | drafts published for feedback | no |
 | `skills/deprecated/` | retired skills awaiting deletion | no |
 
-The plugin folder holds only what users install. Package files, lockfiles, scripts, docs and symlinks stay at the repository root. Make one of the last three folders only when a skill first needs it. Files a skill uses sit next to its `SKILL.md`.
+The plugin folder holds only what users install. Package files, lockfiles, scripts, docs and symlinks stay at the repository root. Make one of the last three folders only when a skill first needs it, and mark each skill there `metadata: { internal: true }` so the skills CLI does not offer it. Files a skill uses sit next to its `SKILL.md`.
+
+The plugin's two manifests serve different agents from one folder ([ADR 0004](./.agents/adr/0004-one-plugin-folder-installable-everywhere.md)): Claude Code reads `.claude-plugin/plugin.json`; Codex, Cursor, VS Code, Kiro and Goose read the portable `plugin.json`. Edit the Claude one; `scripts/sync-manifests.mjs` copies its identity fields into the portable one, whose `extensions` you edit by hand.
 
 The plugin folder's `README.md`, also the page the plugin directory shows, lists one line per skill, its name linked to `./skills/<name>/SKILL.md`; a non-promoted group folder carries a `README.md` in the same form. The top-level `README.md` lists the promoted skills under `## Reference`. Lists of promoted skills are headed **User-invoked** and **Model-invoked**; other groups use a plain list.
 
@@ -33,7 +35,7 @@ A promoted skill has a page at `docs/<group>/<skill-name>.md`, written to [.agen
 
 ## Invocation
 
-A skill is user-invoked (only the person can start it) or model-invoked (the agent may start it too). User-invoked means two flags that always travel together: `disable-model-invocation: true` in `SKILL.md` and `policy.allow_implicit_invocation: false` in `agents/openai.yaml`. Details in [.agents/invocation.md](./.agents/invocation.md).
+A skill is user-invoked (only the person can start it) or model-invoked (the agent may start it too). User-invoked means two flags that always travel together: `disable-model-invocation: true` in `SKILL.md` and `policy.allow_implicit_invocation: false` in `agents/openai.yaml`. Many agents read neither, so the description also ends "Load only when the user names <name>; never pick it from the task alone." Details in [.agents/invocation.md](./.agents/invocation.md).
 
 ## Checks
 
@@ -41,11 +43,11 @@ A skill is user-invoked (only the person can start it) or model-invoked (the age
 
 ## Releases and installs
 
-Add a changeset (`npx changeset`) to any change a user would notice. The Release workflow collects pending changesets into a "chore: version skills" PR, and merging that PR tags the version.
+Add a changeset (`npx changeset`) to any change a user would notice. The Release workflow collects pending changesets into a "chore: version skills" PR; merging that PR tags the version and attaches the upload zips built by `npm run assets` to its GitHub release.
 
-The install instructions in `README.md` come word for word from [.agents/install-block.md](./.agents/install-block.md). This repo is its own **Marketplace** (`.claude-plugin/marketplace.json`), pointing at `plugins/problem-solving`. After editing a manifest or anything in the plugin folder, run `claude plugin validate plugins/problem-solving --profile directory --strict`, which applies the **Plugin directory** checks.
+The install instructions in `README.md` come word for word from [.agents/install-block.md](./.agents/install-block.md). This repo is its own **Marketplace**, in two files pointing at `plugins/problem-solving`: `.claude-plugin/marketplace.json` (Claude Code, Codex, Copilot, Droid, the skills CLI) and `.cursor-plugin/marketplace.json` (Cursor). After editing a manifest or anything in the plugin folder, run `claude plugin validate plugins/problem-solving --profile directory --strict`, which applies the Anthropic directory checks.
 
-Before submitting to the **Plugin directory** or a **Skill index**, or when a listing changes, read [.agents/publishing.md](./.agents/publishing.md): their requirements, the listing text and the submission order.
+Before submitting to a **Plugin directory** or a **Skill index**, or when a listing changes, read [.agents/publishing.md](./.agents/publishing.md): their requirements, the listing text and the submission order. How each agent and chat app installs skills, with sources and experiments, is in `.agents/research/`.
 
 For local work, `scripts/link-skills.sh` symlinks every skill except those in `deprecated/` and `misc/` into `~/.claude/skills` and `~/.agents/skills`. Pulling the repo then updates them; run the script again whenever a skill is added, renamed or removed.
 
