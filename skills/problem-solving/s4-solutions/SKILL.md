@@ -7,7 +7,8 @@ disable-model-invocation: true
 # Step 4: Solutions
 
 - use first principles to identify the core of the problem
-- provide 3 genuinely distinct solutions (conservative to innovative)
-- for each, give 3 specific pros and 3 specific cons
-- recommend the simplest effective solution that addresses the core
-- explain the reasoning behind the recommendation
+- provide 3 genuinely distinct solutions (conservative to innovative), each a real contender: no straw man
+- compare them against the constraints and success criteria from step 3; if none were defined, state the criteria you used
+- recommend the simplest effective solution that addresses the core, explain why, and state what it gives up
+
+Done when the user confirms the chosen solution. Next: `/s5-plan`.

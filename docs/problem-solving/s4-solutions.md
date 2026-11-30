@@ -4,7 +4,7 @@
 
 `s4-solutions` finds the core of the problem from first principles, lays out options for solving it, and recommends one with its reasoning.
 
-It always gives three genuinely distinct options, from conservative to innovative, each with three specific pros and three specific cons, before recommending one. The recommendation is the simplest option that addresses the core of the problem, not the most impressive one.
+It always gives three genuinely distinct options, from conservative to innovative, each a real contender, and compares them against the constraints and success criteria from step 3 before recommending one. The recommendation is the simplest option that addresses the core of the problem, not the most impressive one, and it says what it gives up.
 
 ## When to use it
 
@@ -16,7 +16,7 @@ Use it when the problem is defined and more than one way to solve it is plausibl
 
 The leading idea is **three routes**. The first workable solution tends to win by default, whether or not it was the simplest. Requiring three options that differ in kind (a quick patch, a structural fix, a staged rollout), not three variations of one idea, forces the comparison that the default skips.
 
-Specific pros and cons are the other half. "It's better" is not a pro; "removes the second database round trip" is. The recommendation then states its reasons, so you can disagree with the reasoning and not just the conclusion.
+The comparison is the other half. Each option is measured against the criteria you already agreed in [s3-define](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s3-define.md), not against a generic list of pros and cons. "It's better" is not a finding; "meets the line budget but drops the URL link tests" is. A straw man, an option nobody would pick, only makes the favourite look good, so every option must be one you could defend. The recommendation then states its reasons and its trade-off, so you can disagree with the reasoning and not just the conclusion. The step ends when you confirm the choice.
 
 ## Common questions
 
@@ -27,8 +27,9 @@ Since 0.2.0 every step of the six-step method is user-invoked, in both Claude Co
 ## It's working if
 
 - The three options would lead to visibly different work, not the same change with different names.
-- Each pro and con is concrete enough to check.
-- The recommendation is decisive and explains why it beats the other two.
+- Each option is compared against the success criteria from step 3, concretely enough to check.
+- The recommendation is decisive, explains why it beats the other two, and says what it gives up.
+- It waits for you to confirm the choice before any planning starts.
 - The recommended option is the one with the least machinery that still solves the core problem.
 
 ## Where it fits
