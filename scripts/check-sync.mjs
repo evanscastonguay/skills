@@ -2,7 +2,9 @@
 // name and a description; every promoted skill is listed in the plugin
 // manifest, the top-level README and its group README, and has a docs page;
 // non-promoted skills appear in none of them; each skill's invocation is
-// declared the same way for Claude Code and Codex; CLAUDE.md links to AGENTS.md.
+// declared the same way for Claude Code and Codex; promoted skills name no skill
+// outside this collection and avoid other collections' trigger words;
+// CLAUDE.md links to AGENTS.md.
 import { existsSync, lstatSync, readFileSync, readdirSync, realpathSync } from "node:fs";
 import { basename, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -156,6 +158,37 @@ for (const skill of skills) {
         ? `${dir}: disable-model-invocation is true but agents/openai.yaml lacks policy.allow_implicit_invocation: false`
         : `${dir}: agents/openai.yaml disables implicit invocation but SKILL.md lacks disable-model-invocation: true`,
     );
+  }
+}
+
+// Self-contained (ADR 0002): every file a promoted skill ships names only
+// skills in this collection, by /slash reference or a Skill tool call, and
+// avoids the trigger words of other collections' model-invoked skills.
+const FOREIGN_TRIGGERS = ["grill"];
+const names = new Set([...promoted].map((s) => s.split("/")[1]));
+const ownSkill = (ref) => {
+  const [plugin, name] = ref.includes(":") ? ref.split(":") : [manifest.name, ref];
+  return plugin === manifest.name && names.has(name);
+};
+// A slash reference starts a word (not a path or and/or) and ends it.
+const SLASH_REF = /(?<=^|[\s`("'])\/([a-z][a-z0-9-]*(?::[a-z0-9][a-z0-9-]*)?)(?![\w/:-]|\.\w)/gm;
+const SKILL_TOOL_CALL = /Skill tool[^\n]*?["`]([^"`\s]+)["`]/g;
+for (const skill of promoted) {
+  for (const file of readdirSync(join(root, "skills", skill), { recursive: true, withFileTypes: true })) {
+    if (!file.isFile()) continue;
+    const path = join(file.parentPath, file.name).slice(root.length).split(sep).filter(Boolean).join("/");
+    const text = read(path);
+    for (const [, ref] of text.matchAll(SLASH_REF)) {
+      if (!ownSkill(ref)) failures.push(`${path}: names /${ref}, which is not a skill in this collection`);
+    }
+    for (const [, ref] of text.matchAll(SKILL_TOOL_CALL)) {
+      if (!ownSkill(ref)) failures.push(`${path}: calls the Skill tool with ${ref}, which is not a skill in this collection`);
+    }
+    for (const word of FOREIGN_TRIGGERS) {
+      if (text.toLowerCase().includes(word)) {
+        failures.push(`${path}: uses "${word}", a trigger word of another collection's model-invoked skill`);
+      }
+    }
   }
 }
 

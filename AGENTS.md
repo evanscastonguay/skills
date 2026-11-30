@@ -6,11 +6,17 @@ Edit this file only. `CLAUDE.md` is a symlink to it, so Claude Code and Codex sh
 
 The six-step problem-solving method and its step variants, nothing else. Each shipped skill stands alone: it never names another collection and never needs another skill installed. A general-purpose skill goes in some other repository.
 
+The collection must also sit beside other skill collections without conflict ([ADR 0002](./.agents/adr/0002-coexist-with-other-skill-collections.md)):
+
+- No issue-tracker workflow: no skill writes specs, splits tickets, triages issues or needs per-repo setup. A step reads a spec, ticket or plan only as a **Source** the person supplies, and works without one.
+- A shipped skill names, by `/name` or a Skill tool call, only skills in this collection.
+- A shipped skill avoids the trigger words of other collections' model-invoked skills (today "grill"), so starting a step never loads a second, conflicting skill.
+
 ## Layout
 
 | Folder under `skills/` | Holds | Ships in the plugin |
 | --- | --- | --- |
-| `problem-solving/` | the six steps (s1 to s6) and their step variants, such as s2-grill-me | yes, the only promoted group |
+| `problem-solving/` | the six steps (s1 to s6) and their step variants, such as s2-interview | yes, the only promoted group |
 | `misc/` | old skills, seldom used | no |
 | `in-progress/` | drafts published for feedback | no |
 | `deprecated/` | retired skills awaiting deletion | no |
@@ -35,6 +41,7 @@ A skill is user-invoked (only the person can start it) or model-invoked (the age
 - the promoted skills, and only they, appear in `README.md`'s `## Reference`, their group `README.md`, the `skills` array of `.claude-plugin/plugin.json`, and `docs/<group>/`;
 - skills outside promoted groups are not linked from `README.md` and not in `plugin.json`;
 - each skill has `agents/openai.yaml`, with the same invocation as its `SKILL.md`;
+- every file a promoted skill ships names only skills in this collection and uses none of the listed trigger words;
 - `CLAUDE.md` links to `AGENTS.md`, and `plugin.json` carries the version in `package.json`.
 
 `npm test` runs the tests of the check itself; CI runs them too.

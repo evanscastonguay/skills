@@ -1,10 +1,10 @@
 ---
-name: s2-grill-me
+name: s2-interview
 description: "Step 2 variant: question a plan one decision at a time until every decision in it is settled."
 disable-model-invocation: true
 ---
 
-# Step 2 variant: Grill me
+# Step 2 variant: Interview
 
 Use instead of s2-clarify when a plan or design holds many decisions that depend on each other. First principle: settle each decision before anything that depends on it.
 

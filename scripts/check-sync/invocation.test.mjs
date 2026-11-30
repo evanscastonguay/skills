@@ -32,14 +32,14 @@ test("fails when only openai.yaml sets policy.allow_implicit_invocation: false",
 
 test("a user-invoked skill with both flags passes", (t) => {
   const { root, addSkill } = makeRepo(t);
-  addSkill("problem-solving", "grill", { userInvoked: true });
+  addSkill("problem-solving", "extra", { userInvoked: true });
   const result = runCheck(root);
   assert.equal(result.status, 0, result.stderr);
 });
 
 test("a model-invoked skill with neither flag passes", (t) => {
   const { root, addSkill } = makeRepo(t);
-  addSkill("problem-solving", "grill");
+  addSkill("problem-solving", "extra");
   const result = runCheck(root);
   assert.equal(result.status, 0, result.stderr);
 });
