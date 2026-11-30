@@ -4,7 +4,7 @@
 
 `s2-clarify` turns a vague request into a clear one by asking targeted questions until the scope is agreed. It focuses on the parts of the request most likely to be misunderstood, and confirms understanding and scope before anything else happens.
 
-Its questions are multiple-choice. The agent has to name the ambiguity and lay out the readings it sees, and you pick one. That is faster to answer than an open question, and it exposes the agent's interpretation before it acts on it.
+Its questions come in one numbered batch, multiple-choice, each with the agent's recommended answer, so a single "yes" accepts them all. The agent has to name the ambiguity and lay out the readings it sees, and you pick one. Facts it can look up, it looks up; it asks you only for decisions. That is faster to answer than an open question, and it exposes the agent's interpretation before it acts on it.
 
 ## When to use it
 
@@ -32,9 +32,10 @@ Since 0.2.0 every step of the six-step method is user-invoked, in both Claude Co
 
 ## It's working if
 
-- Each question offers concrete options you can answer with a letter or a word.
+- Each question offers concrete options and a recommended answer; "yes" accepts them all.
+- No question asks for something the agent could have read in the repo.
 - The questions target the parts you would have expected to be misread, not trivia.
-- It ends by restating the request and its scope, and waits for your confirmation.
+- It ends by restating the request and its scope, including what is out of scope, and waits for your confirmation.
 - No work on the change starts before that confirmation.
 
 ## Where it fits
