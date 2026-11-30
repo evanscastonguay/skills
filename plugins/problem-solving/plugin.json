@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "problem-solving",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "A six-step problem-solving method for coding agents: explore, clarify, define, compare solutions, plan and implement. Works for code, research, writing, strategy and decisions.",
   "author": {
     "name": "Evans Castonguay",
