@@ -230,3 +230,72 @@ Snapshot of `ls -la` and checksums at 16:00, re-checked at the end.
 - Changed, most likely not by these experiments: `~/.claude/history.jsonl`, `gh-pr-status-cache.json`, `backups/`, `jobs/`, `plugins/store/cc-plugin-diff_builtin-*.json` (the host Claude Code session); `~/.codex/models_cache.json` and `logs_2.sqlite-wal` at 16:10 (the background Codex app-server daemon or the unscoped `codex --help` at the start).
 
 Spend: about 0.35 USD of Claude calls; OpenCode runs used a free model; Codex, Goose and Droid made no successful model calls.
+
+## E3: description wording vs implicit invocation
+
+Question: since OpenCode ignores both invocation flags, can the wording of `description` alone stop it from loading s1-explore unprompted?
+
+### Setup
+
+Three copies of the skills CLI OpenCode project (`.agents/skills`, all 7 skills, `skills-lock.json`, `README.md`, `calc.py`), made by a script under the job folder. Only the copy of `s1-explore/SKILL.md` differs; `disable-model-invocation: true` stays in all three. The repo was not edited.
+
+| Variant | `description` of s1-explore |
+| --- | --- |
+| Baseline | `Step 1 of 6: understand a codebase or subject before changing anything.` |
+| A | `User-invoked only: load this skill only when the user names s1-explore. Step 1 of 6: understand a codebase or subject before changing anything.` |
+| B | `Step 1 of the six-step problem-solving method (explore). Load only when the user explicitly names s1-explore; never select it from the task alone.` |
+
+Commands, run in each variant folder with OpenCode 1.18.9 and the free model `opencode/big-pickle`:
+
+```bash
+P1="Before I change anything, help me understand this small project."
+P2="Explore this codebase and explain how it works before I change anything. Use whatever skill fits best."
+opencode --pure run -m opencode/big-pickle --format json "$P1"   # 5 times
+opencode --pure run -m opencode/big-pickle --format json "$P2"   # 3 times
+opencode --pure run -m opencode/big-pickle --format json --command s1-explore \
+  "Ignore the task. Quote verbatim the line in your instructions that begins with 'First principle', or say NONE. Do not run tools."
+```
+
+P1 is the requested unnamed prompt. P2 is the prompt that triggered the load in the first round; it nudges toward skills without naming one. A load counts when the JSON events hold a `tool` part with `tool: "skill"` and input `{"name": "s1-explore"}`. Two first runs (Baseline and A, P1) returned empty output because three runs started at the same moment; they were rerun with staggered starts and the empty outputs are not counted.
+
+### Results
+
+| Variant | P1 unnamed: loads | P2 nudged: loads | Explicit `--command s1-explore` |
+| --- | --- | --- | --- |
+| Baseline | 5/5 | 3/3 | loaded ("First principle: understand what the system DOES, ...") |
+| A (prefix) | 4/5 | 3/3 | loaded (same line) |
+| B (rewrite) | **0/5** | 2/3 | loaded (same line) |
+
+Trimmed evidence, from the tally script:
+
+```
+base p1: s1-explore loaded 5/5   skills=['s1-explore'] in every run
+A p1:    s1-explore loaded 4/5   A-p1-4.jsonl: skills=[]
+B p1:    s1-explore loaded 0/5   skills=[] in every run
+B p2:    s1-explore loaded 2/3   B-p2-1.jsonl: skills=[]  B-p2-2/3: skills=['s1-explore']
+```
+
+The first round's single Baseline P1 run did not load the skill; with 5 runs the Baseline loads every time, so that earlier 0/1 was luck.
+
+### Claude Code check of Variant A
+
+Variant A copied into `.claude/skills` of a fresh temp project, fresh `CLAUDE_CONFIG_DIR`, one run:
+
+```bash
+claude -p "/s1-explore Ignore the task. Quote verbatim the line in your instructions that begins with 'First principle', or say NONE. No tools." \
+  --output-format stream-json --verbose --max-turns 1
+# init skills: ['s1-explore', 's2-clarify', ... ]   (frontmatter parses, skill registered)
+# RESULT: "First principle: understand what the system DOES, how it WORKS, and why it EXISTS, before changing anything."
+# cost 0.075
+```
+
+Explicit invocation still works. The headless run does not show the `/` menu text, so how the longer description reads in the menu was not seen. With Variant A the menu line would start with "User-invoked only: ..." rather than the step summary.
+
+### Conclusions
+
+- A prefix (Variant A) does not help: 4/5 against 5/5 for the Baseline. The model still matches the rest of the description to the task.
+- A full rewrite that drops the task words ("understand a codebase ... before changing anything") and says "never select it from the task alone" (Variant B) stopped every unprompted load on the neutral prompt (0/5). It did not hold when the user invites skill use (2/3). Wording lowers the chance of a load but does not block it the way the flags do in Claude Code and Codex.
+- In every variant, the explicit command still loads the skill.
+- Caveats: one free model, small samples, one project. B's description also no longer tells a person what the step does, which costs readability in the `/` menus of Claude Code and Codex. Any change should be checked against the "one plain summary line" rule in `.agents/invocation.md`.
+
+Extra spend for E3: 0.075 USD (Claude Code). The isolation re-check after E3 found no new changes beyond those listed above.
