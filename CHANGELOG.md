@@ -1,5 +1,13 @@
 # problem-solving
 
+## 0.6.1
+
+### Patch Changes
+
+- [#59](https://github.com/evanscastonguay/skills/pull/59) [`ccf957f`](https://github.com/evanscastonguay/skills/commit/ccf957f662c6f4a80a8704496b10062a249a3d59) Thanks [@evanscastonguay](https://github.com/evanscastonguay)! - The README now gives the start command that works for the Codex plugin, `$problem-solving:s1-explore`; the short `$s1-explore` does not start a plugin step there. Each step's docs page now gives both start commands.
+
+- [#59](https://github.com/evanscastonguay/skills/pull/59) [`85b1e7c`](https://github.com/evanscastonguay/skills/commit/85b1e7c30b80ac050297f99359e709b0e02e2967) Thanks [@evanscastonguay](https://github.com/evanscastonguay)! - The README now installs the GitHub Copilot CLI plugin from the marketplace (`copilot plugin marketplace add evanscastonguay/skills`, then `copilot plugin install problem-solving@evanscastonguay`), gives the start command that works there, `/problem-solving:s1-explore` (or type `/s1` and press Tab), and marks the Copilot CLI install as tested.
+
 ## 0.6.0
 
 ### Minor Changes
