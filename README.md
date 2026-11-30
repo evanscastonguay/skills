@@ -76,7 +76,7 @@ The six-step method, one skill per step, plus an interview variant of step 2.
 **User-invoked**
 
 - **[s1-explore](./skills/problem-solving/s1-explore/SKILL.md)**: Step 1 of 6. Understand a codebase or subject before changing anything.
-- **[s2-clarify](./skills/problem-solving/s2-clarify/SKILL.md)**: Step 2 of 6. Ask targeted multiple-choice questions until the request is clear.
+- **[s2-clarify](./skills/problem-solving/s2-clarify/SKILL.md)**: Step 2 of 6. Ask one batch of multiple-choice questions, then restate the agreed scope.
 - **[s2-interview](./skills/problem-solving/s2-interview/SKILL.md)**: Step 2 variant. Question a plan one decision at a time until every decision in it is settled.
 - **[s3-define](./skills/problem-solving/s3-define/SKILL.md)**: Step 3 of 6. Write the problem statement, constraints and success criteria.
 - **[s4-solutions](./skills/problem-solving/s4-solutions/SKILL.md)**: Step 4 of 6. Compare three distinct solutions and recommend the simplest effective one.

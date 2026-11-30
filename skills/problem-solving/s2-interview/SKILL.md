@@ -21,3 +21,6 @@ Use instead of s2-clarify when a plan or design holds many decisions that depend
 
 - summarize every decision and the choice made on it
 - name any decision left open on purpose, and what it waits on
+- do not act on the plan until the person confirms you share an understanding of it
+
+Done when every decision is settled or left open on purpose and the person confirms the shared understanding. Next: `/s3-define`.
