@@ -459,3 +459,18 @@ Checksums and listings of `~/.codex`, `~/.factory` and `~/.config/goose` were ta
 - Changed: `~/.factory/logs/droid-log-single.log` (one `droid --version` run before `FACTORY_HOME_OVERRIDE` was set) and `~/.factory/logs/console.log`. `~/.codex/models_cache.json` and `logs_2.sqlite-wal`, most likely the background Codex app-server daemon, as in the first round; every `codex` call here ran with `CODEX_HOME` set.
 
 Spend: Codex and Goose runs counted against the ChatGPT plan; Droid ran on a local model.
+
+## E7: start command for plugin skills, by agent (2026-11-30)
+
+Codex and the Copilot CLI start a plugin step only with the plugin prefix (E5, E6), so each other route was checked against vendor docs or code.
+
+| Agent | Start command | Evidence |
+| --- | --- | --- |
+| Factory Droid 1.23.0 | `/s1-explore` | Code: plugin skills register their slash command by bare `metadata.name` and are skipped on a name clash. A local skill of the same name overrides a plugin skill ([skills docs](https://docs.factory.ai/cli/configuration/skills)). Not seen in the TUI: it stops at the Factory login even with a local Ollama model configured. |
+| VS Code Copilot Chat | `/problem-solving:s1-explore` | "When a skill is distributed through a plugin, the plugin name is automatically used as a command prefix" ([agent skills reference](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference)). |
+| Claude chat (claude.ai, desktop) | `/`, filter with `problem-solving:s1-explore`, select | "Type the plugin's name, or `plugin-name:skill-name`, to narrow the list. Select the skill." ([plugins overview](https://claude.com/docs/plugins/overview.md)) |
+| Claude Cowork | `/problem-solving:s1-explore` | "Cowork: type `/plugin-name:command` to run a command" (same page; [support article](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)). |
+| ChatGPT | `@`, then pick the skill | "In ChatGPT, type `@` to select a skill" ([build skills](https://learn.chatgpt.com/docs/build-skills)). The internal name is `plugin-name:skill-name` ([submission errors](https://developers.openai.com/plugins/deploy/submission-errors)); whether typing either form works is unknown. |
+| Cursor editor | `/s1-explore` | Cursor strips the plugin prefix ([forum, 2026-06-10](https://forum.cursor.com/t/workspace-skill-resolution-issue-with-identical-skill-names/162287)). **Risk:** a staff-confirmed, still open bug hides plugin skills with `disable-model-invocation: true` from the `/` menu ([forum, 2026-03-24](https://forum.cursor.com/t/disable-model-invocation-true-completely-hides-plugin-delivered-skills-from-command-palette/155748)). All six steps set it, so they may not appear at all. The account tests check the menu; if they are hidden, the skills CLI route is the fallback. |
+
+Side effect: the first `droid plugin` command updated `~/.local/bin/droid` from 0.124.0 to 1.23.0.

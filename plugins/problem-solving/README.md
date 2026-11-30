@@ -12,7 +12,7 @@ Codex, Cursor, GitHub Copilot, Droid, ChatGPT, other agents and chat apps: see t
 
 ## User-invoked
 
-These run only when you type their name: `/s1-explore` in Claude Code, `$problem-solving:s1-explore` in Codex, `@s1-explore` in ChatGPT. Each sets `disable-model-invocation: true` in `SKILL.md` and `policy.allow_implicit_invocation: false` in `agents/openai.yaml`, and its description tells agents that read neither to wait until named.
+These run only when you type their name: `/s1-explore` in Claude Code, `$problem-solving:s1-explore` in Codex; other agents are in the repository README. Each sets `disable-model-invocation: true` in `SKILL.md` and `policy.allow_implicit_invocation: false` in `agents/openai.yaml`, and its description tells agents that read neither to wait until named.
 
 - **[s1-explore](./skills/s1-explore/SKILL.md)**: Step 1 of 6. Understand a codebase or subject before changing anything.
 - **[s2-clarify](./skills/s2-clarify/SKILL.md)**: Step 2 of 6. Ask targeted multiple-choice questions until the request is clear.

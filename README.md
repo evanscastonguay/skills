@@ -13,7 +13,7 @@ Start a step with `/s1-explore`. To update: `claude plugin marketplace update ev
 <details>
 <summary><strong>Claude apps</strong>: claude.ai, desktop, Cowork †</summary>
 
-Customize > Plugins > Add > Add marketplace, enter `evanscastonguay/skills`, then install `problem-solving`. Start a step with `/s1-explore`.
+Customize > Plugins > Add > Add marketplace, enter `evanscastonguay/skills`, then install `problem-solving`. Start a step by typing `/problem-solving:s1-explore` and choosing it from the menu.
 
 </details>
 
@@ -44,7 +44,7 @@ copilot plugin marketplace add evanscastonguay/skills
 copilot plugin install problem-solving@evanscastonguay
 ```
 
-In the CLI, start a step with `/problem-solving:s1-explore`, or type `/s1` and press Tab. In VS Code †, run **Chat: Install Plugin from Source**, enter `evanscastonguay/skills`, then start a step with `/s1-explore`.
+In VS Code †, run **Chat: Install Plugin from Source** and enter `evanscastonguay/skills` instead. Start a step with `/problem-solving:s1-explore`; in the CLI, typing `/s1` and pressing Tab completes it.
 
 </details>
 
@@ -56,7 +56,7 @@ droid plugin marketplace add https://github.com/evanscastonguay/skills
 droid plugin install problem-solving@skills
 ```
 
-Droid names the marketplace after the repository, hence `@skills`.
+Start a step with `/s1-explore`. Droid names the marketplace after the repository, hence `@skills`.
 
 </details>
 
@@ -76,7 +76,7 @@ This copies the skills into your project, where you may edit them. `npx skills@l
 
 Download from the [latest release](https://github.com/evanscastonguay/skills/releases/latest):
 
-- **ChatGPT**: `problem-solving-<version>.zip`, uploaded under Plugins. Start a step with `@s1-explore`.
+- **ChatGPT**: `problem-solving-<version>.zip`, uploaded under Plugins. Start a step by typing `@` and choosing it, for example `s1-explore`.
 - **claude.ai skills, Gemini**: one `<skill>.zip` per step, for example `s1-explore.zip`.
 - **Microsoft Copilot, Perplexity**: one `<skill>-root.zip` per step.
 
