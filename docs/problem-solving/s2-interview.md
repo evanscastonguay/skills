@@ -39,7 +39,7 @@ It is this skill, renamed in 0.3.0. The old name shared its trigger word with sk
 - You get exactly one question per turn, each with a recommended answer and a reason.
 - Questions you could answer by reading the repo never reach you; the agent read it.
 - Later questions build on your earlier answers rather than reopening them without saying so.
-- It ends with a summary that lists every decision and the choice made on it.
+- It ends with a summary that lists every decision and the choice made on it, and names any decision left open on purpose.
 - It does not start acting on the plan until you confirm that summary.
 
 ## Where it fits

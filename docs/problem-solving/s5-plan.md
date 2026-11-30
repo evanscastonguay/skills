@@ -20,7 +20,7 @@ A place to write the plan. The agent uses the destination you give it, then your
 
 The leading idea is the **plan file**. In a game you save before a risky fight; the plan file is that save slot. Steps 3 and 4 answer in the conversation, so the plan file opens with what they decided: the problem statement, the success criteria and the chosen solution, each rejected option in one line. A fresh session then needs nothing but the file.
 
-Each phase is a thin slice you can check, ordered by what blocks what and small enough for one session, so a session that stops between phases leaves the work in a known state. For code, the plan names the interfaces the tests will go through, so implementation does not stop to agree them. `s6-implement` ticks each phase off in the same file.
+Each phase is a thin slice you can check, ordered by what blocks what and small enough for one session, so a session that stops between phases leaves the work in a known state. For code, the plan names the interfaces the tests will go through, so implementation does not stop to agree them. Each phase carries an unticked checkbox that `s6-implement` ticks in the same file. If you enter at this step without the earlier ones, the plan says which step was skipped and states its working version.
 
 Two more parts keep the plan useful once work starts:
 

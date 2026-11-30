@@ -12,16 +12,16 @@ Code changes follow the process below; research, writing, strategy, or decision 
 
 ## Process
 
-- if the user supplied a plan file, spec, ticket or other source (a file, a link, or text pasted into the chat), read it for scope before starting; otherwise follow project instructions and conventions, and read the plan file where s5-plan wrote it (the supplied destination, the project's plans location, then the repo root) if one exists. Ask only for missing context the change depends on
+- if the user supplied a plan file, spec, ticket or other source (a file, a link, or text pasted into the chat), read it for scope before starting; otherwise follow project instructions and conventions, and read the plan file where s5-plan wrote it (the supplied destination, the project's plans location, then the repo root) if one exists, and work on its first unticked phase. Ask only for missing context the change depends on
 - clarify the goal and constraints
 - inspect current behavior (read the code before changing it)
 - create a feature branch from the latest default branch
-- test first: write one failing test for the next behaviour, make the smallest change that passes it, tidy the code while the tests stay green, then repeat one behaviour at a time. Where no test can reach the behaviour, build the tightest pass or fail check you can (a script, or a command run on a fixture) and see it fail first
+- test first: write one failing test for the next behaviour and see it fail, make the smallest change that passes it, tidy the code while the tests stay green, then repeat one behaviour at a time. Where no test can reach the behaviour, build the tightest pass or fail check you can (a script, or a command run on a fixture) and see it fail first
 - run the full test suite to catch regressions
 - do the inline self-review (below)
+- in the plan file, tick off the finished phase and name the next one, or "done", so the commit carries it
 - commit and push; never amend after a push, add new fix commits instead
 - open a pull request; summarize the change with its evidence: the test seen failing, then passing, and the full-suite result
-- in the plan file, tick off the finished phase and name the next one, or "done"
 
 Act only through tools you actually have. When a step's capability is missing (editing, running tests, branching, pushing, opening the PR), complete every step you can, then provide a patch or exact instructions for the rest. Report each unperformed step by name, including in any proposed commit or PR text; a proposed command or expected result is not evidence that it ran. A missing PR tool leaves completed local work and test results standing. If files cannot be written, give the change in chat labelled **Unsaved**.
 
