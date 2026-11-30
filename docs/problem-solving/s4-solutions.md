@@ -16,7 +16,7 @@ Use it when the problem is defined and more than one way to solve it is plausibl
 
 The leading idea is **three routes**. The first workable solution tends to win by default, whether or not it was the simplest. Requiring three options that differ in kind (a quick patch, a structural fix, a staged rollout), not three variations of one idea, forces the comparison that the default skips.
 
-The comparison is the other half. Each option is measured against the criteria you already agreed in [s3-define](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s3-define.md), not against a generic list of pros and cons. "It's better" is not a finding; "meets the line budget but drops the URL link tests" is. A straw man, an option nobody would pick, only makes the favourite look good, so every option must be one you could defend. The recommendation then states its reasons and its trade-off, so you can disagree with the reasoning and not just the conclusion. The step ends when you confirm the choice.
+The comparison is the other half. Each option is measured against the criteria you already agreed in [s3-define](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s3-define.md), not against a generic list of pros and cons. "It's better" is not a finding; "meets the deadline but drops offline support" is. A straw man, an option nobody would pick, only makes the favourite look good, so every option must be one you could defend. The recommendation then states its reasons and its trade-off, so you can disagree with the reasoning and not just the conclusion. The step ends when you confirm the choice.
 
 ## Common questions
 

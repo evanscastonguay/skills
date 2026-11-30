@@ -13,7 +13,7 @@ The spec, ticket, plan or other material the person supplies to a step, as a fil
 _Avoid_: Input document, artifact
 
 **Plan file**:
-The one file the method writes. `s5-plan` creates it with the problem statement, success criteria, chosen solution and phases; `s6-implement` records progress in it. Handed back to a later step, it is that step's **Source**.
+The one file the method writes. `s5-plan` creates it with the problem statement, success criteria, chosen solution and phases; `s6-implement` records progress in it.
 _Avoid_: Spec, save point
 
 **Chain step**:

@@ -14,7 +14,7 @@ Use it when the work will take more than one sitting, more than one session, or 
 
 ## Prerequisites
 
-A place to write the plan. The agent uses the destination you give it, then your project's established plans location, then a markdown file at the repo root, proposing a path if none is given. If you supply a spec, ticket, plan or other source (a file, a link, or text pasted into the chat), it reads that first, otherwise one at the repo root, and treats its decisions as the primary input. None is required, but supplying the decisions you have already made saves questions.
+A place to write the plan. The agent uses the destination you give it, then your project's established plans location, then a markdown file at the repo root, proposing a path if none is given. If you supply a spec, ticket, plan or other source (a file, a link, or text pasted into the chat), it reads that first, otherwise an existing plan file in the same places, and treats its decisions as the primary input. None is required, but supplying the decisions you have already made saves questions.
 
 ## One file you can resume from
 
@@ -36,7 +36,7 @@ Since 0.2.0 every step of the six-step method is user-invoked, in both Claude Co
 ## It's working if
 
 - The plan exists as a file at a path you know, not only in the chat.
-- It opens with the success criteria and the chosen solution, so you need not scroll back through the conversation.
+- It opens with the problem statement, the success criteria and the chosen solution, so you need not scroll back through the conversation.
 - Each phase ends with something you could demonstrate or test, and fits in one session.
 - The scope section lists at least one thing explicitly out of scope.
 - The first action is specific enough to start immediately.

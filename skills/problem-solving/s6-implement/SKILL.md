@@ -12,7 +12,7 @@ Code changes follow the process below; research, writing, strategy, or decision 
 
 ## Process
 
-- if the user supplied a plan file, spec, ticket or other source (a file, a link, or text pasted into the chat), read it for scope before starting; otherwise follow project instructions and conventions, and read a plan or spec file at the repo root if one exists. Ask only for missing context the change depends on
+- if the user supplied a plan file, spec, ticket or other source (a file, a link, or text pasted into the chat), read it for scope before starting; otherwise follow project instructions and conventions, and read the plan file where s5-plan wrote it (the supplied destination, the project's plans location, then the repo root) if one exists. Ask only for missing context the change depends on
 - clarify the goal and constraints
 - inspect current behavior (read the code before changing it)
 - create a feature branch from the latest default branch
@@ -51,6 +51,6 @@ For research, writing, strategy, or decisions, keep the same small-step loop wit
 - carry out the agreed plan in small increments
 - after each increment, check it against the scope and success criteria with evidence: sources cited and opened, acceptance checks run, the user's confirmation
 - self-review for completeness, accuracy, and unresolved assumptions; name any source you could not consult
-- save outputs at the supplied or established destination, and tick off progress in the plan file; otherwise give them in chat labelled **Unsaved**
+- save outputs at the supplied or established destination, and in the plan file tick off progress and name the next phase, or "done"; otherwise give them in chat labelled **Unsaved**
 
 Done when every success criterion has evidence and the plan file names the next phase, or "done".
