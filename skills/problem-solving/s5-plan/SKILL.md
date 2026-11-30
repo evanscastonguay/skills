@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 First principle: the plan file is the one file the method writes, so a later session (yours or the agent's) can resume from it alone.
 
-- if the user supplied a spec, ticket, plan or other source (a file, a link, or text pasted into the chat), read it first; otherwise follow project instructions and conventions, and read a plan file where this step writes one (the supplied destination, the project's plans location, then the repo root) if one exists. Treat its decisions as the primary input. Ask only for missing context the plan depends on, and name any source you could not check
+- if the user supplied a spec, ticket, plan or other source (a file, a link, or text pasted into the chat), read it first; otherwise follow project instructions and conventions, and read a spec or plan file where this step writes one (the supplied destination, the project's plans location, then the repo root) if one exists. Treat its decisions as the primary input. Ask only for missing context the plan depends on, and name any source you could not check
 - read the relevant code to understand what needs to change (for non-code work: the relevant evidence and current drafts)
 - open the plan with the problem statement and success criteria from step 3 and the solution chosen in step 4, each rejected option in one line
 - define scope and deliverables (including explicit out-of-scope)
