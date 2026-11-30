@@ -8,7 +8,7 @@ Its questions come in one numbered batch, multiple-choice, each with the agent's
 
 ## When to use it
 
-Only you start it, by typing its name (`/s2-clarify` in Claude Code); the agent is told never to run it unasked.
+Only you start it, by typing its name: `/s2-clarify` in Claude Code, `$problem-solving:s2-clarify` in Codex; the agent is told never to run it unasked.
 
 Use it when the request is short, ambiguous or open to more than one reading, and a wrong guess would waste the work that follows. Pick between the two step-2 skills by the size of what is unclear:
 
@@ -28,7 +28,7 @@ The step is short on purpose. It stops at the questions that matter for the work
 
 **Why doesn't the agent start it on its own any more?**
 
-Since 0.2.0 every step of the six-step method is user-invoked, in both Claude Code and Codex. The steps change what the agent does next (a long read, an interview, a branch), so they run only when you type them. Type `/s2-clarify` to start it.
+Since 0.2.0 every step of the six-step method is user-invoked, in both Claude Code and Codex. The steps change what the agent does next (a long read, an interview, a branch), so they run only when you type them.
 
 ## It's working if
 

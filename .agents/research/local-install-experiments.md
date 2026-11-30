@@ -16,8 +16,8 @@ Hands-on install, discovery and invocation tests of `evanscastonguay/skills` v0.
 | Droid (Factory) | 0.124.0 | `npx skills add -a droid` (project, lands in `.agents/skills`) | 1 | Not tested | Not tested | Not tested | |
 | Cursor CLI agent | 2026.11.22 (via `cursor` 3.32.24) | Static inspection only | n/a | n/a | Static: bundle honours `disable-model-invocation` | n/a | `cursor agent --help` silently downloads and installs `cursor-agent`. Needs a login; marketplace add is account-scoped |
 | VS Code Copilot Chat | VS Code 1.148.0, built-in copilot-chat 0.76.0 | Static inspection only | n/a | n/a | Static: honours `disable-model-invocation` and `user-invocable` | n/a | GUI only. Has agent plugins that read `.claude-plugin/marketplace.json` |
-| GitHub Copilot CLI | 1.0.117 | Plugin: `copilot plugin install evanscastonguay/skills:plugins/problem-solving` (0.6.0, see E4) | 1 | Yes, as `problem-solving:s1-explore` and so on | Yes: hidden from the model, 0 of 8 plain prompts loaded a step | `/problem-solving:s1-explore` (or `/s1` then Tab); `/s1-explore` is "Unknown command" | Direct installs are deprecated in favour of `problem-solving@evanscastonguay` after `copilot plugin marketplace add`, which also works |
-| Gemini CLI | 0.71.1 | `npx skills add -a gemini-cli` (0.6.0, see E4) | 1 | Yes, once the folder is trusted | Untested (no auth) | Untested (no auth) | Needs an API key, Vertex AI or Code Assist; untrusted folders hide project skills |
+| GitHub Copilot CLI | 1.0.117 | Plugin: `copilot plugin install evanscastonguay/skills:plugins/problem-solving` (0.6.0, see E5) | 1 | Yes, as `problem-solving:s1-explore` and so on | Yes: hidden from the model, 0 of 8 plain prompts loaded a step | `/problem-solving:s1-explore` (or `/s1` then Tab); `/s1-explore` is "Unknown command" | Direct installs are deprecated in favour of `problem-solving@evanscastonguay` after `copilot plugin marketplace add`, which also works |
+| Gemini CLI | 0.71.1 | `npx skills add -a gemini-cli` (0.6.0, see E5) | 1 | Yes, once the folder is trusted | Untested (no auth) | Untested (no auth) | Needs an API key, Vertex AI or Code Assist; untrusted folders hide project skills |
 | Codex | 0.163.0 | Plugin from GitHub marketplace (0.6.0, see E6) | 2 | Yes, as `problem-solving:s1-explore` and so on | Yes: 0 of 3 plain prompts and 0 of 1 nudged prompt loaded a step | `$problem-solving:s1-explore`; `$s1-explore` is not resolved (the model answers NONE) | The README said `$s1-explore`; fixed |
 | Droid (Factory) | 0.124.0 | Plugin: `problem-solving@skills` (0.6.0, see E6) | 2 | 7 `SKILL.md` in the cache; not named by the model when asked | Likely: the binary drops skills with `disable-model-invocation` from the model's `Skill` tool; 0 of 1 plain prompt with a 3B local model | Untested: `/s1-explore` in `droid exec` reaches the model unexpanded; the TUI was not run | No Factory login; model runs used a local Ollama model through Droid's custom models |
 | Goose | 1.33.1 | `npx skills add -a goose` (0.6.0, see E6) | 1 | Yes (`/skills` table), plus `goose-doc-guide` | Description only: listed to the model with a `load_skill` tool; 0 of 3 plain prompts loaded a step, 1 of 1 nudged prompt did | `/skills s1-explore` in a session (sends "Use the load_skill tool to load ...") | 1.33.1 has no `goose plugin` command, so the skills CLI is its only route |
@@ -207,7 +207,7 @@ Version 1.46388.4 is installed. Nothing can be checked without the GUI.
 4. **Cursor CLI**: `cursor-agent login`, then in a temp project `cursor-agent -p --output-format stream-json "List the skills available to you by name"`, the neutral prompt, and `/s1-explore`. Also try `cursor-agent --plugin-dir <clone>/plugins/problem-solving -p ...` to test the plugin without a marketplace. In the Cursor app: Settings, Plugins, add `https://github.com/evanscastonguay/skills` as a marketplace (account-scoped, so use a test account) and install.
 5. **VS Code Copilot**: in a scratch workspace set `"chat.plugins.marketplaces": ["evanscastonguay/skills"]` (check the exact value format in the setting's description), open the Extensions or Plugins view, install problem-solving, then in Agent mode type `/` and confirm the seven appear; run the neutral prompt and check no skill loads. Separately, copy the skills to `.github/skills` or `.agents/skills` and repeat.
 6. **Claude.app**: in the Code tab, `/plugin marketplace add evanscastonguay/skills`, install problem-solving, type `/s1-explore`. In Chat (non-Code), check whether Settings, Capabilities, Skills accepts an upload of one skill folder as a zip, and whether `disable-model-invocation` is respected there.
-7. **Copilot CLI** (`npx skills add -a github-copilot`): the harness used for these experiments rejected the literal agent id, so this was read from the skills CLI source (`skillsDir: ".agents/skills"`), not run. The plugin route was run later, in E4.
+7. **Copilot CLI** (`npx skills add -a github-copilot`): the harness used for these experiments rejected the literal agent id, so this was read from the skills CLI source (`skillsDir: ".agents/skills"`), not run. The plugin route was run later, in E5.
 
 ## Repo changes that would remove friction or fix failures
 
@@ -305,7 +305,7 @@ Explicit invocation still works. The headless run does not show the `/` menu tex
 
 Extra spend for E3: 0.075 USD (Claude Code). The isolation re-check after E3 found no new changes beyond those listed above.
 
-## E4: GitHub Copilot CLI and Gemini CLI, release 0.6.0
+## E5: GitHub Copilot CLI and Gemini CLI, release 0.6.0
 
 Run on 2026-11-30 against release 0.6.0 from GitHub (`main` at `f54ce50`). Neither agent was installed on this Mac, so each went into its own temp folder; raw logs stayed there.
 
@@ -343,7 +343,7 @@ Notes:
 
 - `-p` (prompt mode) never expands slash commands, so explicit starts were tested in the interactive UI under a pseudo-terminal (the first run asks to trust the folder; "Yes" for this session only) and over `copilot --acp`.
 - The README's start syntax for Copilot was `/s1-explore`, taken from the VS Code docs. In Copilot CLI it must be the plugin-qualified name.
-- The direct `owner/repo:path` install is deprecated in favour of `plugin@marketplace`. The README still uses it, since that is what was verified; switching to the marketplace pair is a follow-up.
+- The direct `owner/repo:path` install is deprecated in favour of `plugin@marketplace`. The marketplace pair, in the last row of the table above, installs without the warning.
 - Isolation: the first `copilot --version`, run before `COPILOT_CACHE_HOME` was set, created `~/Library/Caches/copilot` (a package cache). It was deleted afterwards. `~/.copilot` was never created.
 
 ### Gemini CLI, skills CLI route
@@ -389,7 +389,7 @@ codex plugin list    # problem-solving@evanscastonguay  installed, enabled  0.6.
 codex exec --json -s read-only '<prompt>'   # outside a repository, so the repository check is skipped
 ```
 
-The first `codex exec` at 17:13 hit the same ChatGPT usage limit as the first round ("try again at 5:29 PM"). The runs below were made after the reset, with the account's default model.
+The first `codex exec` hit the same ChatGPT usage limit as the first round. The runs below were made after the reset, with the account's default model.
 
 | Check | Result |
 | --- | --- |
@@ -439,7 +439,7 @@ goose session      # /skills prints the table
 goose run --no-session -t '<prompt>'
 ```
 
-The provider was the `chatgpt_codex` one with model `gpt-5.6-sol`, its token file copied into `GOOSE_PATH_ROOT` (the access token was valid for days, so no refresh was needed). The first round's failure was the model name: `gpt-5.4` and `gpt-5.3-codex` are rejected for a ChatGPT account, `gpt-5.6-sol` is accepted. A local `qwen2.5:3b` through Ollama answered the plain prompt but returned empty replies to the others.
+The provider was the `chatgpt_codex` one with model `gpt-5.6-sol`, its token file copied into `GOOSE_PATH_ROOT`. The first round's failure was the model name: `gpt-5.4` and `gpt-5.3-codex` are rejected for a ChatGPT account, `gpt-5.6-sol` is accepted. A local `qwen2.5:3b` through Ollama answered the plain prompt but returned empty replies to the others.
 
 | Check | Result |
 | --- | --- |
@@ -456,6 +456,6 @@ The plain-prompt result matches E3: with the clause, a plain request did not sta
 Checksums and listings of `~/.codex`, `~/.factory` and `~/.config/goose` were taken before and after.
 
 - Unchanged: `~/.codex/config.toml`, `~/.codex/auth.json`, `~/.factory/settings.json`, `~/.factory/auth.v2.*`, `~/.config/goose/config.yaml`, `~/.config/goose/chatgpt_codex/tokens.json`.
-- Changed: `~/.factory/logs/droid-log-single.log` (17:14, one `droid --version` run before `FACTORY_HOME_OVERRIDE` was set) and `~/.factory/logs/console.log` (17:35). `~/.codex/models_cache.json` and `logs_2.sqlite-wal` (17:31), most likely the background Codex app-server daemon, as in the first round; every `codex` call here ran with `CODEX_HOME` set.
+- Changed: `~/.factory/logs/droid-log-single.log` (one `droid --version` run before `FACTORY_HOME_OVERRIDE` was set) and `~/.factory/logs/console.log`. `~/.codex/models_cache.json` and `logs_2.sqlite-wal`, most likely the background Codex app-server daemon, as in the first round; every `codex` call here ran with `CODEX_HOME` set.
 
 Spend: Codex and Goose runs counted against the ChatGPT plan; Droid ran on a local model.

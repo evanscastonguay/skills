@@ -8,7 +8,7 @@ It always gives three genuinely distinct options, from conservative to innovativ
 
 ## When to use it
 
-Only you start it, by typing its name (`/s4-solutions` in Claude Code); the agent is told never to run it unasked.
+Only you start it, by typing its name: `/s4-solutions` in Claude Code, `$problem-solving:s4-solutions` in Codex; the agent is told never to run it unasked.
 
 Use it when the problem is defined and more than one way to solve it is plausible, especially when the first idea that came to mind is already pulling everyone toward it. If the problem and its success criteria are not written down yet, use [s3-define](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s3-define.md) first; without criteria, options cannot be compared.
 
@@ -22,7 +22,7 @@ The comparison is the other half. Each option is measured against the criteria y
 
 **Why doesn't the agent start it on its own any more?**
 
-Since 0.2.0 every step of the six-step method is user-invoked, in both Claude Code and Codex. The steps change what the agent does next, so they run only when you type them. Type `/s4-solutions` to start it.
+Since 0.2.0 every step of the six-step method is user-invoked, in both Claude Code and Codex. The steps change what the agent does next, so they run only when you type them.
 
 ## It's working if
 

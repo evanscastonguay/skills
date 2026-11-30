@@ -25,7 +25,7 @@ codex plugin marketplace add evanscastonguay/skills
 codex plugin add problem-solving@evanscastonguay
 ```
 
-Start a step with `$problem-solving:s1-explore`; the plugin prefixes each name, so `$s1-explore` alone does not start it. To update: `codex plugin marketplace upgrade evanscastonguay`.
+Start a step with `$problem-solving:s1-explore`. To update: `codex plugin marketplace upgrade evanscastonguay`.
 
 </details>
 
@@ -40,7 +40,8 @@ Customize > Plugins > From GitHub Repository, enter `evanscastonguay/skills`. St
 <summary><strong>GitHub Copilot</strong>: CLI and VS Code</summary>
 
 ```bash
-copilot plugin install evanscastonguay/skills:plugins/problem-solving
+copilot plugin marketplace add evanscastonguay/skills
+copilot plugin install problem-solving@evanscastonguay
 ```
 
 In the CLI, start a step with `/problem-solving:s1-explore`, or type `/s1` and press Tab. In VS Code †, run **Chat: Install Plugin from Source**, enter `evanscastonguay/skills`, then start a step with `/s1-explore`.
@@ -48,7 +49,7 @@ In the CLI, start a step with `/problem-solving:s1-explore`, or type `/s1` and p
 </details>
 
 <details>
-<summary><strong>Factory Droid</strong></summary>
+<summary><strong>Factory Droid</strong> †</summary>
 
 ```bash
 droid plugin marketplace add https://github.com/evanscastonguay/skills

@@ -8,7 +8,7 @@ Every question comes with the agent's recommended answer and its reason, so you 
 
 ## When to use it
 
-Only you start it, by typing its name (`/s2-interview` in Claude Code); the agent is told never to run it unasked.
+Only you start it, by typing its name: `/s2-interview` in Claude Code, `$problem-solving:s2-interview` in Codex; the agent is told never to run it unasked.
 
 Use it when a plan has many decisions that depend on each other and you want them all settled before anyone builds: a migration, an architecture change, a process redesign. For a request with only a few unclear points, use [s2-clarify](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s2-clarify.md) instead; a full interview on a small request costs more than it saves.
 
@@ -28,11 +28,11 @@ Where a needed fact sits in a source the agent cannot reach, it says so, and ask
 
 **Why doesn't the agent start it on its own?**
 
-`s2-interview` is user-invoked, in both Claude Code and Codex, like every step of the six-step method. It is a long interview, so it runs only when you type `/s2-interview`.
+`s2-interview` is user-invoked, in both Claude Code and Codex, like every step of the six-step method. It is a long interview, so it runs only when you type its name.
 
 **Where did `s2-grill-me` go?**
 
-It is this skill, renamed in 0.3.0. The old name shared its trigger word with skills in other collections that an agent may start on its own, so typing it could load a second, conflicting interview. Type `/s2-interview` instead.
+It is this skill, renamed in 0.3.0. The old name shared its trigger word with skills in other collections that an agent may start on its own, so typing it could load a second, conflicting interview. Start `s2-interview` instead.
 
 ## It's working if
 
