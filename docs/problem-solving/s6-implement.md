@@ -23,9 +23,11 @@ The leading idea is **small change, fast feedback**: reduce uncertainty one step
 | Risk of the change | Review |
 | --- | --- |
 | Any change | The mandatory inline self-review: the diff touches only the intended files, the test run happened and was green, the change matches the spec, each success criterion has evidence |
-| Load-bearing change | Also one adversarial reviewer, before the pull request, looking for broken edge cases, untested behaviour and scope creep |
+| Load-bearing change | Also one adversarial reviewer, before the pull request, started with a fresh context and given the diff and the plan file rather than a summary, looking for broken edge cases, untested behaviour and scope creep |
 
-Test-first work is one failing test, the smallest change that passes it, a tidy-up while the tests stay green, then the next behaviour, so red and green are observed test results rather than claims. The skill runs this loop itself and needs no other skill installed. After a review asks for changes, it applies them, pushes once, and stops instead of looping on its own.
+Test-first work is one failing test, the smallest change that passes it, a tidy-up while the tests stay green, then the next behaviour, so red and green are observed test results rather than claims. Where no test can reach a behaviour, the agent builds the tightest pass or fail check it can and sees it fail first. The skill runs this loop itself and needs no other skill installed. After a review asks for changes, it applies them, pushes once, and stops instead of looping on its own.
+
+When a phase is finished, the agent ticks it off in the **plan file** and names the next phase, or "done", so the next session starts from the file rather than from memory.
 
 ## Common questions
 
@@ -38,9 +40,10 @@ Since 0.2.0 every step of the six-step method is user-invoked, in both Claude Co
 - The work happens on a feature branch, never on the default branch.
 - A failing test appears before the change that makes it pass.
 - The full suite runs and is green before anything is pushed.
-- The pull request summary includes the test results, and names any step that did not run.
+- The pull request summary shows the test failing, then passing, and the full-suite result, and names any step that did not run.
+- The plan file shows the finished phase ticked off and names what comes next.
 - Fixes after a push arrive as new commits, never as an amended one.
 
 ## Where it fits
 
-`s6-implement` is the last **chain step**: `s1-explore → s2-clarify → s3-define → s4-solutions → s5-plan → s6-implement`. It reads its scope from [s5-plan](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s5-plan.md) and runs every code change test-first. For the whole collection, see [the README reference](https://github.com/evanscastonguay/skills#reference).
+`s6-implement` is the last **chain step**: `s1-explore → s2-clarify → s3-define → s4-solutions → s5-plan → s6-implement`. It reads its scope from the plan file written by [s5-plan](https://github.com/evanscastonguay/skills/blob/main/docs/problem-solving/s5-plan.md) and runs every code change test-first. For the whole collection, see [the README reference](https://github.com/evanscastonguay/skills#reference).
