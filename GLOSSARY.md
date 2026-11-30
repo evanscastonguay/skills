@@ -12,6 +12,10 @@ _Avoid_: Workflow, pipeline, problem resolution
 The spec, ticket, plan or other material the person supplies to a step, as a file, a link or text pasted into the chat. A step reads it when there is one and never requires it.
 _Avoid_: Input document, artifact
 
+**Plan file**:
+The one file the method writes. `s5-plan` creates it with the problem statement, success criteria, chosen solution and phases; `s6-implement` records progress in it.
+_Avoid_: Spec, save point
+
 **Chain step**:
 One of the six skills `s1-explore` to `s6-implement`, each the main skill for its step.
 _Avoid_: Stage, phase (a phase is part of a plan written by `s5-plan`)

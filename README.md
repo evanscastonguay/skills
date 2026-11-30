@@ -73,6 +73,10 @@ Every skill here is **user-invoked**: it runs only when you type it (e.g. `/s3-d
 
 The six-step method, one skill per step, plus an interview variant of step 2.
 
+Run the steps in order in one session, typing each when the previous one says it is done.
+At step 2, either `/s2-clarify` or `/s2-interview` works.
+The **Plan file** written by `/s5-plan` is the save point: a later session resumes from it, and if you already have a spec you can enter at step 5.
+
 **User-invoked**
 
 - **[s1-explore](./skills/problem-solving/s1-explore/SKILL.md)**: Step 1 of 6. Understand a codebase or subject before changing anything.
@@ -80,8 +84,8 @@ The six-step method, one skill per step, plus an interview variant of step 2.
 - **[s2-interview](./skills/problem-solving/s2-interview/SKILL.md)**: Step 2 variant. Question a plan one decision at a time until every decision in it is settled.
 - **[s3-define](./skills/problem-solving/s3-define/SKILL.md)**: Step 3 of 6. Write the problem statement, constraints and success criteria.
 - **[s4-solutions](./skills/problem-solving/s4-solutions/SKILL.md)**: Step 4 of 6. Compare three distinct solutions and recommend the simplest effective one.
-- **[s5-plan](./skills/problem-solving/s5-plan/SKILL.md)**: Step 5 of 6. Write a phased plan with scope, risks, tests, checkpoints and a first action.
-- **[s6-implement](./skills/problem-solving/s6-implement/SKILL.md)**: Step 6 of 6. Small change, test, self-review and pull request loop.
+- **[s5-plan](./skills/problem-solving/s5-plan/SKILL.md)**: Step 5 of 6. Write the Plan file: problem, success criteria, chosen solution and phases sized for one session.
+- **[s6-implement](./skills/problem-solving/s6-implement/SKILL.md)**: Step 6 of 6. Implement one phase test-first, self-review, open a pull request and tick the phase off in the Plan file.
 
 ## Talks
 
