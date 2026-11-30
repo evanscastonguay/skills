@@ -24,6 +24,6 @@ Installed from the GitHub marketplace at branch `install-everywhere` (commit `da
 - **codex-cli 0.163.0** (`--ref install-everywhere`): one `problem-solving@evanscastonguay` row despite two marketplace files; 7 skills installed.
 - **skills CLI** (`npx skills@latest add <branch URL> --list`, telemetry off): exactly the 7 skills.
 - **One-command install**: `claude plugin install problem-solving --marketplace evanscastonguay/skills` installed the 7 skills from `main` on Claude Code 2.1.332 (E1 in [experiments](../research/local-install-experiments.md)).
-- **Description wording**: OpenCode 1.18.9 with `opencode/big-pickle`, E3 and E4 in [experiments](../research/local-install-experiments.md).
+- **Description wording**: OpenCode 1.18.9 with `opencode/big-pickle`, E3 in [experiments](../research/local-install-experiments.md): an instruction-only rewrite gave 0 of 5 unprompted loads on a plain prompt, against 5 of 5 before. The final wording (summary line plus the clause) was not measured: the maintainer waived that test on 2026-11-30, since OpenCode is not a target agent. It is an assumption, not a verified result.
 
 Not yet run: the Claude apps, Cursor editor, VS Code Copilot, ChatGPT and other chat apps, which need the maintainer's accounts (`scripts/account-tests.sh`). The README marks those routes with `†` until they pass.

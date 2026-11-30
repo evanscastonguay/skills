@@ -11,7 +11,7 @@ Each skill declares who may start it, once per place an agent looks, the same wa
 
 Every skill here is user-invoked. Each step changes the course of the work (an interview, a plan file, a branch), so it runs only when asked. Make a skill model-invoked only if the agent starting it unprompted would help more than surprise.
 
-The description clause is the only signal for agents such as OpenCode, Goose, Gemini CLI and ChatGPT, which ignore both flags. In OpenCode it stopped every unprompted load on a plain task, though not every load when the prompt itself invited skills ([experiments](./research/local-install-experiments.md), E3 and E4). So the README also tells people to turn automatic use off where the agent allows it.
+The description clause is the only signal for agents such as OpenCode, Goose, Gemini CLI and ChatGPT, which ignore both flags. In OpenCode an instruction-only description stopped every unprompted load on a plain task, though not every load when the prompt itself invited skills ([experiments](./research/local-install-experiments.md), E3); the shipped wording, which keeps the summary line, is untested. So the README also tells people to turn automatic use off where the agent allows it.
 
 `agents/openai.yaml` sits beside every `SKILL.md`, user-invoked or not. Besides the policy, it carries the Codex picker's `interface.display_name` and `interface.short_description`.
 
