@@ -20,7 +20,9 @@ A plugin reinstalls only when `version` in its manifests changes. `npm run versi
 | Factory Droid plugin | 0.124.0, GitHub marketplace, 2026-11-30 (marketplace is named `skills`; E6: install only, the start command is untested) | Not tested |
 | Copilot CLI plugin | 1.0.117, GitHub marketplace, 2026-11-30 (E5 in [experiments](./research/local-install-experiments.md)); start with `/problem-solving:s1-explore` | Not tested |
 | Skills CLI | OpenCode 1.18.9, Claude Code, Cursor (2026-11-28); Goose 1.33.1 with 0.6.0, started with `/skills s1-explore` (E6, 2026-11-30) | No. `npx skills@latest update` refreshes copies; new skills need another `add` |
-| Claude apps, Cursor editor, VS Code Copilot, ChatGPT, upload zips | Not yet: vendor docs only ([web chats](./research/web-chats.md), [coding agents](./research/coding-agents.md)) | Plugins from a marketplace: per the vendor. Zips: no |
+| ChatGPT, one step | 0.6.2 `s1-explore-root.zip` under Skills > Upload from your computer: accepted, shown as "S1 Explore" (maintainer, web, 2026-11-30). The folder-wrapped `s1-explore.zip` was not tried | No |
+| ChatGPT, plugin zip | 0.6.2: installs with 7 skills on, but steps cannot be started ([#65](https://github.com/evanscastonguay/skills/issues/65)) | No |
+| Claude apps, Cursor editor, VS Code Copilot, other upload zips | Not yet: vendor docs only ([web chats](./research/web-chats.md), [coding agents](./research/coding-agents.md)) | Plugins from a marketplace: per the vendor. Zips: no |
 
 ## Claude Code
 
@@ -30,7 +32,7 @@ A plugin reinstalls only when `version` in its manifests changes. `npm run versi
 claude plugin install problem-solving --marketplace evanscastonguay/skills
 ```
 
-Start a step with `/s1-explore`. To update: `claude plugin marketplace update evanscastonguay`, then `claude plugin update problem-solving@evanscastonguay`, or turn on auto-update for the marketplace in `/plugin`.
+Start a step with `/s1-explore`. To share it with everyone on a repository, run the install inside it with `--scope project` and commit `.claude/settings.json`. To update: `claude plugin marketplace update evanscastonguay`, then `claude plugin update problem-solving@evanscastonguay`, or turn on auto-update for the marketplace in `/plugin`.
 
 </copy-to-readme>
 
@@ -104,7 +106,7 @@ This copies the skills into your project, where you may edit them. `npx skills@l
 
 Download from the [latest release](https://github.com/evanscastonguay/skills/releases/latest):
 
-- **ChatGPT**: `problem-solving-<version>.zip`, uploaded under Plugins. Start a step by typing `@` and choosing it, for example `s1-explore`.
+- **ChatGPT**: one `<skill>-root.zip` per step, under Skills > Add > Upload from your computer. Start a step by typing `@` and choosing it. The whole-plugin zip installs but its steps do not start yet ([#65](https://github.com/evanscastonguay/skills/issues/65)).
 - **claude.ai skills, Gemini**: one `<skill>.zip` per step, for example `s1-explore.zip`.
 - **Microsoft Copilot, Perplexity**: one `<skill>-root.zip` per step.
 
