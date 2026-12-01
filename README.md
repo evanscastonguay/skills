@@ -76,7 +76,7 @@ This copies the skills into your project, where you may edit them. `npx skills@l
 
 Download from the [latest release](https://github.com/evanscastonguay/skills/releases/latest):
 
-- **ChatGPT**: one `<skill>-root.zip` per step, under Skills > Add > Upload from your computer. Start a step by typing `@` and choosing it. The whole-plugin zip installs but its steps do not start yet ([#65](https://github.com/evanscastonguay/skills/issues/65)).
+- **ChatGPT**: one `<skill>-root.zip` per step, under Skills > Add > Upload from your computer, then start it by typing `@` and choosing it. From 0.6.3 the whole `problem-solving-<version>.zip` also installs every step at once.
 - **claude.ai skills, Gemini**: one `<skill>.zip` per step, for example `s1-explore.zip`.
 - **Microsoft Copilot, Perplexity**: one `<skill>-root.zip` per step.
 
