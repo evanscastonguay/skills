@@ -1,5 +1,13 @@
 # problem-solving
 
+## 0.6.3
+
+### Patch Changes
+
+- [#68](https://github.com/evanscastonguay/skills/pull/68) [`6736f87`](https://github.com/evanscastonguay/skills/commit/6736f87cb8b54156d13f674c675b93ff13986c97) Thanks [@evanscastonguay](https://github.com/evanscastonguay)! - The plugin zip now works in ChatGPT: its steps can be started after uploading it. The zip drops the Codex-only "never pick it yourself" setting, which in ChatGPT hid every step; each step's description still tells the agent to wait until you name it. Claude Code and Codex installs are unchanged.
+
+- [#66](https://github.com/evanscastonguay/skills/pull/66) [`20b34af`](https://github.com/evanscastonguay/skills/commit/20b34af10b91d57ff48810497781c53e8077ff01) Thanks [@evanscastonguay](https://github.com/evanscastonguay)! - The README says how to share the Claude Code plugin with everyone on a repository (`--scope project`), and points ChatGPT users to the per-step upload, which works, while the whole-plugin zip is fixed ([#65](https://github.com/evanscastonguay/skills/issues/65)).
+
 ## 0.6.2
 
 ### Patch Changes
