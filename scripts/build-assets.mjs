@@ -11,7 +11,8 @@
 //                           Perplexity uploads
 //
 // Single-skill zips keep only the Agent Skills frontmatter fields, because
-// claude.ai rejects an upload with any other key ("Unexpected key(s)").
+// claude.ai rejects an upload with any other key ("Unexpected key(s)"). The
+// plugin zip drops the policy block from each agents/openai.yaml (#65).
 // The zips are deterministic: fixed timestamps, files in sorted order.
 //
 // Usage: node scripts/build-assets.mjs [root] [outDir]
@@ -50,6 +51,18 @@ export function specFrontmatter(text) {
     return keep;
   });
   return `---\n${lines.join("\n")}\n---${text.slice(match[0].length)}`;
+}
+
+// agents/openai.yaml text without its top-level policy block. In ChatGPT a
+// plugin's steps are picked by the model after the person mentions the plugin,
+// so allow_implicit_invocation: false leaves them impossible to start (#65).
+export function withoutPolicy(text) {
+  let keep = true;
+  const lines = text.replace(/\n$/, "").split("\n").filter((line) => {
+    if (/^\S/.test(line)) keep = !line.startsWith("policy:");
+    return keep;
+  });
+  return `${lines.join("\n")}\n`;
 }
 
 // A zip archive of entries [{ name, data }], deflated, dated 1980-01-01.
@@ -116,7 +129,10 @@ for (const group of pkg.config.promotedGroups) {
   const pluginDir = join(root, "plugins", group);
   write(
     `${group}-${pkg.version}.zip`,
-    filesUnder(pluginDir).map((path) => ({ name: path, data: readFileSync(join(pluginDir, path)) })),
+    filesUnder(pluginDir).map((path) => {
+      const data = readFileSync(join(pluginDir, path));
+      return { name: path, data: path.endsWith("/agents/openai.yaml") ? Buffer.from(withoutPolicy(data.toString("utf8"))) : data };
+    }),
   );
   for (const skill of readdirSync(join(pluginDir, "skills")).sort()) {
     const skillDir = join(pluginDir, "skills", skill);

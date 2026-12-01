@@ -71,6 +71,16 @@ test("the plugin zip keeps SKILL.md as written, for agents that read the invocat
   assert.match(entry("problem-solving-1.2.3.zip", "skills/named/SKILL.md"), /disable-model-invocation: true/);
 });
 
+test("the plugin zip drops the implicit-invocation policy, which hides plugin steps in ChatGPT", (t) => {
+  const { entry } = build(t);
+  assert.equal(entry("problem-solving-1.2.3.zip", "skills/named/agents/openai.yaml"), 'interface:\n  display_name: "named"\n');
+});
+
+test("single-skill zips keep the implicit-invocation policy", (t) => {
+  const { entry } = build(t);
+  assert.match(entry("named-root.zip", "agents/openai.yaml"), /allow_implicit_invocation: false/);
+});
+
 test("two builds give identical bytes", (t) => {
   const first = build(t);
   const bytes = readFileSync(join(first.out, "named.zip"));
