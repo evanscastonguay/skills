@@ -8,7 +8,7 @@ A six-step problem-solving method for AI agents: explore, clarify, define, compa
 claude plugin install problem-solving --marketplace evanscastonguay/skills
 ```
 
-Start a step with `/s1-explore`. To update: `claude plugin marketplace update evanscastonguay`, then `claude plugin update problem-solving@evanscastonguay`, or turn on auto-update for the marketplace in `/plugin`.
+Start a step with `/s1-explore`. To share it with everyone on a repository, run the install inside it with `--scope project` and commit `.claude/settings.json`. To update: `claude plugin marketplace update evanscastonguay`, then `claude plugin update problem-solving@evanscastonguay`, or turn on auto-update for the marketplace in `/plugin`.
 
 <details>
 <summary><strong>Claude apps</strong>: claude.ai, desktop, Cowork †</summary>
@@ -76,7 +76,7 @@ This copies the skills into your project, where you may edit them. `npx skills@l
 
 Download from the [latest release](https://github.com/evanscastonguay/skills/releases/latest):
 
-- **ChatGPT**: `problem-solving-<version>.zip`, uploaded under Plugins. Start a step by typing `@` and choosing it, for example `s1-explore`.
+- **ChatGPT**: one `<skill>-root.zip` per step, under Skills > Add > Upload from your computer. Start a step by typing `@` and choosing it. The whole-plugin zip installs but its steps do not start yet ([#65](https://github.com/evanscastonguay/skills/issues/65)).
 - **claude.ai skills, Gemini**: one `<skill>.zip` per step, for example `s1-explore.zip`.
 - **Microsoft Copilot, Perplexity**: one `<skill>-root.zip` per step.
 
