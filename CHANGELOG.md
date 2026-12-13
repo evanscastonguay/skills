@@ -1,5 +1,11 @@
 # problem-solving
 
+## 0.6.4
+
+### Patch Changes
+
+- [#70](https://github.com/evanscastonguay/skills/pull/70) [`090892b`](https://github.com/evanscastonguay/skills/commit/090892bbb01892dc868a39a4832a190fc6f58c50) Thanks [@evanscastonguay](https://github.com/evanscastonguay)! - The Claude plugin manifest no longer sets `icon`. The Anthropic directory portal flagged it as a field from another tool's manifest; the directory still finds the same icon at `.claude-plugin/icon.png` by its default path, so the listing icon is unchanged.
+
 ## 0.6.3
 
 ### Patch Changes
